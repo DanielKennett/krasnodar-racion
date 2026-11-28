@@ -1,11 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "Рацион Кубани — корзина через Алису",
-  "version": "1.0.0",
-  "description": "Передаёт недельные покупки из планировщика в новую задачу «Действуй!» по нажатию кнопки.",
+  "name": "Рацион Кубани — домашняя корзина",
+  "version": "1.1.0",
+  "description": "По запросу из домашней сети сверяет недельную корзину Пятёрочки в Яндекс Еде.",
+  "host_permissions": ["http://127.0.0.1/*"],
   "permissions": ["storage"],
   "background": {"service_worker": "transfer.js"},
   "content_scripts": [
+    {"matches":["http://127.0.0.1/*"],"include_globs":["http://127.0.0.1:34179/desk*"],"js":["home-launch.js"]},
+    {"matches":["https://eda.yandex.ru/checkout*","https://eda.yandex.ru/retail/paterocka*"],"js":["home-checkout.js"]},
     {
       "matches": ["https://danielkennett.github.io/krasnodar-racion/*"],
       "js": ["planner.js"],

@@ -1,8 +1,8 @@
 (function (root, factory) {
   'use strict';
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./receipt-week-food'));
-  else root.ReceiptWeekModel = factory(root.ReceiptWeekFood);
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (food) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./receipt-week-food'),require('./five-checkout-products'));
+  else root.ReceiptWeekModel = factory(root.ReceiptWeekFood,root.FiveCheckoutProducts);
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (food, checkout) {
   'use strict';
   const slots = ['breakfast', 'lunch', 'dinner', 'snack'];
   const dailyKcal = 1500, dailyProtein = 160, budgetKop = 280000;
@@ -22,8 +22,9 @@
   function unitPrice(p, units) {
     return p.quantityOffer && units >= p.quantityOffer.minUnits ? p.quantityOffer.unitKop : p.priceKop;
   }
-  function price(id, grams) {
-    const p = products[id], units = purchaseUnits(p, grams);
+  const offer = (id, checkoutPacks) => (checkoutPacks && checkout.skus[id]) || products[id];
+  function price(id, grams, checkoutPacks) {
+    const p = offer(id,checkoutPacks), units = purchaseUnits(p, grams);
     return Math.round(units * unitPrice(p, units));
   }
   function affordableCount(p, kop) {
@@ -130,6 +131,7 @@
     if (!record(raw) || raw.v !== 1 || !validBase(raw.base) || !record(raw.adjustments) ||
         !Array.isArray(raw.slots) || raw.slots.length !== 7) return null;
     const state = {v:1, base:raw.base, slots:[], adjustments:{}};
+    if (raw.checkoutPacks === true) state.checkoutPacks = true;
     if (raw.feesKop !== undefined) {
       if (!Number.isSafeInteger(raw.feesKop) || raw.feesKop < 0 || raw.feesKop > budgetKop) return null;
       state.feesKop = raw.feesKop;
@@ -174,14 +176,15 @@
     for (const [id, amount] of Object.entries(grams)) totals[id] = exact((totals[id] || 0) + amount);
   }
 
-  function makeBasket(totals, feesKop = food.feesKop) {
+  function makeBasket(totals, feesKop = food.feesKop, checkoutPacks = false) {
     const lines = [];
-    for (const [id, p] of Object.entries(products)) {
+    for (const id of Object.keys(products)) {
+      const p = offer(id,checkoutPacks);
       const grams = totals[id];
       if (!grams) continue;
       const units = purchaseUnits(p, grams), boughtGrams = exact(units * p.unitGrams);
       lines.push({id, name:p.name, grams, units, boughtGrams, leftGrams:exact(boughtGrams - grams),
-        edibleLeftGrams:exact(boughtGrams * p.yieldRate - grams), costKop:price(id, grams), estimated:!!p.estimated});
+        edibleLeftGrams:exact(boughtGrams * p.yieldRate - grams), costKop:price(id, grams,checkoutPacks), estimated:!!p.estimated});
     }
     const subtotalKop = lines.reduce((sum, line) => sum + line.costKop, 0);
     return {lines, subtotalKop, feesKop, totalKop:subtotalKop + feesKop};
@@ -213,7 +216,7 @@
       }
       days.push({meals, nutrients});
     });
-    const basket = makeBasket(totals,state.feesKop);
+    const basket = makeBasket(totals,state.feesKop,state.checkoutPacks);
     if (basket.totalKop > budgetKop) reasons.push('Корзина со сборами стоит ' + decimal(basket.totalKop / 100) +
       ' ₽. До лимита 2 800 ₽ нужно убрать ' + decimal((basket.totalKop - budgetKop) / 100) + ' ₽.');
     return {ok:!reasons.length, reason:reasons.join(' '), days, basket, prep};
@@ -282,8 +285,9 @@
       const sameProduct = firstId === v.id;
       const baseKcal = kcal + (first?.kcal || 0) * delta;
       const baseProtein = protein + (first?.protein || 0) * delta;
-      const spent = currentCost + (first && !sameProduct ? price(firstId, totals[firstId] + delta) - price(firstId, totals[firstId]) : 0);
-      const product = products[v.id], availableKop = budgetKop - spent + price(v.id, totals[v.id]);
+      const linePrice = (id, grams) => price(id, grams, state.checkoutPacks);
+      const spent = currentCost + (first && !sameProduct ? linePrice(firstId, totals[firstId] + delta) - linePrice(firstId, totals[firstId]) : 0);
+      const product = offer(v.id,state.checkoutPacks), availableKop = budgetKop - spent + linePrice(v.id, totals[v.id]);
       if (availableKop < 0 || (v.protein === 0 && exact(baseProtein) < dailyProtein)) return;
       const affordableUnits = affordableCount(product, availableKop);
       const otherGrams = totals[v.id] + (sameProduct ? delta : 0) - v.current;
@@ -356,6 +360,16 @@
     let candidate = normalize(source);
     candidate.slots[day][slot] = recipeId;
     delete candidate.adjustments[day + '.' + slot];
+    // A small bar can serve two unchanged uses of Snickers. Show both new portions
+    // in the preview, and undo them when the original snack comes back.
+    const smaller = {'r20':'five-stick-oats','r23':'five-half-stick'};
+    const normal = {'five-stick-oats':'r20','five-half-stick':'r23'};
+    const switchTo = source.checkoutPacks && source.base === 'original' && food.original[day][slot] === 'r11' &&
+      (['five-stick-apple','five-biscuit-apple'].includes(recipeId) ? smaller :
+        recipeId === 'r11' && ['five-stick-apple','five-biscuit-apple'].includes(source.slots[day][slot]) ? normal : null);
+    if (switchTo) candidate.slots.forEach((row,d) => row.forEach((id,s) => {
+      if (switchTo[id] && !candidate.adjustments[d+'.'+s]) row[s]=switchTo[id];
+    }));
     const previousPortions = {...candidate.adjustments};
     const template = templateFor(source);
     const recipe = recipes[recipeId];

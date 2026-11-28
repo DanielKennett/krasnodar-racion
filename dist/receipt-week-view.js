@@ -137,6 +137,8 @@
   function presetDialog(host, c, current, base, useHistory = false) {
     const candidate = useHistory || (base === 'cold' && c.previous)
       ? model().nextWeek(base,c.previous.ids,c.previous.products) : model().create(base);
+    if (candidate && c.week.checkoutPacks && model().evaluate(candidate).basket?.lines.every(l=>root.FiveCheckoutProducts.skus[l.id]))
+      Object.assign(candidate,{checkoutPacks:true,feesKop:c.week.feesKop ?? 12800});
     const preview = model().evaluate(candidate);
     const varied = base === 'varied';
     const cold = base === 'cold';
@@ -148,6 +150,7 @@
     }
     body.append(el('p', '', 'Выбранный вариант заменит меню на все семь дней.'), priceComparison(current.basket.totalKop, preview.basket.totalKop),
       el('p', 'rw-footnote', priceOrigin(preview.basket)));
+    if (c.week.checkoutPacks && !candidate.checkoutPacks) body.append(el('p','rw-footnote','Часть продуктов этого меню пока доступна только в списке покупок.'));
     const list = el('div', 'rw-preview-days');
     preview.days.forEach((day, i) => {
       const title = el('summary', '', el('strong', '', 'День ' + (i + 1)), ' · ', dateText(dateAt(c.date, i), {day: 'numeric', month: 'short'}));
@@ -286,6 +289,7 @@
     for (const id of [...new Set(candidateIds)].sort((a,b) => earlier.has(a) - earlier.has(b))) {
       const recipe = food().recipes[id];
       if (id === meal.id || recipe.slot !== food().recipes[meal.id].slot || (c.week.base === 'cold' && !recipe.coldReady)) continue;
+      if (c.week.checkoutPacks && Object.keys(recipe.grams).some(id => !root.FiveCheckoutProducts.skus[id])) continue;
       const option = el('option', '', recipe.name + (recipe.published ? ' · ' + recipe.author : '') +
         (earlier.has(id) ? ' · было на прошлой неделе' : ''));
       option.value = id;
@@ -536,7 +540,8 @@
     const handoff = link('Список для доставки', '', 'rw-link');
     function refreshOrder() {
       handoff.href = c.cartUrl();
-      root.DeliveryHandoff.renderCartList(delivery,new URL(handoff.href).hash,true);
+      if (c.week.checkoutPacks) delivery.replaceChildren();
+      else root.DeliveryHandoff.renderCartList(delivery,new URL(handoff.href).hash,true);
     }
     refreshOrder();
     section.append(totals, delivery, handoff,
@@ -614,7 +619,9 @@
       : button('Без готовки','rw-link',() => presetDialog(host,c,current,'cold'),'cold-mode');
     const options = el('details','rw-options',el('summary','','Настроить неделю'),el('div','rw-options-content',preset,published,share));
     const box = el('div', 'rw-summary', el('div', 'rw-hero', info, total), el('div', 'rw-actions', cold,options), shareNote);
-    if (verified && c.tab !== 'cart') box.querySelector('.rw-actions').prepend(root.DeliveryHandoff.checkoutLink());
+    if (c.week.checkoutPacks || root.HomeBasket?.local) {
+      box.querySelector('.rw-actions').prepend(root.HomeBasket.control(c));
+    } else if (verified && c.tab !== 'cart') box.querySelector('.rw-actions').prepend(root.DeliveryHandoff.checkoutLink());
     if (c.previous) box.append(previousWeek(host,c,current));
     return box;
   }

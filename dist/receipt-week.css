@@ -159,3 +159,7 @@ body:has(.rw-dialog[open]) { overflow:hidden; }
   .rw-actions { margin:9px 0 5px; }
   .rw-days { margin:11px 0; }
 }
+.rw-home-basket form:not([hidden]) { display:flex; flex-wrap:wrap; align-items:end; gap:.5rem; margin-block:.55rem; }
+.rw-home-basket label { display:grid; gap:.25rem; }
+.rw-home-basket input { max-width:100%; padding:.45rem; font:inherit; }
+.rw-home-basket [role=status]:empty { display:none; }

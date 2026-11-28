@@ -2,6 +2,7 @@
 
 function announceHelper() {
   document.documentElement.dataset.aliceCartHelper = 'ready';
+  document.documentElement.dataset.homeCartHelper = 'ready';
 }
 if (document.documentElement) announceHelper();
 else document.addEventListener('DOMContentLoaded', announceHelper, {once:true});

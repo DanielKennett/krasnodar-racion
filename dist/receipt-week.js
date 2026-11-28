@@ -78,7 +78,12 @@
   function saved(date) {
     try {
       const raw = JSON.parse(read(date));
-      const week = raw && checked(raw.week);
+      let week = raw && checked(raw.week);
+      if (week && !week.checkoutPacks && date===window.DeliveryHandoff.verifiedWeek && week.feesKop!==undefined) {
+        const migrated={...week,checkoutPacks:true};
+        const result=model.evaluate(migrated);
+        if(result.ok && result.basket.lines.every(l=>window.FiveCheckoutProducts.skus[l.id])) week=migrated;
+      }
       return week ? {date,week,day:dayOrFirst(raw.day),tab:tabOrMenu(raw.tab),imported:raw.imported || '',
         previous:checkedHistory(raw.previous,date)} : null;
     } catch { return null; }
@@ -100,7 +105,7 @@
   function unpack(hash,date) {
     if (hash.length > 100000) throw Error();
     const data = JSON.parse(decodeURIComponent(hash.slice(6)));
-    if (!Array.isArray(data) || !(data.length === 6 && data[0] === 1 || data.length === 7 && data[0] === 2 || data.length === 8 && data[0] === 3) ||
+    if (!Array.isArray(data) || !(data.length === 6 && data[0] === 1 || data.length === 7 && data[0] === 2 || data.length === 8 && [3,4].includes(data[0])) ||
         !['original','varied','cold'].includes(data[1]) || !Array.isArray(data[2]) || data[2].length > 28) throw Error();
     const week = model.create(data[1]);
     for (const pair of data[2]) {
@@ -109,11 +114,12 @@
       week.slots[Math.floor(pair[0]/4)][pair[0]%4] = pair[1];
     }
     week.adjustments = data[3];
-    if (data[0] === 3) week.feesKop = data[7];
+    if (data[0] >= 3) week.feesKop = data[7];
+    if (data[0] === 4) week.checkoutPacks = true;
     const validated = checked(week);
     if (!validated) throw Error();
     const previous = data[0] >= 2 ? checkedHistory(data[6],date) : null;
-    if ((data[0] === 2 || data[0] === 3 && data[6] !== null) && !previous) throw Error();
+    if ((data[0] === 2 || data[0] >= 3 && data[6] !== null) && !previous) throw Error();
     return {week:validated,day:dayOrFirst(data[4]),tab:tabOrMenu(data[5]),...(previous && {previous})};
   }
   function render(requestedId) {
@@ -159,10 +165,17 @@
         persist();
         render();
       },
+      homeUrl(origin) {
+        const url = new URL('/', origin);
+        url.searchParams.set('week',active.date);
+        url.hash = 'plan=' + encodeURIComponent(JSON.stringify([4,active.week.base,packed(active.week)[2],active.week.adjustments,
+          active.day,active.tab,active.previous || null,active.week.feesKop ?? 12800]));
+        return url.href;
+      },
       async share() {
         const url = urlFor(active.date);
         const parts = [...packed(active.week),active.day,active.tab];
-        if (active.week.feesKop !== undefined) { parts[0] = 3; parts.push(active.previous || null,active.week.feesKop); }
+        if (active.week.feesKop !== undefined) { parts[0] = active.week.checkoutPacks ? 4 : 3; parts.push(active.previous || null,active.week.feesKop); }
         else if (active.previous) { parts[0] = 2; parts.push(active.previous); }
         url.hash = 'plan=' + encodeURIComponent(JSON.stringify(parts));
         let copied = false;
@@ -307,16 +320,23 @@
       week = previous ? model.nextWeek(base,previous.ids,previous.products) : model.create(base);
     }
     active = {...(local || {date,week,day:0,tab:'menu',imported:''}),previous};
-    const fromCheckout = date === window.DeliveryHandoff.verifiedWeek && url.searchParams.get('basket') === '5ka' && !url.hash;
+    let homeTransfer=false;
+    if(window.HomeBasket?.local && url.hash.startsWith('#plan=')) {
+      try {homeTransfer=sessionStorage.getItem('racion-home-incoming')===url.href;sessionStorage.removeItem('racion-home-incoming');} catch {}
+    }
+    let importedTransfer=false;
+    const fromCheckout = date === window.DeliveryHandoff.verifiedWeek && !url.hash &&
+      (url.searchParams.get('basket') === '5ka' || window.HomeBasket?.local && !local);
     if (fromCheckout || url.hash.startsWith('#plan=')) {
       try {
-        const snapshot = fromCheckout ? {week:{...model.create('original'),feesKop:12800},day:0,tab:'menu'} : unpack(url.hash,date);
+        const snapshot = fromCheckout ? {week:{...model.create('original'),feesKop:12800,checkoutPacks:true},day:0,tab:'menu'} : unpack(url.hash,date);
         const sharedWeek = packed(snapshot.week);
-        const key = JSON.stringify(snapshot.week.feesKop !== undefined ? [sharedWeek,snapshot.previous || null,snapshot.week.feesKop] :
+        const key = JSON.stringify(snapshot.week.feesKop !== undefined ? [sharedWeek,snapshot.previous || null,snapshot.week.feesKop,!!snapshot.week.checkoutPacks] :
           snapshot.previous ? [sharedWeek,snapshot.previous] : sharedWeek);
         const sameHistory = !local?.previous || !snapshot.previous || JSON.stringify(local.previous) === JSON.stringify(snapshot.previous);
-        if (!local || sameHistory && local.week.feesKop === snapshot.week.feesKop && JSON.stringify(packed(local.week)) === JSON.stringify(sharedWeek)) {
+        if (homeTransfer || !local || sameHistory && local.week.feesKop === snapshot.week.feesKop && JSON.stringify(packed(local.week)) === JSON.stringify(sharedWeek)) {
           Object.assign(active, snapshot, {imported:key});
+          importedTransfer=homeTransfer;
         } else if (fromCheckout || local.imported !== key) {
           imports = {key,snapshot};
           message('На этом устройстве уже сохранена другая версия недели. Какую открыть?', [
@@ -338,6 +358,16 @@
     persist();
     if (saveFailed && notice.hidden) message('Браузер не сохраняет данные на этом устройстве. Сохрани ссылку на меню после изменений.');
     render();
+    if(window.HomeBasket?.local && !imports) {
+      try {
+        const changed=JSON.parse(sessionStorage.getItem('home-cart-changes'));
+        if(changed?.date===date) {
+          message('В кассе пришлось подобрать замену: '+changed.changes.join(' · '));
+          sessionStorage.removeItem('home-cart-changes');
+        }
+      } catch {}
+    }
+    if(importedTransfer) host.querySelector('.rw-home-basket > button')?.click();
   }
   function openColdWeek() {
     if (location.hash !== '#cold-week') return;

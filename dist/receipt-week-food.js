@@ -116,6 +116,31 @@
     'Мелко нарежь лук и морковь, залей водой и вари до мягкости. Добавь из заготовок варёную чечевицу и кусочки приготовленного минтая. Прогрей всё вместе и подай.');
   recipe('lentil-chicken-pan','Грудка на гриле с тёплой чечевицей','dinner',{chicken:230,lentil:55,carrot:65},10,'Ковш или сковорода',
     'Натри морковь, припусти с ложкой воды. Добавь отварную чечевицу и приготовленное на гриле филе из заготовки. Нарежь мясо поперёк волокон, прогрей вместе и подай.');
+  for (const [id,name,grams,price,nutrients,slug] of [
+    ['fiveOlivier','Салат Пятёрочка Кафе Оливье 180 г',180,13000,[158,5.6,12.7,5.5],'salat-olive-piaterochka-kafe-180g/ffe3b034-72b8-47e7-b776-bd68b2d02856'],
+    ['fiveBiscuit','Печенье Орион (Orion) Шоколадный мальчик (Choco Boy) грибочки 45 г упаковка в ассортименте',45,3600,[530,8,29,59],'pechene-orion-choco-boy-s-obogashchaiushchei-dobavkoi-45g/9ef92cf2-d159-47e3-9380-ae831d8c079e'],
+    ['fiveStick','Шоколадный батончик Snickers Стик (Stick) с карамелью арахисом и нугой 20 г',20,3200,[526,8.3,25.5,57.7],'shokoladnyi-batonchik-snickers-20g/abf3e467-152c-42fb-b320-4dcab87ba4ed']
+  ]) {
+    const url = 'https://eda.yandex.ru/retail/paterocka/product/' + slug;
+    products[id] = {name,shortName:name,unitGrams:grams,priceKop:price,nutrients,yieldRate:1,fixed:true,
+      estimated:false,source:'Витрина Пятёрочки в Яндекс Еде',sourceDate:'2026-11-28',sourceUrl:url,
+      nutritionSource:'Этикетка в карточке товара',nutritionUrl:url,readyToEat:true};
+  }
+  recipe('five-olivier-lunch','Оливье с ломтиками готового филе и батоном','lunch',{chicken:270,fiveOlivier:180,bread:25},3,'Нож и доска',
+    'Нарежь заранее приготовленную грудку. Выложи рядом с оливье и подай с ломтиком батона.');
+  products.fiveBiscuit.nutritionSource = 'Orion · Choco Boy классический';
+  products.fiveBiscuit.nutritionUrl = 'https://www.orionworld.ru/choco-boy';
+  recipe('five-biscuit-apple','Шоколадные грибочки Choco Boy и яблоко','snack',{apple:50,fiveBiscuit:25},1,'Без готовки',
+    'Отмерь 25 г печенья из пачки и подай с яблоком. Остаток закрой в упаковке.');
+  recipes['five-biscuit-apple'].coldReady = true;
+  recipe('five-stick-oats','Яблочная овсянка с половиной Snickers Stick','breakfast',{apple:55,oats:45,fiveStick:10},15,'Кастрюля',
+    'Свари хлопья с яблоком. Раздели маленький батончик пополам, покроши одну половину на кашу. Вторую оставь к перекусу.');
+  recipe('five-half-stick','Яблоко с половиной Snickers Stick','snack',{apple:60,fiveStick:10},2,'Без готовки',
+    'Нарежь яблоко и подай с половиной маленького батончика.');
+  recipes['five-half-stick'].coldReady = true;
+  recipe('five-stick-apple','Яблочные дольки и маленький Snickers','snack',{apple:50,fiveStick:20},2,'Нож и доска',
+    'Нарежь яблоко дольками и подай с батончиком из отдельной упаковки.');
+  recipes['five-stick-apple'].coldReady = true;
   for (const source of published) {
     if (!source.portion) continue;
     recipes[source.id] = {...source, grams:source.portion, tool:source.tools.join(', ') || 'Без техники', published:true, coldReady:source.noCook === true};

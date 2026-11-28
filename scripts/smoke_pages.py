@@ -59,14 +59,15 @@ def check_yandex_handoff(browser, base):
             expect(lookup).not_to_contain_text("Купленные яйца")
         area.locator("select").select_option("lavka")
         expect(area.get_by_role("link",name="Открыть Яндекс Лавку")).to_have_attribute("href","https://lavka.yandex.ru/")
-        # The paid-order screen must only be offered for the dated, already assembled goods.
+        # A static host transfers the selected plan to the user's home computer.
         page.goto(base + "?week=2026-12-05&basket=5ka")
-        direct = page.get_by_role("link",name="Открыть корзину в Яндекс Еде",exact=True)
+        direct = page.get_by_role("button",name="Открыть домашнюю корзину",exact=True)
         expect(direct).to_be_visible()
-        expect(direct).to_have_attribute("href","https://eda.yandex.ru/checkout?placeSlug=pyatyorochka_wzrvb")
+        direct.click()
+        expect(page.get_by_placeholder("Например, 192.168.1.10")).to_be_visible()
         page.locator('[data-focus="tab-cart"]').click()
         expect(direct).to_be_visible()
-        expect(page.locator(".rw-delivery")).to_contain_text("2 772,20–2 782,20 ₽")
+        expect(page.locator(".rw-delivery a[href*='/checkout']")).to_have_count(0)
         expect(page.locator('[data-focus="budget"]')).to_contain_text("2 782,20")
         assert page.evaluate("""() => {
             const state = JSON.parse(localStorage.getItem('kuban-receipt-week-v1:2026-12-05')).week;

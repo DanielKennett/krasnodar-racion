@@ -29,6 +29,8 @@ def check(channel):
                 if url == CHECKOUT:
                     destinations.append(url)
                     route.fulfill(content_type="text/html", body="<h1>Checkout</h1>")
+                elif url.startswith("http://127.0.0.1:34179/handoff?"):
+                    route.fulfill(content_type="text/html; charset=utf-8", body="<h1>Домашняя корзина</h1>")
                 elif url.startswith(SITE):
                     relative = urlsplit(url).path.removeprefix("/krasnodar-racion/")
                     path = ROOT / "dist" / (relative or "index.html")
@@ -47,14 +49,14 @@ def check(channel):
             page.goto(SITE + "#edge-check")
             expect(page.locator("html")).to_have_attribute("data-alice-cart-helper", "ready")
             page.goto(SITE + "?week=2026-12-05&basket=5ka")
-            direct = page.get_by_role("link", name="Открыть корзину в Яндекс Еде")
-            expect(direct).to_have_attribute("href",CHECKOUT)
+            home = page.get_by_role("button",name="Открыть домашнюю корзину")
             with context.expect_page() as opened:
-                direct.click()
-            checkout = opened.value
-            expect(checkout.get_by_role("heading")).to_have_text("Checkout")
-            assert checkout.url == CHECKOUT and destinations == [CHECKOUT]
-            print(f"{channel}: verified checkout opened in one click with the older extension installed.")
+                home.click()
+            bridge = opened.value
+            bridge.wait_for_url("http://127.0.0.1:34179/handoff*")
+            expect(bridge.get_by_role("heading")).to_have_text("Домашняя корзина")
+            assert not destinations
+            print(f"{channel}: public handoff opens the paired desktop bridge without Alice.")
         finally:
             context.close()
 
