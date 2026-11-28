@@ -66,11 +66,28 @@ def check(channel):
             example = dict(v=1, store="Пятёрочка", budget=2800, protein=160, kcal=1500,
                            deliveryAddress="Тестовый адрес, дом 1", placeSlug="test_store",
                            items=[["Хлопья овсяные", 500, 5700], ["Батончик 50,5 г", 50.5, 6300]])
+            oversized = [[360,13,100,100,100,100,100,100,100],[490,8,0,0,0,0,0,0,50.5]]
+            page.goto(SITE + "#basket=" + quote(json.dumps({**example, "portions": oversized}, ensure_ascii=False)))
+            expect(page.get_by_text("Не удалось прочитать список", exact=False)).to_be_visible()
+            page.get_by_role("button", name="Закрыть корзину").click()
+            page.goto(SITE + "#basket=" + quote(json.dumps({**example, "cold": True}, ensure_ascii=False)))
+            explicit = page.get_by_label("Запрос для Яндекс Еды").input_value()
+            assert "Пятёрочка" in explicit and "без готовки и нагрева" in explicit and "Магнит Семейный" not in explicit
+            page.get_by_role("button", name="Закрыть корзину").click()
             page.goto(SITE + "#basket=" + quote(json.dumps(example, ensure_ascii=False)))
             expect(page.get_by_text("Пятёрочка · товары на 120 ₽")).to_be_visible()
+            expect(page.get_by_role("link", name="Открыть корзину в Яндекс Еде")).to_have_attribute(
+                "href", "https://eda.yandex.ru/checkout?placeSlug=test_store")
             order = page.get_by_label("Запрос для Яндекс Еды").input_value()
             assert "Хлопья овсяные" in order and "Батончик 50,5 г" in order and "160 г" in order
             assert "Тестовый адрес, дом 1" in order and "checkout?placeSlug=test_store" in order
+            assert "MGH200" in order and "Согласуй" not in order
+            assert "Магнит Семейный" not in order
+            expect(page.get_by_text("Порции и питание на 7 дней", exact=True)).to_have_count(0)
+            promo = page.get_by_label("Промокод для проверки")
+            promo.fill("TEST50")
+            order = page.get_by_label("Запрос для Яндекс Еды").input_value()
+            assert "TEST50" in order and "MGH200" not in order
             page.get_by_role("link", name="Собрать корзину в Алисе").click()
             page.wait_for_url(ALICE + "?space=agentic&suggest_set=delegate")
             expect(page.locator("output")).to_have_text("1")

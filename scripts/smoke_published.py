@@ -96,6 +96,14 @@ def check_published_cold(browser, base):
         cart = json.loads(unquote(urlsplit(page.url).fragment.removeprefix("basket=")))
         assert sum(row[2] for row in cart["items"]) + cart["feesKop"] == expected
         assert cart["budget"] == 2800
+        order = page.get_by_label("Запрос для Яндекс Еды").input_value()
+        assert cart["cold"] is True and "без готовки и нагрева" in order
+        assert cart["store"] == "Магнит Семейный" and cart["priceStore"] == "Пятёрочка"
+        assert order.index("Магнит Семейный") < order.index("Пятёрочке")
+        for term in ("синоним", "бренд", "фасовк", "карточк"):
+            assert term in order
+        expect(page.locator("#shared-cart .delivery-estimate")).to_contain_text("Пятёрочка")
+        assert len(cart["portions"]) == len(cart["items"]) and all(len(row) == 9 for row in cart["portions"])
         page.get_by_role("button", name="Закрыть корзину").click()
         page.evaluate("""Object.defineProperty(navigator, 'clipboard', {configurable:true,
             value:{writeText:async text => window.sharedWeekUrl=text}})""")

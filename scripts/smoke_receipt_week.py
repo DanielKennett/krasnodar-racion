@@ -54,6 +54,37 @@ def check_cart(page, result):
     data = json.loads(unquote(urlsplit(page.url).fragment.removeprefix("basket=")))
     assert data["items"] == [[line["name"], line["boughtGrams"], line["costKop"]] for line in result["basket"]["lines"]]
     assert "deliveryAddress" not in data and "placeSlug" not in data
+    assert data["store"] == "Пятёрочка"
+    cart.get_by_text("Порции и питание на 7 дней", exact=True).click(timeout=1500)
+    days_view = cart.locator(".delivery-day")
+    expect(days_view).to_have_count(7)
+    request = cart.get_by_label("Запрос для Яндекс Еды")
+    order = request.input_value()
+    assert "MGH200" in order and "фактическую скидку" in order and "Согласуй" not in order
+    for line, portions in zip(result["basket"]["lines"], data["portions"], strict=True):
+        days = [sum(meal["grams"].get(line["id"], 0) for meal in day["meals"]) for day in result["days"]]
+        assert portions[2:] == days
+        day_text = "/".join(f"{n:g}".replace(".", ",") for n in days)
+        assert day_text in order.replace("\u00a0", "").replace("\u202f", "")
+        assert order.count(line["name"]) == 1
+    for day_index, day in enumerate(result["days"]):
+        shown = days_view.nth(day_index)
+        expect(shown).to_contain_text(f"День {day_index + 1}")
+        for value in day["nutrients"][:2]:
+            number = f"{value:.6f}".rstrip("0").rstrip(".").replace(".", ",")
+            assert number in shown.inner_text().replace("\u00a0", "").replace("\u202f", "")
+        ingredient = next(iter(day["meals"][0]["grams"]))
+        row = next(line for line in result["basket"]["lines"] if line["id"] == ingredient)
+        grams = sum(meal["grams"].get(ingredient, 0) for meal in day["meals"])
+        expect(shown).to_contain_text(row["name"] + " — " + f"{grams:g}".replace(".", ",") + " г")
+        for nutrient in (0, 1):
+            calculated = sum(row[nutrient] * row[2 + day_index] / 100 for row in data["portions"])
+            assert abs(calculated - day["nutrients"][nutrient]) < 0.000001
+    promo = cart.get_by_label("Промокод для проверки")
+    promo.fill("")
+    assert "MGH200" not in request.input_value()
+    promo.fill("OTHER")
+    assert "OTHER" in request.input_value() and "200 ₽" not in request.input_value()
     cart.get_by_role("button", name="Закрыть корзину").click()
 
 

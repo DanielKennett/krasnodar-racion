@@ -453,7 +453,7 @@
     const delivery = element('div');
     delivery.id = 'delivery-handoff';
     function refreshDelivery() {
-      window.DeliveryHandoff?.render(delivery, result.shopping, state);
+      window.DeliveryHandoff?.render(delivery, result.shopping, state, result.days);
       if (branch) window.RetailBasket?.render(basket,result,state,actions);
     }
     const nav = element('div', 'tabs');

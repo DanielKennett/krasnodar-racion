@@ -118,11 +118,17 @@
         return {url:url.href,copied};
       },
       cartUrl() {
-        const {basket} = model.evaluate(active.week);
+        const {basket,days} = model.evaluate(active.week);
         const url = urlFor(active.date);
-        url.hash = 'basket=' + encodeURIComponent(JSON.stringify({v:1,store:'Пятёрочка',budget:2800,kcal:1500,protein:160,
-          estimated:basket.lines.some(line => line.estimated),
+        const cold = active.week.base === 'cold';
+        url.hash = 'basket=' + encodeURIComponent(JSON.stringify({v:1,store:cold ? 'Магнит Семейный' : 'Пятёрочка',
+          priceStore:'Пятёрочка',budget:2800,kcal:1500,protein:160,estimated:basket.lines.some(line => line.estimated),cold,
           feesKop:basket.feesKop,
+          portions:basket.lines.map(({id}) => {
+            const [kcal,protein] = window.ReceiptWeekFood.products[id].nutrients;
+            const grams = days.map(day => day.meals.reduce((sum,meal) => sum + (meal.grams[id] || 0), 0));
+            return [kcal,protein,...grams.map(n => Number(n.toFixed(4)))];
+          }),
           packs:basket.lines.map(line => {
             const product = window.ReceiptWeekFood.products[line.id];
             return product.weighed ? null : [line.units,product.unitGrams];

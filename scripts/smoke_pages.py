@@ -28,23 +28,29 @@ def check_yandex_handoff(browser, base):
                 checkedAt:'2026-11-28T08:00:00Z',products:[
                   {id:'rice',ingredientId:'rice',name:'Рис фасованный',unit:'pack',gramsPerPack:500,
                    priceKop:8000,available:true,promotion:{kind:'public',regularPriceKop:10000,salePriceKop:8000}},
-                  {id:'treat',name:'Батончик тестовый',unit:'pack',gramsPerPack:50,priceKop:5000,available:true}
+                  {id:'treat',name:'Батончик тестовый',unit:'pack',gramsPerPack:50,priceKop:5000,available:true},
+                  {id:'curd',ingredientId:'curd',name:'Творог',unit:'pack',gramsPerPack:180,priceKop:6000,available:false}
                 ]};
             RetailShop.catalog=async()=>catalog;
             const area=document.createElement('section'); area.id='checkout-test'; document.body.append(area);
-            DeliveryHandoff.render(area,[{id:'rice',name:'Рис',grams:601},{id:'egg',name:'Купленные яйца',grams:120}],
+            DeliveryHandoff.render(area,[{id:'rice',name:'Рис',grams:601},{id:'curd',name:'Творог',grams:180},
+                {id:'egg',name:'Купленные яйца',grams:120}],
                 {stores:['Магнит'],retailBranch:'992369',resultBought:['egg'],budget:2800,
                  hasLimit:true,kcalLimit:1500,hasMacros:true,macroLimits:{protein:{min:'160'}},
-                 retailExtras:{'magnit/992369':{treat:1}}});
+                 retailExtras:{'magnit/992369':{treat:1}}},
+                Array.from({length:7},(_,i) => ({kcalLimit:i === 6 ? 1700 : 1500,
+                    meals:[{servings:2,ingredients:[{id:'curd',name:'Творог',grams:2*(i+1)}]}]})));
         }""")
         area = page.locator("#checkout-test")
         expect(area.locator("select")).to_have_value("eda")
         request = area.get_by_label("Запрос для Яндекс Еды")
         expect(request).to_be_attached()
         text = request.input_value().replace("\u00a0", " ").replace("\u202f", " ")
-        for term in ("Рис фасованный", "2 уп.", "Батончик тестовый", "210,00", "40,00", "2 800", "Московская, 142", "Магнит Семейный", "Пятёрочке"):
+        for term in ("Рис фасованный", "2 уп.", "Батончик тестовый", "Творог", "180 г", "2 800", "Московская, 142", "Магнит Семейный", "Пятёрочке"):
             assert term in text, (term, text)
         assert "Купленные яйца" not in text
+        assert "1/2/3/4/5/6/7" in text and "1 700" in text
+        expect(area.locator(".delivery-estimate")).to_contain_text("210,00")
         storefront = area.get_by_role("link", name="Открыть Магнит в Яндекс Еде")
         expect(storefront).to_have_attribute("href", "https://eda.yandex.ru/retail/magnit_celevaya")
         lookup = area.locator("details").filter(has=page.get_by_text("Найти товары в Яндекс Еде", exact=True))
@@ -67,7 +73,7 @@ def check_yandex_handoff(browser, base):
         area.locator("select").select_option("eda")
         launch = area.get_by_role("link", name="Скопировать и открыть «Действуй!»")
         expect(launch).to_be_visible()
-        assert "160 г" in text and "1 500 ккал" in text
+        assert "160 г" in text and "1 500" in text
         page.evaluate("""Object.defineProperty(navigator,'clipboard',
             {configurable:true,value:{writeText:async()=>{throw new Error('Permission denied');}}})""")
         page.route("https://alice.yandex.ru/**", lambda route: route.fulfill(body="Alice"))
