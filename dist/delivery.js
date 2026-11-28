@@ -326,8 +326,8 @@
         protein += grams * row[1] / 100;
       });
       const section = node('section','delivery-day');
-      section.append(node('h3','','День ' + (day + 1) + ' · ' + nutritionNumber.format(kcal) + ' ккал · ' +
-        nutritionNumber.format(protein) + ' г белка'),node('p','fine',foods.join(' · ')));
+      section.append(node('h3','','День ' + (day + 1) + ' · ' + formatter.format(Math.round(kcal)) + ' ккал · ' +
+        formatter.format(Math.round(protein * 10) / 10) + ' г белка'),node('p','fine',foods.join(' · ')));
       details.append(section);
     }
     return details;
@@ -414,5 +414,9 @@
   });
   window.addEventListener('DOMContentLoaded', openSharedCart, {once:true});
   window.addEventListener('hashchange', openSharedCart);
-  window.DeliveryHandoff = { render };
+  function replaceInStore(panel, store, order, limits) {
+    yandexHandoff(panel, {stores:[store], budget:limits.budget, hasLimit:true, kcalLimit:limits.kcal,
+      hasMacros:true, macroLimits:{protein:{min:limits.protein}}, cold:true}, null, null, order, 'eda');
+  }
+  window.DeliveryHandoff = { render, replaceInStore };
 })();

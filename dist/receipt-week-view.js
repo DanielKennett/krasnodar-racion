@@ -372,6 +372,9 @@
   }
   function cartView(c, current) {
     const cart = current.basket, section = el('section', 'rw-content', el('h2', '', 'Корзина на семь дней'));
+    if (c.week.base === 'cold') {
+      section.append(root.ReceiptStoreView.view(c, current, {el,button,makeDialog}), el('h3','','Исходный список и расчётные цены'));
+    }
     const totals = el('dl', 'rw-totals');
     for (const [name, value] of [['Продукты', cart.subtotalKop], ['Доставка и сервисный сбор', cart.feesKop], ['Итого', cart.totalKop]]) {
       totals.append(el('div', '', el('dt', '', name), el('dd', '', money(value))));

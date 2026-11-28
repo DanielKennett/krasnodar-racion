@@ -70,9 +70,9 @@ def check_cart(page, result):
     for day_index, day in enumerate(result["days"]):
         shown = days_view.nth(day_index)
         expect(shown).to_contain_text(f"День {day_index + 1}")
-        for value in day["nutrients"][:2]:
-            number = f"{value:.6f}".rstrip("0").rstrip(".").replace(".", ",")
-            assert number in shown.inner_text().replace("\u00a0", "").replace("\u202f", "")
+        _, energy, protein = shown.locator("h3").inner_text().replace("\u00a0", "").replace("\u202f", "").split(" · ")
+        assert abs(float(energy.split()[0]) - day["nutrients"][0]) <= 0.500001
+        assert abs(float(protein.split()[0].replace(",", ".")) - day["nutrients"][1]) <= 0.050001
         ingredient = next(iter(day["meals"][0]["grams"]))
         row = next(line for line in result["basket"]["lines"] if line["id"] == ingredient)
         grams = sum(meal["grams"].get(ingredient, 0) for meal in day["meals"])

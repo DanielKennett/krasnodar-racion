@@ -91,6 +91,18 @@ def check_published_cold(browser, base):
         page.reload()
         expect(page.locator('[data-focus="tab-prep"]')).to_have_attribute("aria-pressed","true")
         page.locator('[data-focus="tab-cart"]').click()
+        quote_panel = page.locator('[data-detail="store-quote"]')
+        quote_panel.locator("summary").first.click()
+        quote_panel.get_by_label("Магазин и филиал в Яндекс Еде").fill("Магнит Семейный")
+        quote_panel.get_by_role("button", name="Открыть сверку").click()
+        quote_panel.locator('[data-focus="store-salad"]').click()
+        page.get_by_role("button", name="Нет в наличии", exact=True).click()
+        quote_panel.locator('[data-focus="replace-salad"]').click()
+        repair = quote_panel.get_by_label("Запрос для Яндекс Еды").input_value()
+        assert "Нужна замена" in repair and "салат" in repair.lower() and "MGH200" in repair
+        assert "дням 1–7" in repair and "Семейный" in repair
+        page.locator('[data-focus="tab-menu"]').click()
+        page.locator('[data-focus="tab-cart"]').click()
         page.get_by_role("link", name="Передать корзину в доставку").click()
         expect(page.locator("#shared-cart .delivery-products li").first).to_be_visible()
         cart = json.loads(unquote(urlsplit(page.url).fragment.removeprefix("basket=")))
