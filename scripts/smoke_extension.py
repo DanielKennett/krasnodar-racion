@@ -1,10 +1,11 @@
 """Check one-click handoff in an isolated browser profile, without sending a retail order."""
 
 import argparse
+import json
 import mimetypes
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -58,16 +59,16 @@ def check(channel):
             expect(page.get_by_text("Расширение подключено в этой вкладке.", exact=False)).to_be_visible()
             expect(page.get_by_text("Эта вкладка не видит расширение.", exact=False)).to_be_hidden()
             page.get_by_role("link", name="К планировщику").click()
-            page.evaluate("""() => {
-                const area = document.createElement('section');
-                document.body.append(area);
-                DeliveryHandoff.render(area, [{id:'oat', name:'Хлопья овсяные', grams:500}],
-                    {stores:[], budget:2800, hasLimit:true, kcalLimit:1500,
-                     hasMacros:true, macroLimits:{protein:{min:160}}});
-            }""")
-            page.get_by_label("Сервис доставки").select_option("eda")
+            page.goto(SITE + "#basket=invalid")
+            expect(page.get_by_text("Не удалось прочитать список", exact=False)).to_be_visible()
+            expect(page.get_by_role("link", name="Собрать корзину в Алисе")).to_have_count(0)
+            page.get_by_role("button", name="Закрыть корзину").click()
+            example = dict(v=1, store="Пятёрочка", budget=2800, protein=160, kcal=1500,
+                           items=[["Хлопья овсяные", 500, 5700], ["Батончик 50,5 г", 50.5, 6300]])
+            page.goto(SITE + "#basket=" + quote(json.dumps(example, ensure_ascii=False)))
+            expect(page.get_by_text("Пятёрочка · товары на 120 ₽")).to_be_visible()
             order = page.get_by_label("Запрос для Яндекс Еды").input_value()
-            assert "Хлопья овсяные" in order and "160 г" in order
+            assert "Хлопья овсяные" in order and "Батончик 50,5 г" in order and "160 г" in order
             page.get_by_role("link", name="Собрать корзину в Алисе").click()
             page.wait_for_url(ALICE + "?space=agentic&suggest_set=delegate")
             expect(page.locator("output")).to_have_text("1")

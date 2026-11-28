@@ -107,7 +107,7 @@
       state.hasMacros && protein > 0 ? 'Белок в день — от ' + formatter.format(protein) + ' г.' : '',
       'Проверь по моему адресу наличие и цены в '+service+'. Учти товары, которые уже в корзине. Добавь только недостающее количество. Оставь прочие товары на месте.',
       'Сохрани фасовки и количества. Если потребуется замена, покажи её цену, вес и КБЖУ. Согласуй со мной замены и превышение бюджета.',
-      'Проверь фактическое содержимое корзины. Покажи ссылку для оформления, стоимость всех товаров после скидок и итог с доставкой и сборами. По возможности уложи и итог в бюджет. Заказ я оформлю сам.',
+      'Проверь фактическое содержимое корзины. Покажи ссылку для оформления, стоимость всех товаров после скидок и итог с доставкой и сборами. Соблюдай бюджет с учётом доставки и сборов. Заказ я оформлю сам.',
       '',lines
     ].join('\n');
     if (basket?.lines.length) {
@@ -253,5 +253,51 @@
     showService();
   }
 
+  // An exported week's shopping list stays in the URL fragment and never overwrites the saved quiz.
+  const sharedCart = document.getElementById('shared-cart');
+  function openSharedCart() {
+    if (!location.hash.startsWith('#basket=')) return;
+    const content = document.getElementById('shared-cart-content');
+    content.replaceChildren();
+    if (!sharedCart.open) sharedCart.showModal();
+    try {
+      if (location.hash.length > 30000) throw new Error();
+      const cart = JSON.parse(decodeURIComponent(location.hash.slice('#basket='.length)));
+      const validNumber = (value, max) => Number.isFinite(value) && value > 0 && value <= max;
+      if (cart.v !== 1 || !['Магнит','Пятёрочка'].includes(cart.store) ||
+          !validNumber(cart.budget, 1000000) || !validNumber(cart.kcal, 20000) || !validNumber(cart.protein, 1000) ||
+          !Array.isArray(cart.items) || !cart.items.length || cart.items.length > 100) throw new Error();
+      const lines = [], names = new Set(), list = node('ul','delivery-products');
+      let total = 0;
+      for (const row of cart.items) {
+        if (!Array.isArray(row) || row.length !== 3) throw new Error();
+        const [name, grams, priceKop] = row;
+        if (typeof name !== 'string' || !/^[\p{L}\p{N}][\p{L}\p{N} .,()%+«»/–—-]{0,109}$/u.test(name) ||
+            names.has(name) || !validNumber(grams, 1000000) || !Number.isSafeInteger(priceKop) ||
+            !validNumber(priceKop, 100000000)) throw new Error();
+        names.add(name);
+        total += priceKop;
+        const amount = formatter.format(grams) + ' г · ' + formatter.format(priceKop / 100) + ' ₽';
+        const li = node('li');
+        li.append(node('span','',name), node('span','fine',amount));
+        list.append(li);
+        lines.push(name + ' — ' + amount);
+      }
+      const panel = node('div','delivery-panel');
+      content.append(node('p','delivery-estimate',cart.store + ' · товары на ' + formatter.format(total / 100) + ' ₽'),
+        node('p','fine','Цены из меню. Лимит с доставкой и сборами — ' + formatter.format(cart.budget) + ' ₽.'), list, panel);
+      const settings = {stores:[cart.store], budget:cart.budget, hasLimit:true, kcalLimit:cart.kcal,
+        hasMacros:true, macroLimits:{protein:{min:cart.protein}}};
+      yandexHandoff(panel, settings, null, null, 'Список продуктов и ориентиры цен из меню:\n' + lines.join('\n'), 'eda');
+    } catch {
+      content.replaceChildren(node('p','note','Не удалось прочитать список продуктов из ссылки. Открой исходное меню и перейди к корзине ещё раз.'));
+    }
+  }
+  sharedCart.querySelector('button').addEventListener('click', () => sharedCart.close());
+  sharedCart.addEventListener('close', () => {
+    if (location.hash.startsWith('#basket=')) history.replaceState(history.state, '', location.pathname + location.search);
+  });
+  window.addEventListener('DOMContentLoaded', openSharedCart, {once:true});
+  window.addEventListener('hashchange', openSharedCart);
   window.DeliveryHandoff = { render };
 })();
