@@ -317,7 +317,16 @@
     return changes;
   }
 
-  function preview(raw, day, slot, recipeId, {changeLunch = false} = {}) {
+  function portionMatch(before, after) {
+    const mass = meal => Object.values(meal.grams).reduce((sum, grams) => sum + grams, 0);
+    const from = mass(before), to = mass(after);
+    const difference = Math.abs(to - from) / from;
+    const nutritionGap = [0, 1].reduce((sum, i) => sum +
+      Math.abs(after.nutrients[i] - before.nutrients[i]) / Math.max(i === 0 ? 50 : 5, before.nutrients[i]), 0);
+    return {from, to, similar: exact(difference) <= 0.2, difference, nutritionGap};
+  }
+
+  function preview(raw, day, slot, recipeId, {changeLunch = false, matchPortion = false} = {}) {
     const source = normalize(raw);
     const fail = (reason, week = null) => ({ok:false, reason, state:null, week, changes:[]});
     if (!source || !Number.isInteger(day) || day < 0 || day > 6 ||
@@ -332,6 +341,26 @@
     delete candidate.adjustments[day + '.' + slot];
     const previousPortions = {...candidate.adjustments};
     const template = templateFor(source);
+    const recipe = recipes[recipeId];
+    if (matchPortion && template.slots[day][slot] !== recipeId && !recipe.published && !recipe.sweetSku) {
+      const target = portionMatch(before.days[day].meals[slot],makeMeal(recipeId));
+      const flexible = Object.entries(recipe.grams).filter(([id]) => !products[id].fixed && id !== 'egg');
+      const adjustable = flexible.reduce((sum,[,g]) => sum + g, 0);
+      const scale = adjustable ? 1 + (target.from - target.to) / adjustable : 0;
+      if (scale !== 1 && scale >= 0.65 && scale <= 1.5) {
+        const scaled = normalize(candidate);
+        for (const [id,grams] of flexible) assignGrams(scaled,day,{slot,id},Math.max(0.1,Math.round(grams*scale*10)/10));
+        if (normalize(scaled)) {
+          const trial = evaluateNormalized(scaled);
+          const week = trial.ok ? trial : fitPortions(scaled,trial,day,slot);
+          if (week) {
+            const changes = changedMeals(before,week);
+            if (changes.every(c => portionMatch(c.before,c.after).similar))
+              return {ok:true,reason:'',state:scaled,week,changes};
+          }
+        }
+      }
+    }
     for (let i = 0; i < slots.length; i++) {
       const key = day + '.' + i;
       delete candidate.adjustments[key];
@@ -366,5 +395,5 @@
   }
 
   const matchingProducts = name => [...previousStaples([name]).keys()];
-  return {create, nextWeek, matchingProducts, restore, evaluate, preview, dessertLunchDay};
+  return {create, nextWeek, matchingProducts, restore, evaluate, preview, dessertLunchDay, portionMatch};
 });

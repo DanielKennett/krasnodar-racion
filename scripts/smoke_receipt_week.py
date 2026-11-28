@@ -94,6 +94,9 @@ def swap(page, day, slot):
     dialog = page.locator("dialog.rw-dialog[open]")
     select = dialog.locator("select")
     expect(select).to_be_visible()
+    expect(dialog.get_by_role("status")).not_to_contain_text("Проверяем")
+    if not select.locator("option").count():
+        dialog.get_by_label("Показать все варианты").check()
     ids = select.locator("option").evaluate_all("options => options.map(o => o.value).filter(Boolean)")
     choice = page.evaluate("""([state, day, slot, ids]) => {
         const current = state.slots[day][slot];
@@ -101,7 +104,7 @@ def swap(page, day, slot):
         let fallback;
         for (const id of ids) {
             if (id === current) continue;
-            const next = ReceiptWeekModel.preview(state,day,slot,id);
+            const next = ReceiptWeekModel.preview(state,day,slot,id,{matchPortion:true});
             if (!next.ok) continue;
             if (next.week.basket.totalKop !== costs) return id;
             fallback ||= id;
@@ -167,7 +170,7 @@ def check_receipt_week(browser, base):
         assert saved(page)["week"] == current["week"]
         host.locator('[data-focus="tab-cart"]').click()
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-        host.locator("a.rw-primary").click()
+        host.get_by_role("link",name="Список для доставки").click()
         check_cart(page, result)
         check_basket_history(browser, base)
         page.goto(base + "racion/?week=" + DATE)
@@ -216,8 +219,8 @@ def check_basket_history(browser, base):
         assert saved(second_device, date)["previous"] == state["previous"]
         assert saved(second_device, date)["week"] == state["week"]
         second_device.locator('[data-focus="tab-cart"]').click()
-        second_device.locator("#receipt-week a.rw-primary").click()
-        handoff = second_device.get_by_label("Запрос для Яндекс Еды").input_value()
+        second_device.get_by_role("link",name="Список для доставки").click()
+        handoff = second_device.locator("#shared-cart").get_by_label("Запрос для Яндекс Еды").input_value()
         assert "основные продукты прошлой недели — Тунец Барс" in handoff
         host.locator('[data-focus="next-week"]').click()
         next_state = saved(page, "2027-01-09")
@@ -225,8 +228,9 @@ def check_basket_history(browser, base):
         assert set(next_state["previous"]["ids"]) == {id for day in state["week"]["slots"] for id in day}
         check_limits(page, next_state["week"])
         host.locator('[data-focus="swap-0"]').click()
+        host.get_by_label("Показать все варианты").check()
         choices = host.locator("dialog[open] select option")
-        assert choices.filter(has_text="было на прошлой неделе").count() > 0
+        expect(choices.filter(has_text="было на прошлой неделе").first).to_be_attached()
     finally:
         page.close()
         second_device.close()

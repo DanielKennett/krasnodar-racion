@@ -52,7 +52,10 @@ def check_yandex_handoff(browser, base):
         assert "1/2/3/4/5/6/7" in text and "1 700" in text
         expect(area.locator(".delivery-estimate")).to_contain_text("210,00")
         storefront = area.get_by_role("link", name="Открыть Магнит в Яндекс Еде")
-        expect(storefront).to_have_attribute("href", "https://eda.yandex.ru/retail/magnit_celevaya")
+        expect(storefront).to_have_count(0)
+        area.locator("select").select_option("magnit")
+        expect(area.locator("[data-alice-task]")).to_be_visible()
+        assert "Рис фасованный" in request.input_value() and "Магнит Семейный" in request.input_value()
         lookup = area.locator("details").filter(has=page.get_by_text("Найти товары в Яндекс Еде", exact=True))
         lookup.locator("summary").click()
         expect(lookup.get_by_role("link")).to_have_count(2)

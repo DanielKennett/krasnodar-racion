@@ -464,6 +464,15 @@
     metrics.append(metric('Твой бюджет', budgetText(state.budget)));
     const delivery = element('div');
     delivery.id = 'delivery-handoff';
+    actions.openDelivery = () => {
+      const service = delivery.querySelector('select');
+      if (service && service.value !== 'eda') {
+        service.value = 'eda';
+        service.dispatchEvent(new Event('change'));
+      }
+      delivery.scrollIntoView({block:'start'});
+      (delivery.querySelector('[data-alice-task]') || service)?.focus({preventScroll:true});
+    };
     function refreshDelivery() {
       window.DeliveryHandoff?.render(delivery, result.shopping, state, result.days);
       if (branch) window.RetailBasket?.render(basket,result,state,actions);

@@ -295,10 +295,16 @@
     status.setAttribute('role', 'status');
     const cache = new Map();
     const options = Array.from(select.options);
+    select.replaceChildren();
+    select.disabled = true;
+    const showAll = el('input');
+    showAll.type = 'checkbox';
+    showAll.checked = Boolean(requestedId);
     const changeLunch = el('input');
     changeLunch.type = 'checkbox';
     function preview(id) {
-      if (!cache.has(id)) cache.set(id, model().preview(c.week, c.day, slot, id, {changeLunch:changeLunch.checked}));
+      if (!cache.has(id)) cache.set(id, model().preview(c.week, c.day, slot, id,
+        {changeLunch:changeLunch.checked,matchPortion:!requestedId}));
       return cache.get(id);
     }
     let result;
@@ -307,7 +313,10 @@
       dialog.close();
       c.setWeek(result.state);
     });
-    body.append(el('p', 'rw-muted', labels[slot] + ' · ' + meal.name), el('label', 'rw-field', 'Новое блюдо', select));
+    const from = model().portionMatch(meal,meal).from;
+    body.append(el('p', 'rw-muted', labels[slot] + ' · ' + meal.name + ' · ' + weight(from) +
+      (meal.coldReady ? '' : ' ингредиентов')), el('label', 'rw-field', 'Чем заменить', select),
+      el('label','catalog-check',showAll,el('span','','Показать все варианты')));
     if (c.week.base === 'cold' && slot === 3) {
       const lunchDay = model().dessertLunchDay(c.week);
       if (lunchDay !== -1) body.append(el('label','catalog-check',changeLunch, el('span','',
@@ -318,13 +327,13 @@
       result = select.value ? preview(select.value) : null;
       apply.disabled = !result?.ok;
       changes.replaceChildren();
-      if (!result) {
-        changes.append(el('p', 'rw-message', 'Для этого приёма пищи пока нет других блюд.'));
-        return;
-      }
+      if (!result) return;
       if (!result.ok) changes.append(el('p', 'rw-message', result.reason));
       if (!result.week) return;
       const next = result.week.days[c.day], replacement = next.meals[slot];
+      const size = model().portionMatch(meal,replacement);
+      changes.append(el('p','','Вес ' + (meal.coldReady && replacement.coldReady ? 'порции' : 'ингредиентов') +
+        ' · ' + weight(size.from) + ' → ' + weight(size.to)));
       if (replacement.sweetSku) {
         const product = food().products[replacement.id];
         changes.append(el('p','rw-footnote','Перекус · ' + nutritionLine(replacement.nutrients) +
@@ -334,32 +343,53 @@
         changes.append(sourceLine(replacement));
         if (replacement.note) changes.append(el('p','rw-footnote',replacement.note));
       }
-      changes.append(ingredients(replacement.grams),
-        el('div', 'rw-comparison', el('h3', '', 'Итог дня'),
-          el('p', 'rw-muted', 'Сейчас · ' + nutritionLine(day.nutrients)), el('p', '', 'После замены · ' + nutritionLine(next.nutrients))),
-        priceComparison(current.basket.totalKop, result.week.basket.totalKop), el('p', 'rw-footnote', priceOrigin(result.week.basket)));
+      changes.append(el('p', '', 'За день · ' + nutritionLine(next.nutrients)),
+        priceComparison(current.basket.totalKop, result.week.basket.totalKop),
+        details('Состав новой порции','replacement-ingredients',ingredients(replacement.grams)));
       const others = alteredPortions(result.changes.filter(change => change.day !== c.day || change.slot !== slot));
       if (others.childElementCount) changes.append(el('h3', '', 'Изменятся и другие порции'), others);
     }
     // Evaluate in short batches so a phone can paint the dialog and respond to input.
     let scanned = 0, timer, manuallySelected = !!requestedId;
-    if (requestedId) select.value = requestedId;
+    function showChoices() {
+      const previous = select.value || requestedId;
+      const similar = [], other = [], unavailable = [];
+      for (const option of options) {
+        const trial = preview(option.value);
+        if (!trial.ok) { unavailable.push(option); continue; }
+        const size = model().portionMatch(meal,trial.week.days[c.day].meals[slot]);
+        const suitable = size.similar &&
+          trial.changes.every(change => model().portionMatch(change.before,change.after).similar);
+        (suitable ? similar : other).push({option,size});
+      }
+      const compare = (a,b) => earlier.has(a.option.value) - earlier.has(b.option.value) ||
+        a.size.difference - b.size.difference || a.size.nutritionGap - b.size.nutritionGap;
+      function group(label, entries) {
+        const node = el('optgroup');
+        node.label = label;
+        node.append(...entries);
+        return node;
+      }
+      const groups = [];
+      if (similar.length) groups.push(group('Похожая порция',similar.sort(compare).map(row=>row.option)));
+      if (showAll.checked && other.length) groups.push(group('Другой размер порции',other.sort(compare).map(row=>row.option)));
+      if (showAll.checked && unavailable.length) groups.push(group('Вне лимитов',unavailable));
+      select.replaceChildren(...groups);
+      if (manuallySelected && previous && Array.from(select.options).some(o=>o.value===previous)) select.value = previous;
+      select.disabled = !select.options.length;
+      status.textContent = similar.length ? 'Похожий вес (±20%). Калории, белок и бюджет недели учтены.' :
+        'Похожей порции в пределах лимитов нет.' + (showAll.checked ? '' : ' Можно посмотреть все варианты.');
+      update();
+    }
     function classify() {
       if (!dialog.open) return;
       const start = performance.now();
       while (scanned < options.length && performance.now() - start < 15) preview(options[scanned++].value);
       if (scanned < options.length) { timer = setTimeout(classify, 0); return; }
-      const fits = el('optgroup'), exceeds = el('optgroup');
-      fits.label = 'В пределах КБЖУ и бюджета';
-      exceeds.label = 'Выходят за пределы';
-      const previous = select.value;
-      for (const option of options) (preview(option.value).ok ? fits : exceeds).append(option);
-      select.replaceChildren(...[fits, exceeds].filter(group => group.childElementCount));
-      select.value = manuallySelected ? previous : select.options[0]?.value || '';
-      status.textContent = fits.childElementCount ? 'В пределах КБЖУ и бюджета · ' + fits.childElementCount : 'Все варианты выходят за пределы КБЖУ или бюджета.';
-      update();
+      showChoices();
     }
     select.addEventListener('change', () => { manuallySelected = true; update(); });
+    showAll.addEventListener('change', () => { if (scanned === options.length) showChoices(); });
     changeLunch.addEventListener('change', () => {
       clearTimeout(timer);
       cache.clear();
@@ -484,16 +514,25 @@
   }
   function cartView(c, current) {
     const cart = current.basket, section = el('section', 'rw-content', el('h2', '', 'Корзина на семь дней'));
-    if (c.week.base === 'cold') {
-      section.append(root.ReceiptStoreView.view(c, current, {el,button,makeDialog}), el('h3','','Исходный список и расчётные цены'));
-    }
     const totals = el('dl', 'rw-totals');
     for (const [name, value] of [['Продукты', cart.subtotalKop], ['Доставка и сервисный сбор', cart.feesKop], ['Итого', cart.totalKop]]) {
       totals.append(el('div', '', el('dt', '', name), el('dd', '', money(value))));
     }
-    section.append(totals, link('Передать корзину в доставку', c.cartUrl(), 'rw-primary'),
+    const delivery = el('section','rw-delivery');
+    const handoff = link('Список для доставки', '', 'rw-link');
+    function refreshOrder() {
+      handoff.href = c.cartUrl();
+      root.DeliveryHandoff.renderCartList(delivery,new URL(handoff.href).hash,true);
+    }
+    refreshOrder();
+    section.append(totals, delivery, handoff,
       el('p', 'rw-footnote', 'В исходном заказе от ' + dateText(dateAt(food().checkedAt), {day:'numeric', month:'long', year:'numeric'}) +
         ' доставка стоила 19 ₽, сервисный сбор — 99 ₽. Итог зависит от цен и веса при сборке.'));
+    if (c.week.base === 'cold') {
+      const storePanel = root.ReceiptStoreView.view(c, current, {el,button,makeDialog});
+      storePanel.addEventListener('store-draft-change',refreshOrder);
+      section.append(storePanel);
+    }
     const list = el('div', 'rw-products');
     for (const line of cart.lines) {
       const product = food().products[line.id], status = line.estimated ? 'Оценка цены' : 'Цена из корзины';

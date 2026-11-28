@@ -110,6 +110,12 @@
     return {kcal:Math.round(product.kcal * grams / 100),
       macros:Object.fromEntries(nutrients.map(k => [k, round(product.macros[k] * grams / 100, 10)]))};
   }
+  function servingGrams(meal, saved) {
+    if (validGrams(saved?.grams)) return saved.grams;
+    if (validGrams(meal.portionGrams)) return meal.portionGrams;
+    const perPerson = round(meal.ingredients.reduce((sum, row) => sum + row.grams, 0) / meal.servings, 10);
+    return validGrams(perPerson) ? perPerson : null;
+  }
   function cost(product, grams) {
     const weight = product.unit === 'kg' ? 1000 : product.gramsPerPack;
     return product.priceKop > 0 && weight > 0 ? round(product.priceKop * grams / weight / 100) : null;
@@ -515,7 +521,9 @@
       const result = preview(state,raw,di,mi,product,grams.valueAsNumber,catalog);
       previewBox.replaceChildren();
       const original = saved ? saved.product.name + ' (исходное блюдо — ' + base.name + ')' : base.name;
-      previewBox.append(node('p','swap-original','Сейчас в меню — ' + original + '.'));
+      const from = servingGrams(base,saved);
+      previewBox.append(node('p','swap-original',original + (from ? ' · ' + number.format(from) + ' г на человека' : '') +
+        (from && !saved && !base.portionGrams ? ' по весу ингредиентов.' : '.')));
       const assessment = result.restrictions || restrictions(product,state);
       if (result.error) previewBox.append(node('p','swap-warning',result.error));
       else {
@@ -545,8 +553,7 @@
     }
     function setGrams() {
       const saved = entries(raw,state)[day.value + '/' + meal.value];
-      grams.value = saved?.product.id === product.id ? saved.grams : target?.saladFor ? 200 :
-        [product.gramsPerPack,product.stepGrams,100].find(value => validGrams(value) && value > 1);
+      grams.value = servingGrams(raw.days[Number(day.value)].meals[Number(meal.value)],saved) ?? '';
       confirmed.checked = false;
       refresh();
     }
@@ -565,6 +572,6 @@
       if (dialog.open && sameScope(loaded,current(state))) { catalog = loaded; refresh(); }
     }).catch(() => {});
   }
-  root.MealSwap = {bind,setRestoreAction,apply,open,openProduct,restore,commit,preview,rebase,pins,activeScope,reconcileStock,dayWarnings:exceed,basketPreview,snapshot,fullNutrition,restrictions};
+  root.MealSwap = {bind,setRestoreAction,apply,open,openProduct,restore,commit,preview,rebase,pins,activeScope,reconcileStock,dayWarnings:exceed,basketPreview,snapshot,fullNutrition,restrictions,servingGrams};
   if (typeof module !== 'undefined' && module.exports) module.exports = root.MealSwap;
 }(typeof window !== 'undefined' ? window : globalThis));

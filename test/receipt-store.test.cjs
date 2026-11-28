@@ -6,6 +6,18 @@ const store = require('../dist/receipt-store-model');
 
 const week = model.create('cold');
 const plan = model.evaluate(week);
+test('replacing a product sends the new SKU quantity and portions, including insufficient stock', () => {
+  const draft = quote(), tuna = draft.offers.naturalTunaCan;
+  draft.offers.naturalTunaCan = {...tuna,sku:'new-fish',name:'Новый тунец',unitGrams:200,edibleGrams:160,stock:1};
+  draft.offers.salad = {stock:0};
+  const checked = store.evaluate(week,draft);
+  const rows = store.shoppingRows(plan,checked,draft.offers);
+  const fish = rows.find(row=>row.name==='Новый тунец');
+  assert.ok(fish.missing && rows.some(row=>row.name===food.products.salad.name && row.missing));
+  assert.ok(!rows.some(row=>row.name===tuna.name));
+  assert.deepEqual(fish.pack,[Math.ceil(fish.portions.slice(2).reduce((a,b)=>a+b,0)/160),200]);
+  assert.equal(fish.weight,fish.pack[0]*200);
+});
 // Synthetic observations solely for exercising the reconciliation calculations.
 function quote() {
   const offers = {};

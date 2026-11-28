@@ -2,6 +2,12 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const swaps = require('../dist/meal-swap.js');
+test('a ready replacement starts at the edible portion for one person, including a previous swap', () => {
+  const meal = {servings:2,ingredients:[{grams:490},{grams:110}]};
+  assert.equal(swaps.servingGrams(meal),300);
+  assert.equal(swaps.servingGrams(meal,{grams:180}),180);
+  assert.equal(swaps.servingGrams({...meal,portionGrams:220}),220);
+});
 const shop = require('../dist/retail-shop.js');
 const data = require('./fixtures/magnit-992369-2026-11-28.json');
 const crab = swaps.snapshot(data.products.find(p => String(p.id) === '1000310526'),data);

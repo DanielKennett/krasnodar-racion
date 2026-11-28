@@ -115,12 +115,13 @@
     const group = food.products[id]?.category;
     if (!group) return null;
     let best = null;
-    let lowest = Infinity;
+    let bestGap = Infinity, lowest = Infinity;
+    const previous = isOffer(draft.offers[id]) && draft.offers[id].dailyPercent || Array(7).fill(100);
     const fees = draft.checkout?.feesKop ?? draft.lastFeesKop ?? 0;
     for (const [otherId, other] of Object.entries(draft.offers)) {
       if (otherId === id || food.products[otherId]?.category !== group || !isOffer(other) ||
           !other.stock || other.sku === draft.offers[id]?.sku) continue;
-      const candidate = {...other, dailyPercent:Array(7).fill(100)};
+      const candidate = {...other, dailyPercent:previous.slice()};
       const proposed = {...draft, checkout:null, offers:{...draft.offers, [id]:candidate}};
       const first = evaluate(week, proposed);
       if (!first.complete) continue;
@@ -130,18 +131,38 @@
           .reduce((sum, p) => sum + p.grams, 0);
         if (!grams) continue;
         const [kcal, protein] = candidate.nutrients.map(n => n * grams / 100);
-        const min = protein ? Math.max(5, Math.ceil((160 - day.nutrients[1] + protein) / protein * 1000) / 10) : 5;
-        const max = kcal ? Math.min(300, Math.floor((1500 - day.nutrients[0] + kcal) / kcal * 1000) / 10) : 300;
-        if (min <= max) candidate.dailyPercent[d] = Math.max(min, Math.min(100, max));
+        const start = previous[d];
+        const min = Math.max(5, Math.ceil(start * 0.8 * 10) / 10,
+          protein ? Math.ceil((160 - day.nutrients[1] + protein) / protein * start * 10) / 10 : 0);
+        const max = Math.min(300, Math.floor(start * 1.2 * 10) / 10,
+          kcal ? Math.floor((1500 - day.nutrients[0] + kcal) / kcal * start * 10) / 10 : 300);
+        if (min <= max) candidate.dailyPercent[d] = Math.max(min, Math.min(start, max));
       }
       const result = evaluate(week, proposed);
+      const gap = Math.max(...candidate.dailyPercent.map((value,d) => Math.abs(value/previous[d] - 1)));
       if (result.stockOK && result.days.every(day => day.ok) && result.subtotalKop + fees <= budget &&
-          result.subtotalKop < lowest && !result.problems.some(p => p.startsWith('Для SKU'))) {
+          (gap < bestGap || gap === bestGap && result.subtotalKop < lowest) && !result.problems.some(p => p.startsWith('Для SKU'))) {
+        bestGap = gap;
         lowest = result.subtotalKop;
         best = candidate;
       }
     }
     return best;
+  }
+  function shoppingRows(plan, checked, offers = {}) {
+    const lines = plan.basket.lines.filter(line => !checked?.rows.find(r => r.id === line.id)?.sku).map(line => {
+      const p = food.products[line.id];
+      const daily = plan.days.map(day => exact(day.meals.reduce((s,m) => s + (m.grams[line.id] || 0),0)));
+      return {name:line.name, weight:line.boughtGrams, cost:line.costKop, pack:p.weighed ? null : [line.units,p.unitGrams],
+        portions:[...p.nutrients.slice(0,2),...daily], missing:offers[line.id]?.stock === 0};
+    });
+    for (const line of checked?.lines || []) {
+      const daily = checked.days.map(day => exact(day.meals.flatMap(m => m.portions)
+        .reduce((sum,p) => sum + (p.sku === line.sku ? p.grams : 0),0)));
+      lines.push({name:line.name, weight:line.boughtGrams, cost:line.costKop, pack:[line.units,line.unitGrams],
+        portions:[...line.nutrients.slice(0,2),...daily], missing:line.units > line.stock});
+    }
+    return lines;
   }
   const slots = {breakfast:'Завтрак', lunch:'Обед', dinner:'Ужин', snack:'Перекус'};
   function exportText(result, date = '') {
@@ -161,5 +182,5 @@
     });
     return output.join('\n');
   }
-  return {evaluate, checkoutFor, exportText, replacement};
+  return {evaluate, checkoutFor, exportText, replacement, shoppingRows};
 });

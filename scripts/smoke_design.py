@@ -49,7 +49,7 @@ def check_editorial_goals(browser, base):
             expect(page.locator("#goals-history li")).to_have_count(0)
             nav.locator('[data-app-tab="purchases"]').click()
             expect(page.locator('[data-focus="tab-cart"]')).to_have_attribute("aria-pressed", "true")
-            page.get_by_role("link", name="Передать корзину в доставку").click()
+            page.get_by_role("link", name="Список для доставки").click()
             expect(page.locator("#shared-cart")).to_be_visible()
             page.locator('#shared-cart [data-app-tab="menu"]').click()
             expect(page.locator("#shared-cart")).not_to_be_visible()

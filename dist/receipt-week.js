@@ -168,23 +168,25 @@
         return {url:url.href,copied};
       },
       cartUrl() {
-        const {basket,days} = model.evaluate(active.week);
+        const plan = model.evaluate(active.week), basket = plan.basket;
         const url = urlFor(active.date);
         const cold = active.week.base === 'cold';
-        url.hash = 'basket=' + encodeURIComponent(JSON.stringify({v:1,store:cold ? 'Магнит Семейный' : 'Пятёрочка',
+        const draft = cold ? window.ReceiptStoreView.activeDraft(active.date) : null;
+        const checked = draft && window.ReceiptStoreModel.evaluate(active.week,draft);
+        const lines = window.ReceiptStoreModel.shoppingRows(plan,checked,draft?.offers);
+        const branchLabel = draft?.store?.trim() || '';
+        const store = /пят[её]рочк/i.test(branchLabel) ? 'Пятёрочка' :
+          /магнит/i.test(branchLabel) && !/семейн/i.test(branchLabel) ? 'Магнит' : cold ? 'Магнит Семейный' : 'Пятёрочка';
+        url.hash = 'basket=' + encodeURIComponent(JSON.stringify({v:1,store,
           priceStore:'Пятёрочка',budget:2800,kcal:1500,protein:160,estimated:basket.lines.some(line => line.estimated),cold,
-          feesKop:basket.feesKop, weekStart:active.date, dishIds:[...new Set(active.week.slots.flat())],
+          feesKop:checked?.feesKop ?? basket.feesKop, weekStart:active.date, dishIds:[...new Set(active.week.slots.flat())],
+          ...(checked?.discountKop > 0 ? {discountKop:checked.discountKop} : {}),
           ...(active.previous?.products.length && {recentFoods:active.previous.products.slice(0,3)}),
-          portions:basket.lines.map(({id}) => {
-            const [kcal,protein] = window.ReceiptWeekFood.products[id].nutrients;
-            const grams = days.map(day => day.meals.reduce((sum,meal) => sum + (meal.grams[id] || 0), 0));
-            return [kcal,protein,...grams.map(n => Number(n.toFixed(4)))];
-          }),
-          packs:basket.lines.map(line => {
-            const product = window.ReceiptWeekFood.products[line.id];
-            return product.weighed ? null : [line.units,product.unitGrams];
-          }),
-          items:basket.lines.map(line => [line.name,line.boughtGrams,line.costKop])}));
+          ...(checked?.lines?.length ? {mixedPrices:true} : {}),
+          ...(branchLabel ? {branchLabel} : {}),
+          replace:lines.flatMap((line,i) => line.missing ? [i] : []),
+          portions:lines.map(line => line.portions), packs:lines.map(line => line.pack),
+          items:lines.map(line => [line.name,line.weight,line.cost])}));
         return url.href;
       },
       quizUrl:location.pathname + '?quiz=1'

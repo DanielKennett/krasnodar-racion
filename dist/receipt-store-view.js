@@ -16,6 +16,12 @@
     try { localStorage.setItem(key, JSON.stringify(value)); volatile.delete(key); }
     catch { volatile.add(key); }
   }
+  function activeDraft(date) {
+    const key = 'kuban-store-quote-v1:' + date;
+    const store = read(key,'');
+    const saved = store && read(key + ':' + store,null);
+    return saved?.store === store && saved.offers && typeof saved.offers === 'object' ? saved : null;
+  }
   function view(c, current, {el, button, makeDialog}) {
     const activeKey = 'kuban-store-quote-v1:' + c.date;
     let store = read(activeKey, '');
@@ -221,6 +227,7 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
     function render() {
+      panel.dispatchEvent(new Event('store-draft-change'));
       const result = model.evaluate(c.week, draft());
       heading.textContent = result.ok ? 'Сверенная корзина · ' + money(result.totalKop) : 'Сверить товары и замены с Яндекс Едой';
       body.replaceChildren();
@@ -281,5 +288,5 @@
     render();
     return panel;
   }
-  root.ReceiptStoreView = {view};
+  root.ReceiptStoreView = {view,activeDraft};
 })(globalThis);

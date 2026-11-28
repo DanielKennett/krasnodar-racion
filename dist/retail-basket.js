@@ -240,8 +240,7 @@
       catch { const t = el('textarea','delivery-text'); t.readOnly = true; t.value = value; actionsRow.append(t); t.select(); }
     });
     actionsRow.append(copy);
-    const external = link(data.catalogUrl || data.cart?.catalogUrl || data.sourceUrl,'Открыть магазин');
-    if (external) actionsRow.append(external);
+    actionsRow.prepend(control('К сборке в Яндекс Еде',actions.openDelivery));
     const previous = panel.querySelector('[data-retail-card]');
     const returnFocus = previous && document.activeElement === previous;
     const announcer = panel.querySelector('.retail-announcer') || el('span','retail-announcer');
