@@ -33,14 +33,25 @@ def build(target):
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src, dst)
 
-    html = (frontend / "index.html").read_text(encoding="utf-8")
-    # A returning phone may still cache the previous JavaScript and styles after a deployment.
-    def version_asset(match):
-        attribute, asset = match.groups()
+    def versioned(asset):
         digest = hashlib.sha256((target / asset).read_bytes()).hexdigest()[:12]
-        return f'{attribute}="{asset}?v={digest}"'
+        return f"{asset}?v={digest}"
 
-    html = re.sub(r'\b(src|href)="([\w./-]+\.(?:js|css))"', version_asset, html)
+    # The quiz and its workers must run the same planner after a deployment.
+    for worker in target.glob("*-worker.js"):
+        source = worker.read_text(encoding="utf-8")
+        source = re.sub(r"""(["'])([\w-]+\.js)\1""", lambda m: f'"{versioned(m[2])}"', source)
+        worker.write_text(source, encoding="utf-8")
+    for script in target.glob("*.js"):
+        source = script.read_text(encoding="utf-8")
+        updated = re.sub(r"""new Worker\((["'])([\w-]+-worker\.js)\1\)""",
+                         lambda m: f'new Worker("{versioned(m[2])}")', source)
+        if updated != source:
+            script.write_text(updated, encoding="utf-8")
+
+    html = (frontend / "index.html").read_text(encoding="utf-8")
+    html = re.sub(r'\b(src|href)="([\w./-]+\.(?:js|css))"',
+                  lambda m: f'{m[1]}="{versioned(m[2])}"', html)
     html = html.replace("<html ", '<html data-hosting="static" ', 1)
     if 'data-hosting="static"' not in html or "<head>" not in html:
         raise ValueError("Missing HTML document root or head.")

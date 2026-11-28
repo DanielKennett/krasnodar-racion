@@ -18,6 +18,17 @@ function select(state,rows) {
   return state;
 }
 const favoriteMeals = week => week.days.flatMap(d=>d.meals.filter(m=>m.isTreatMeal));
+test('a priced week can reserve treat days before a store product is chosen', () => {
+  const state = setup({treatDaysPerWeek:2,includeSnacks:true,snackKinds:[],kcalLimit:1500,treatExtraKcal:100});
+  const week = buildMenu(state);
+  assert.equal(week.ok,true,week.message);
+  assert.equal(week.retailQuote.status,'confirmed');
+  assert.ok(week.retailQuote.totalKop <= state.budget * 100);
+  assert.equal(week.days.filter(day=>day.isTreatDay).length,2);
+  assert.equal(favoriteMeals(week).length,0);
+  assert.deepEqual(week.favoriteMealIds,[]);
+  assert.ok(week.days.every(day=>day.kcal <= day.kcalLimit && day.kcalLimit === (day.isTreatDay ? 1600 : 1500)));
+});
 test('search by Russian or Latin brand finds the same exact 50.5 g SKU; checks source, portions and declared allergens',()=>{
   for (const query of ['Сникерс','snickers','СНИКЕРС 50']) assert.ok(treats.matches(snickers,query));
   assert.ok(treats.matches(salad,'крабовый с огурцом'));

@@ -25,7 +25,6 @@
     if (days > 0) {
       const selected = state.favoriteMealIds || [];
       const products = storeRows();
-      if (!selected.length && !products.length) return 'Выбери любимый рецепт или товар из своего магазина.';
       const eligible = new Set(options.map(recipe => recipe.id));
       if (selected.some(id => !eligible.has(id))) return 'Удали любимые блюда, которые больше не подходят под условия анкеты.';
       for (const record of products) {
@@ -40,7 +39,6 @@
       const kinds = state.snackKinds || [];
       if (!allowedSnacks.length) return 'Для выбранных условий в каталоге нет перекусов. Можно выключить ежедневный перекус.';
       if (kinds.some(kind => !allowedSnacks.includes(kind))) return 'Сними неподходящие виды перекусов.';
-      if (!kinds.length) return 'Выбери хотя бы один вид перекуса.';
     }
     return '';
   }
@@ -248,6 +246,7 @@
 
   function favoritePicker(options) {
     return `<section class="panel indulgence-panel favorite-picker"><h2>Любимые блюда и продукты</h2>
+      <p class="fine">Можно выбрать позже. Пока список пуст, на дни читмила подберём обычные блюда в заданных пределах.</p>
       <div class="favorite-picked" id="favorite-picked">${chosenFavorites(options)}</div>
       <label for="favorite-query" class="field-label">Найти рецепт или товар</label>
       <input id="favorite-query" class="text-field" type="search" placeholder="Крабовый салат, сникерс, шакшука" autocomplete="off" value="${escapeText(query)}">
@@ -283,7 +282,7 @@
     return `<section class="panel indulgence-panel">
       <label class="toggle-line"><strong>Добавлять вкусняшку на перекус</strong><input type="checkbox" class="switch" id="include-snacks" ${state.includeSnacks ? 'checked' : ''}></label>
       <p class="fine">Один перекус в день войдёт в общий бюджет, калории и БЖУ.</p>
-      ${state.includeSnacks ? '<div class="snack-kinds" role="group" aria-label="Виды перекусов">' + buttons + '</div>' : ''}</section>`;
+      ${state.includeSnacks ? '<p class="fine">Можно выбрать категории или оставить любые подходящие перекусы.</p><div class="snack-kinds" role="group" aria-label="Виды перекусов">' + buttons + '</div>' : ''}</section>`;
   }
 
   window.validIndulgences = function validIndulgences() {

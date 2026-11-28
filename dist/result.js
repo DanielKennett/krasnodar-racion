@@ -164,6 +164,9 @@
         'result-edit-link',event=>actions.dessert(index,event.currentTarget)));
       if (!branch) head.append(element('span', 'fine', '≈ ' + rubles(day.cost)));
       details.replaceChildren(head, element('p', 'note', kcalText(day, result.kcalLimit)));
+      if (day.isTreatDay && !day.meals.some(meal => meal.isTreatMeal)) {
+        details.append(button('Выбрать блюдо для читмила', 'result-edit-link', () => actions.edit(9)));
+      }
       const rows = macroRows(day.macros, result.macroLimits);
       if (rows.length) details.append(dayNutrition(rows));
       {

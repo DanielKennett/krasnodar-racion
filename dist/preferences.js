@@ -27,7 +27,7 @@ function tastes() {
   return (
     heading(
       "Что тебе нравится?",
-      "Листай вправо, если нравится, и влево, если не твоё. Можно нажимать на кнопки.",
+      "Листай вправо, если нравится, и влево, если не твоё. Можно сразу нажать «Далее».",
     ) +
     `<div class="taste-wrap"><div class="taste-card" data-taste="${escapeText(item.id)}"><img src="${escapeText(FOOD_PHOTOS[item.id])}" alt="" draggable="false"><div class="taste-caption"><h2>${escapeText(item.name)}</h2><p>${num(item.kcal)} ккал · порция</p></div></div></div>
     <div class="votes"><button data-vote="no" aria-label="Не моё">×</button><button data-vote="yes" aria-label="Нравится">♥</button></div><p class="taste-count" aria-live="polite">${index} из ${deck.length} для знакомства · ${MenuPlanner.recipes.length} рецептов планировщика</p>` +

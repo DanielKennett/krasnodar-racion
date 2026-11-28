@@ -128,6 +128,55 @@ def check_cooking_tools(browser, base):
     page.close()
 
 
+def check_optional_favorites(browser, base):
+    page = browser.new_page(viewport={"width": 390, "height": 844})
+    page.goto(base + "?quiz=1")
+    page.evaluate("""() => {Object.assign(state, {step: 6, adults: 1, stores: [], budget: 2800,
+        hasLimit: true, kcalLimit: 1500}); save(); render()}""")
+    for step in (6, 7, 8):
+        assert page.evaluate("state.step") == step
+        page.get_by_role("button", name="Далее", exact=True).click()
+    assert page.evaluate("state.likes.length + state.dislikes.length") == 0
+    page.get_by_label("Дни с читмилом").select_option("2")
+    page.get_by_label("Добавлять вкусняшку на перекус").check()
+    page.locator("#favorite-query").fill("несуществующее блюдо")
+    submit = page.get_by_role("button", name="Подобрать рацион")
+    expect(submit).to_be_enabled()
+    submit.click()
+    week = page.get_by_role("heading", name="Моя неделя")
+    expect(week).to_be_visible()
+    expect(page.locator(".days .treat-day")).to_have_count(2)
+    page.locator(".days .treat-day").first.click()
+    page.get_by_role("button", name="Выбрать блюдо для читмила").click()
+    page.locator("#favorite-query").fill("шакшука")
+    page.locator('[data-favorite-option="shakshuka"]').click()
+    page.get_by_role("button", name="Пересчитать меню").click()
+    expect(week).to_be_visible()
+    page.reload()
+    expect(week).to_be_visible()
+    assert page.evaluate("""() => state.savedWeekMenu.result.days.flatMap(day => day.meals)
+        .filter(meal => meal.isTreatMeal).map(meal => meal.id)""") == ["shakshuka"] * 2
+    page.get_by_role("button", name="Настроить читмилы и перекусы").click()
+    page.locator('[data-remove-favorite="shakshuka"]').click()
+    page.get_by_role("button", name="Пересчитать меню").click()
+    expect(week).to_be_visible()
+    page.reload()
+    expect(week).to_be_visible()
+    expect(page.locator(".days .treat-day")).to_have_count(2)
+    assert page.evaluate("""() => state.favoriteMealIds.length === 0 && state.savedWeekMenu.result.days.every(day =>
+        day.meals.every(meal => !meal.isTreatMeal) && day.meals.some(meal => meal.type === 'snack'))""")
+    # Older saved plans could pin a taste-card like even with an empty favorites list.
+    page.evaluate("""() => {state.likes = ['shakshuka'];
+        const saved = state.savedWeekMenu;
+        saved.key = JSON.stringify({...JSON.parse(saved.key), likes: state.likes});
+        saved.result.favoriteMealIds = state.likes;
+        save()}""")
+    page.reload()
+    expect(week).to_be_visible()
+    assert page.evaluate("state.savedWeekMenu.result.favoriteMealIds") == []
+    page.close()
+
+
 def check_catalog_refresh(browser, base):
     page = browser.new_page()
     page.goto(base)
@@ -226,6 +275,7 @@ def smoke(site):
                 page.close()
             check_yandex_handoff(browser, base)
             check_cooking_tools(browser, base)
+            check_optional_favorites(browser, base)
             check_receipt_week(browser, base)
             check_published_cold(browser, base)
             check_editorial_goals(browser, base)

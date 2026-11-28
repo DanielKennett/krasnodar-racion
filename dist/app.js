@@ -137,7 +137,9 @@ function render() {
     if (scopedFavorites?.length) input.storeTreatFavorites = {[retailer.store + '/' + retailer.branch]:scopedFavorites};
     else delete input.storeTreatFavorites;
     const key = JSON.stringify(input);
-    if (key !== cachedKey && [1,2].includes(state.savedWeekMenu?.version) && state.savedWeekMenu.key === key && state.savedWeekMenu.result?.ok) {
+    const implicitFavorites = input.treatDaysPerWeek > 0 && !input.favoriteMealIds.length &&
+      !scopedFavorites?.length && state.savedWeekMenu?.result?.favoriteMealIds?.length;
+    if (key !== cachedKey && !implicitFavorites && [1,2].includes(state.savedWeekMenu?.version) && state.savedWeekMenu.key === key && state.savedWeekMenu.result?.ok) {
       cachedKey = key;
       cachedResult = state.savedWeekMenu.result;
     }

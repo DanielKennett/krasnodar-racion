@@ -402,7 +402,8 @@
         } else if (cheapest >= bestCost) return;
         if (depth === n) {
           bestScore = possible; bestCost = cost;
-          winner = { picks: picked.slice(), kcal, macros: { protein: p / 10, fat: f / 10, carbs: c / 10 }, cost, favoriteSlot, cap: profile.cap };
+          winner = { picks: picked.slice(), kcal, macros: { protein: p / 10, fat: f / 10, carbs: c / 10 },
+            cost, favoriteSlot, isTreatDay: profile.treat, cap: profile.cap };
           return;
         }
         const next = tail[depth + 1];
@@ -590,7 +591,7 @@
           kcal: item.kcal, macros: { ...item.macros }, servings: size / 100,
           cost: item.readyProduct && item.rubPerKg == null ? null : (toKopecks(fullCost) - beforeMeal) / 100, ingredients };
       });
-      return { day: weekdays[index], isTreatDay: choice.favoriteSlot >= 0, kcalLimit: choice.cap,
+      return { day: weekdays[index], isTreatDay: Boolean(choice.isTreatDay), kcalLimit: choice.cap,
         kcal: choice.kcal, macros: { ...choice.macros }, cost: meals.some(m => m.cost === null) ? null : (toKopecks(fullCost) - beforeDay) / 100, meals };
     });
     const sorted = [...totals].sort(([a], [b]) => info(a).category.localeCompare(info(b).category, 'ru')
@@ -634,7 +635,7 @@
       (type !== 'snack' || !week.snackKinds.length || week.snackKinds.includes(r.snackKind)))
       .flatMap(r => useVariants && type !== 'snack' ? choicesFor(r) : [r]));
     const schedule = week.days.map(d => ({
-      cap:d.kcalLimit, favoriteSlot:d.meals.findIndex(m => m.isTreatMeal), kcal:d.kcal, macros:d.macros,
+      cap:d.kcalLimit, isTreatDay:d.isTreatDay, favoriteSlot:d.meals.findIndex(m => m.isTreatMeal), kcal:d.kcal, macros:d.macros,
       picks:d.meals.map(m => fixedItems.find(v=>v.id===m.id && v.portionGrams===m.portionGrams) ||
         choicesFor(byId.get(m.id)).find(v => (v.portionNote || '') === m.portionNote))
     }));
@@ -1121,7 +1122,7 @@
     const pins = input._pins || [];
     const proteinSnacks = (input._proteinSnacks || []).filter(m => !input._avoidPrevious?.has(m.id) &&
       (!retail || m.ingredients.every(p => retail.unitPrices.has(p.id))));
-    const favoriteMealIds = [...new Set(input.favoriteMealIds?.length || storeItems.length ? (input.favoriteMealIds || []) : (input.likes ?? []))];
+    const favoriteMealIds = [...new Set(input.favoriteMealIds ?? (storeItems.length ? [] : input.likes ?? []))];
     favoriteMealIds.push(...storeItems.map(p => p.id));
     const favorites = new Set(favoriteMealIds);
     const snackKinds = [...new Set(input.snackKinds ?? [])];
@@ -1157,10 +1158,13 @@
     const regularGroups = treatDaysPerWeek || input._avoidPrevious ? groups.map((list,slot) =>
       list.filter(v => !input._avoidPrevious?.has(v.item.id) &&
         (!treatDaysPerWeek || types[slot] === 'snack' || !favorites.has(v.item.id)))) : groups;
-    if (treatDaysPerWeek < 7) {
+    if (treatDaysPerWeek < 7 || !favorites.size) {
       if (regularGroups.some(list => !list.length)) return reject('treat',
         'Для обычных дней нужны блюда вне списка любимых. Уберите часть блюд из любимых или разрешите больше вариантов меню.', { editStep: 9 });
-      profiles.push({ treat: false, cap: kcalLimit, count: 7 - treatDaysPerWeek, patterns: [compilePattern(regularGroups)] });
+      const patterns = [compilePattern(regularGroups)];
+      if (treatDaysPerWeek < 7) profiles.push({ treat: false, cap: kcalLimit, count: 7 - treatDaysPerWeek, patterns });
+      if (treatDaysPerWeek && !favorites.size) profiles.push({ treat: true,
+        cap: kcalLimit === null ? null : kcalLimit + treatExtraKcal, count: treatDaysPerWeek, patterns });
     }
     if (treatDaysPerWeek && storeItems.length) {
       const treats = root.StoreTreats || (typeof require === 'function' && require('./store-treats.js'));
@@ -1184,7 +1188,7 @@
         profiles.push({treat:true,cap:kcalLimit === null ? null : kcalLimit + treatExtraKcal,
           count:dayIndices.size,patterns,dayIndices});
       }
-    } else if (treatDaysPerWeek) {
+    } else if (treatDaysPerWeek && favorites.size) {
       const patterns = [];
       for (let slot = 0; slot < groups.length; slot++) {
         if (types[slot] === 'snack') continue;

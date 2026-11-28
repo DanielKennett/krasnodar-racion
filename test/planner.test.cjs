@@ -30,6 +30,32 @@ test('exact favorite-day count, optional calorie allowance, daily counted snack,
   }
 });
 
+test('days with no named favorite stay editable and respect nutrition, snack and budget settings', () => {
+  const settings = { ...setup, adults: 1, children: 0, budget: 2800, kcalLimit: 1500,
+    macroLimits: highProtein, favoriteMealIds: [], likes: ['shakshuka'], treatExtraKcal: 0 };
+  for (const amount of [0, 2, 7]) {
+    const week = buildMenu({ ...settings, treatDaysPerWeek: amount });
+    assert.equal(week.ok, true, week.message);
+    assert.deepEqual(week.favoriteMealIds, []);
+    assert.equal(week.days.filter(day => day.isTreatDay).length, amount);
+    assert.ok(week.totalCost <= settings.budget);
+    for (const day of week.days) {
+      assert.equal(day.meals.length, 3);
+      assert.ok(day.meals.every(meal => !meal.isTreatMeal));
+      assert.ok(day.kcal <= 1500 && day.macros.protein >= 160);
+    }
+  }
+  const week = buildMenu({ ...setup, kcalLimit: 1500, treatDaysPerWeek: 2, treatExtraKcal: 100,
+    favoriteMealIds: [], includeSnacks: true, snackKinds: [] });
+  assert.equal(week.ok, true, week.message);
+  assert.equal(week.days.filter(day => day.isTreatDay).length, 2);
+  for (const day of week.days) {
+    assert.equal(day.kcalLimit, day.isTreatDay ? 1600 : 1500);
+    assert.ok(day.kcal <= day.kcalLimit);
+    assert.equal(day.meals.filter(meal => meal.type === 'snack').length, 1);
+  }
+});
+
 test('favorites filling every available slot are allowed daily but require alternatives on ordinary days', () => {
   const only = { ...setup, meals: ['breakfast'], favoriteMealIds: ['shakshuka'],
     dislikes: recipes.filter(r => r.id !== 'shakshuka').map(r => r.id) };
