@@ -6,6 +6,48 @@ const prep = require('../dist/grill-prep.js');
 
 const family = {adults:2, children:1, shared:['dinner'], equipment:['Электрогриль']};
 const labels = ['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+test('oven and frying batches use the actual quantities, selected appliance and recipe of each meal', () => {
+  const settings={...family,equipment:['Сковорода на плите','Духовка'],grillPrepDays:2};
+  const choices=planner.mealChoices(settings,'dinner');
+  const oven=choices.find(r=>r.id==='salmon-rice');
+  const pan=choices.find(r=>r.id==='chicken-egg-fold');
+  assert.ok(pan && oven,'both selections must produce cooked dishes');
+  const days=[{day:labels[0],meals:[oven,pan]},{day:labels[1],meals:[structuredClone(oven)]}];
+  const [block]=prep.sessions(days,2,settings);
+  assert.equal(block.batches.length,2);
+  const fish=block.batches.find(b=>b.tool==='Духовка');
+  assert.equal(fish.uses.length,2);
+  assert.equal(fish.ingredients[0].grams,oven.ingredients[0].grams*2);
+  assert.ok(block.batches.some(b=>b.tool==='Сковорода на плите' && b.method===pan.method));
+  assert.ok(prep.exportLines(days,settings).some(line=>line.includes('Духовка')));
+  const solo=prep.sessions(days,2,{...settings,equipment:['Духовка']});
+  assert.equal(solo[0].batches.length,1);
+  assert.equal(solo[0].days[0].meals[1].status,'daily');
+});
+test('a heated grill pan has suitable recipes, and strict minimal cooking offers quick oven and skillet meals', () => {
+  const query=equipment=>planner.eligibleRecipes({equipment,meals:['dinner'],minimalCooking:true,maxCookMinutes:15});
+  for(const tool of ['Сковорода на плите','Духовка']) {
+    assert.ok(query([tool]).some(r=>r.equipment.includes(tool)),tool);
+  }
+  const grillPan=query(['Плита','Сковорода-гриль']).find(r=>r.equipment.includes('Сковорода-гриль'));
+  assert.ok(grillPan);
+  assert.equal(planner.selectedTool(grillPan,['Плита','Сковорода-гриль']),'Сковорода-гриль');
+  assert.ok(query(['Сковорода-гриль']).every(r=>!r.equipment.length));
+});
+test('daily sessions and a two-day batch schedule both respect the tight oven-and-frying week with a snack', () => {
+  const data=require('./fixtures/magnit-992369-2026-11-28.json');
+  const settings={equipment:['Сковорода на плите','Духовка'],adults:1,meals:['breakfast','lunch','dinner'],
+    budget:2800,kcalLimit:1500,macroLimits:{protein:{min:160}},maxCookMinutes:15,minimalCooking:true,
+    retailProducts:data.products,stores:['Магнит'],retailBranch:'992369',retailPricing:{hasCard:true},
+    weekStart:'2026-11-23',includeSnacks:true,snackKinds:['fruit','cookies']};
+  const w=planner.buildMenu(settings);
+  assert.ok(w.ok,w.message);
+  assert.ok(w.retailQuote.totalKop<=280000);
+  assert.ok(w.days.every(d=>d.kcal<=1500 && d.macros.protein>=160));
+  assert.ok(new Set(w.days.flatMap(d=>d.meals.map(m=>m.id))).size>4);
+  assert.equal(prep.sessions(w.days,1,settings).length,7);
+  assert.equal(prep.sessions(w.days,2,settings).length,4);
+});
 const choices = new Map();
 function meal(id, type = 'lunch') {
   if (!choices.has(type)) choices.set(type, planner.mealChoices(family, type, type === 'dinner' ? 2.65 : 1));

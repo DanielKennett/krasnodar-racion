@@ -126,8 +126,8 @@
     const nutrition = mealNutrition(meal);
     if (nutrition) summary.append(element('span', 'meal-macros fine', nutrition));
     const body = element('div', 'recipe-body');
-    const tools = (meal.equipment || []).filter(name => availableEquipment.includes(name));
-    if (tools.length) body.append(element('p', 'recipe-tools fine', 'Техника — ' + tools.map(name => name.toLocaleLowerCase('ru')).join(' / ')));
+    const tool = MenuPlanner.selectedTool(meal,availableEquipment);
+    if (tool) body.append(element('p', 'recipe-tools fine', 'Техника — ' + tool.toLocaleLowerCase('ru')));
     const foods = element('ul');
     for (const item of meal.ingredients) {
       foods.append(element('li', '', item.name + ' — ' + weight(item.grams)));
@@ -136,7 +136,7 @@
     body.append(element('strong', '', meal.readyProduct ? 'Порция из магазина' : quantity(meal)), foods,
       element('strong', '', meal.readyProduct ? 'О продукте' : 'Как приготовить'));
     const steps = element('ol', 'method-steps');
-    for (const instruction of meal.method.split(/(?<=[.!?])\s+(?=[А-ЯЁ])/u)) {
+    for (const instruction of GrillPrep.instructions(meal,tool).split(/(?<=[.!?])\s+(?=[А-ЯЁ])/u)) {
       steps.append(element('li', '', instruction));
     }
     body.append(steps);
@@ -287,7 +287,9 @@
         if (nutrition) lines.push(nutrition);
         lines.push(quantity(meal));
         for (const row of meal.ingredients) lines.push('  • ' + row.name + ' — ' + weight(row.grams));
-        lines.push(meal.method);
+        const tool=MenuPlanner.selectedTool(meal,state.equipment);
+        if (tool) lines.push('Техника — '+tool);
+        lines.push(GrillPrep.instructions(meal,tool));
       }
     }
     lines.push(...(window.GrillPrep?.exportLines(result.days,state) || []), '', 'ПОКУПКИ НА НЕДЕЛЮ');
@@ -459,7 +461,7 @@
     nav.setAttribute('aria-label', 'Разделы результата');
     const panel = element('div');
     const sections = [['menu', 'Меню'], ['shopping', 'Покупки']];
-    if (state.equipment.includes('Электрогриль')) sections.splice(1, 0, ['prep', 'Заготовки']);
+    if (GrillPrep.available(state)) sections.splice(1, 0, ['prep', 'Заготовки']);
     const controls = [];
     function showSection(tab) {
       for (const [control, key] of controls) {

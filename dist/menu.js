@@ -203,7 +203,11 @@
     recipe(item.id, item.name, item.meals, item.equipment, item.quantities, item.method, item.minutes);
     Object.assign(recipes[recipes.length - 1], { category: item.category, minimalPrep: item.minimalPrep, snackKind: item.snackKind });
   }
+  const skilletMeals = new Set(['shakshuka','herb-omelette','pepper-egg-curd','oat-curd-pancake',
+    'bean-egg-bread','chicken-egg-fold','turkey-egg-tomato','fish-egg-scramble','quick-chicken-eggy-bread',
+    'chicken-apple-compote','skillet-chicken-flatbread','chicken-flatbread-turnover']);
   for (const item of recipes) {
+    if (skilletMeals.has(item.id)) item.equipment = [...item.equipment,'Сковорода на плите'];
     item.minimalPrep = item.minimalPrep ?? (!item.equipment.length && item.minutes <= 15);
     if (!item.category) {
       if (/суп|борщ|похл[её]бка|уха\b/i.test(item.name)) item.category = 'Супы';
@@ -760,7 +764,8 @@
       }
       // A different cut or side can use the remainder of an already paid pack.
       // On tight weeks, also adjust one other serving to keep the day's protein.
-      if (input.minimalCooking && Number.isFinite(cap)) {
+      const repeatingWeek = new Set(rotated.flatMap(day=>day.picks.map(item=>item.id))).size < types.length*4;
+      if ((input.minimalCooking || repeatingWeek) && Number.isFinite(cap)) {
         const uses=new Map();
         for (const day of rotated) for (const m of day.picks) uses.set(m.id,(uses.get(m.id)||0)+1);
         const keepsBudget = () => {
@@ -1211,13 +1216,23 @@
     const { excluded, unknown } = exclusionsFor(terms);
     return { ids: [...excluded], unknown };
   }
+  function resolveTool(item, available) {
+    const choices = item.equipment || [];
+    const heat = available.has('плита') || available.has('сковорода на плите');
+    if (heat && available.has('сковорода-гриль') && choices.includes('Сковорода-гриль')) return 'Сковорода-гриль';
+    if (available.has('сковорода на плите') && choices.includes('Сковорода на плите')) return 'Сковорода на плите';
+    return choices.find(tool=>tool!=='Сковорода-гриль' && available.has(normalize(tool))) || '';
+  }
+  function selectedTool(item,equipment) {
+    return resolveTool(item,new Set((equipment || []).map(normalize)));
+  }
   function filteredFoods(input) {
     const { excluded, unknown } = exclusionsFor(input.exclusions ?? []);
     if (unknown.length) return [];
     const equipment = new Set((input.equipment ?? ['Плита']).map(normalize)), dislikes = new Set(input.dislikes ?? []);
     return recipes.filter(item => diets[item.diet] <= diets[input.diet ?? 'all'] && !dislikes.has(item.id)
       && !item.ingredients.some(part => excluded.has(part.id))
-      && (!item.equipment.length || item.equipment.some(tool => equipment.has(normalize(tool)))));
+      && (!item.equipment.length || resolveTool(item,equipment)));
   }
   function kitchenFits(item, maxMinutes, minimalCooking) {
     return (!maxMinutes || item.minutes <= maxMinutes) && (!minimalCooking || (item.minimalPrep && item.minutes <= 15));
@@ -1241,7 +1256,7 @@
       return assemble([day],[type],[size],null,{},null,[]).days[0].meals[0];
     });
   }
-  const api = { recipes, tasteOptions, buildMenu, getExcludedProducts, eligibleRecipes, eligibleSnackKinds, mealChoices,
+  const api = { recipes, tasteOptions, buildMenu, getExcludedProducts, eligibleRecipes, eligibleSnackKinds, mealChoices, selectedTool,
     ingredientInfo:id => Object.hasOwn(catalog,id) ? catalog[id] : null };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.MenuPlanner = api;

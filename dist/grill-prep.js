@@ -2,6 +2,7 @@
   'use strict';
 
   const recipes = new Map();
+  const planner = root.MenuPlanner || (typeof require === 'function' && require('./menu.js'));
   const mealLabels = {breakfast:'Завтрак',lunch:'Обед',dinner:'Ужин',snack:'Перекус'};
 
   // Each entry describes a separable cooking operation. The actual grams come
@@ -116,8 +117,25 @@
     return Array.from(totals.values(), item => ({id:item.id,name:item.name,grams:item.hundredths / 100}));
   }
 
+  function available(state) {
+    return (state.equipment || []).some(tool=>tool !== 'Сковорода-гриль');
+  }
+  function instructions(meal,tool) {
+    const baking = tool === 'Духовка' || tool === 'Аэрогриль';
+    switch (meal.id) {
+      case 'ratatouille': return meal.method.replace('Тушите на малом огне или запекайте при 190 °C',baking ? 'Запекайте при 190 °C' : 'Тушите на малом огне');
+      case 'rice-peppers': return meal.method.replace('тушите под крышкой или запекайте накрытыми при 190 °C',baking ? 'запекайте под крышкой при 190 °C' : 'тушите под крышкой');
+      case 'fish-potatoes': return meal.method.replace('Готовьте на пару, запекайте или тушите с небольшим количеством воды',
+        baking ? 'Запекайте под крышкой при 190 °C с небольшим количеством воды' : tool==='Пароварка' ? 'Готовьте на пару' : 'Тушите с небольшим количеством воды');
+      case 'rice-pumpkin': return tool === 'Микроволновка' ? meal.method : meal.method.replace(' Для микроволновки возьмите глубокую миску и перемешивайте каждые 4 минуты.','');
+      case 'ready-pilaf-salad': return meal.method.replace('в микроволновке или на сковороде с ложкой воды',tool==='Микроволновка' ? 'в микроволновке' : 'на сковороде с ложкой воды');
+      case 'rice-curd-bake': return meal.method.replace('в смазанную чашу или толстостенную сковороду',tool==='Мультиварка' ? 'в смазанную чашу' : 'в смазанную толстостенную сковороду');
+      case 'rice-cheese-balls': return meal.method.replace('в смазанной чаше или сковороде',tool==='Мультиварка' ? 'в смазанной чаше' : 'на смазанной сковороде');
+      default: return meal.method;
+    }
+  }
   function sessions(days, span, state) {
-    const step = span === 3 ? 3 : 2;
+    const step = span === 1 || span === 3 ? span : 2;
     const schedule = [];
     for (let start = 0; start < days.length; start += step) {
       const groups = new Map();
@@ -126,15 +144,22 @@
           const label = meal.storeTreatKind === 'dessert' ? 'Десерт' : mealLabels[meal.type];
           const slot = {name:meal.name,label,portions:portions(meal,state),prepared:[],fresh:[]};
           const ready = meal.readyProduct || meal.isReadySwap || meal.isStoreTreat;
-          const grill = meal.equipment?.includes('Электрогриль');
+          const tool = planner.selectedTool(meal,state.equipment);
+          const grill = tool === 'Электрогриль';
+          slot.tool = tool;
           slot.status = ready ? 'ready' : grill ? 'fresh' : 'daily';
           if (ready) slot.toServe = meal.ingredients.map(({id,name,grams}) => ({id,name,grams}));
-          if (ready || !grill) return slot;
+          if (ready || !tool) return slot;
+          // Mix cold drinks and reheat ready-made dishes just before serving.
+          if (tool === 'Блендер' || ['ready-pilaf-salad','ready-lentil-pita'].includes(meal.id)) return slot;
+          const operations = grill ? recipes.get(meal.id) || [] : [{
+            key:tool+'/'+meal.id,name:meal.name,method:instructions(meal,tool),ingredients:meal.ingredients.map(i=>i.id)
+          }];
           const prepared = new Map();
-          for (const operation of recipes.get(meal.id) || []) {
+          for (const operation of operations) {
             const ingredients = meal.ingredients.filter(i => operation.ingredients.includes(i.id));
             if (!ingredients.length) continue;
-            if (!groups.has(operation.key)) groups.set(operation.key, {...operation,totals:new Map(),uses:[]});
+            if (!groups.has(operation.key)) groups.set(operation.key, {...operation,tool,totals:new Map(),uses:[]});
             const batch = groups.get(operation.key);
             const allocation = [];
             for (const ingredient of ingredients) {
@@ -155,13 +180,13 @@
             const remainder = Math.round(part.grams * 100) - (prepared.get(part.id)?.hundredths || 0);
             if (remainder > 0) slot.fresh.push({...part, grams:remainder / 100});
           }
-          if (slot.prepared.length) slot.status = 'prepped';
+          if (slot.prepared.length) slot.status = grill ? 'prepped' : 'recipe';
           return slot;
         });
         return {index:start + offset,name:day.day,meals};
       });
-      const batches = Array.from(groups.values(), ({key,name,method,totals,uses}) =>
-        ({key,name,method,uses,ingredients:weights(totals)}));
+      const batches = Array.from(groups.values(), ({key,name,method,tool,totals,uses}) =>
+        ({key,name,method,tool,uses,ingredients:weights(totals)}));
       schedule.push({days:sessionDays,batches});
     }
     return schedule;
@@ -180,7 +205,7 @@
   }
   function controls(state, group) {
     const choices = [[0,'В день еды'],[2,'На 2 дня'],[3,'На 3 дня']];
-    return '<fieldset class="time-filter grill-filter"><legend>Когда готовить на электрогриле?</legend><div class="time-choices">' +
+    return '<fieldset class="time-filter grill-filter"><legend>Когда готовить?</legend><div class="time-choices">' +
       choices.map(([value,label]) => '<label class="time-choice"><input type="radio" name="' + group + '" value="' + value + '"' +
         (selectedSpan(state) === value ? ' checked' : '') + '><span>' + label + '</span></label>').join('') + '</div></fieldset>';
   }
@@ -232,13 +257,13 @@
     details.append(el('summary',sessionTitle(session)));
     if (session.batches.length) {
       details.append(el('h3','Что приготовить'),el('p',
-        'Взвесь продукты до гриля. Отмерь доли для каждого блюда перед жаркой и держи их отдельно на пластинах. Готовь в один слой, при необходимости в несколько заходов.','fine'));
+        'Вес указан до приготовления. Готовь горячую часть на все порции сразу. Свежие добавки и заправку оставь до подачи.','fine'));
       const batches = el('ul','','grill-batches');
       for (const batch of session.batches) {
         const item = el('li');
         const title = el('div','','grill-batch-heading');
         title.append(el('strong',batch.name),el('span',batchPortions(batch.uses),'grill-portions'));
-        item.append(title,el('p',amountList(batch.ingredients)),el('p',batch.method,'fine'));
+        item.append(title,el('p',batch.tool,'fine'),el('p',amountList(batch.ingredients)),el('p',batch.method,'fine'));
         if (batch.uses.length === 1) {
           const use = batch.uses[0];
           item.append(el('p',use.day + ' · ' + use.label.toLocaleLowerCase('ru') + ' · ' + use.name,'fine'));
@@ -252,13 +277,13 @@
       }
       details.append(batches,el('h3','Как разложить по дням'),
         el('p','Подпиши контейнеры днём и приёмом пищи. Ниже указан вес до приготовления. Семейную заготовку подели по исходным долям. Хлеб и лаваш можно подрумянить перед едой.','fine'));
-    } else details.append(el('p','На эти дни заготовок для гриля нет. Блюда для подачи перечислены ниже.','fine'));
+    } else details.append(el('p','На эти дни всё можно собрать или разогреть перед подачей.','fine'));
     for (const day of session.days) {
       details.append(el('h4',day.name));
       for (const meal of day.meals) {
         const box = el('div','','grill-slot');
         box.append(el('strong',meal.label + ' · ' + meal.name),el('p',portionsLabel(meal.portions),'fine'));
-        if (meal.prepared.length) box.append(el('p','В контейнер — ' + meal.prepared.map(i => splitWeight(i,meal.portions)).join(', ')));
+        if (meal.prepared.length) box.append(el('p',(meal.status==='recipe' ? 'На порцию с добавками — ' : 'В контейнер — ') + meal.prepared.map(i => splitWeight(i,meal.portions)).join(', ')));
         if (meal.fresh.length) box.append(el('p','В день подачи — ' + meal.fresh.map(i => splitWeight(i,meal.portions)).join(', '),'fine'));
         if (meal.status === 'ready') box.append(el('p',readyServing(meal),'fine'));
         if (meal.status === 'daily') box.append(el('p','Приготовь в этот день по карточке блюда.','fine'));
@@ -277,10 +302,9 @@
     content.insertAdjacentHTML('afterbegin', controls(state,'grill-prep-result'));
     function update() {
       const span = selectedSpan(state);
-      summary.textContent = 'Заготовки на электрогриле' + (span ? ' · на\u00a0' + span + '\u00a0дня' : '');
+      summary.textContent = 'План готовки' + (span ? ' · на\u00a0' + span + '\u00a0дня' : '');
       schedule.replaceChildren();
-      if (!span) { schedule.append(el('p','Каждое блюдо готовится в день подачи.','fine')); return; }
-      const result = sessions(days,span,state);
+      const result = sessions(days,span || 1,state);
       for (const session of result) schedule.append(renderSession(session));
       if (result.some(s => s.batches.length)) {
         const footnote = el('p',safety + ' ','fine grill-storage');
@@ -306,19 +330,19 @@
 
   function exportLines(days, state) {
     const span = selectedSpan(state);
-    if (!span || !state.equipment.includes('Электрогриль')) return [];
-    const result = sessions(days,span,state);
-    const lines = ['','ЗАГОТОВКИ НА ЭЛЕКТРОГРИЛЕ · НА ' + span + ' ДНЯ',
-      'Взвесь продукты до жарки. Разложи порции отдельно по дням и приёмам пищи.'];
+    if (!available(state)) return [];
+    const result = sessions(days,span || 1,state);
+    const lines = ['',span ? 'ЗАГОТОВКИ НА ' + span + ' ДНЯ' : 'ГОТОВКА ПО ДНЯМ',
+      'Взвесь продукты до приготовления. Свежие добавки оставь до подачи.'];
     for (const session of result) {
       lines.push('',sessionTitle(session));
       for (const batch of session.batches) {
-        lines.push(batch.name + ' · ' + batchPortions(batch.uses) + ' — ' + amountList(batch.ingredients),batch.method);
+        lines.push(batch.tool + ' · ' + batch.name + ' · ' + batchPortions(batch.uses) + ' — ' + amountList(batch.ingredients),batch.method);
         for (const use of batch.uses) lines.push('  • ' + use.day + ' · ' + use.label + ' · ' + use.name + ' — ' + amountList(use.ingredients));
       }
       for (const day of session.days) for (const meal of day.meals) {
         lines.push(day.name + ' · ' + meal.label + ' · ' + meal.name + ' · ' + portionsLabel(meal.portions));
-        if (meal.prepared.length) lines.push('В контейнер — ' + meal.prepared.map(i => splitWeight(i,meal.portions)).join(', '));
+        if (meal.prepared.length) lines.push((meal.status==='recipe' ? 'На порцию с добавками — ' : 'В контейнер — ') + meal.prepared.map(i => splitWeight(i,meal.portions)).join(', '));
         if (meal.fresh.length) lines.push('В день подачи — ' + meal.fresh.map(i => splitWeight(i,meal.portions)).join(', '));
         if (meal.status === 'ready') lines.push(readyServing(meal));
         if (meal.status === 'daily') lines.push('Приготовь в этот день по карточке блюда.');
@@ -327,7 +351,7 @@
     if (result.some(s => s.batches.length)) lines.push('',safety,source);
     return lines;
   }
-  const api = {sessions,selectedSpan,controls,render,exportLines};
+  const api = {sessions,selectedSpan,controls,render,exportLines,available,instructions};
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.GrillPrep = api;
 })(typeof globalThis === 'object' ? globalThis : this);

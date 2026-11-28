@@ -1,11 +1,12 @@
 """Exercise a Pages artifact under a repository URL with Chromium and Playwright."""
 
 import argparse
+import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
-from urllib.parse import quote, urlsplit
+from urllib.parse import parse_qs, quote, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -40,23 +41,50 @@ def check_yandex_handoff(browser, base):
         for term in ("Рис фасованный", "2 уп.", "Батончик тестовый", "210,00", "40,00", "2 800", "Московская, 142"):
             assert term in text, (term, text)
         assert "Купленные яйца" not in text
-        launch = area.get_by_role("link", name="Скопировать заказ и открыть Алису")
+        area.locator("select").select_option("lavka")
+        lavka = area.get_by_role("link", name="Передать заказ в Лавку")
+        expect(lavka).to_be_visible()
+        lavka_params=parse_qs(urlsplit(lavka.get_attribute("href")).query)
+        assert lavka_params.get("alice_apps") and "Батончик тестовый" in json.loads(lavka_params["alice_deeplink"][0])["text"]
+        area.locator("select").select_option("eda")
+        launch = area.get_by_role("link", name="Передать заказ Алисе")
         expect(launch).to_be_visible()
-        if width == 390:
-            page.evaluate("""Object.defineProperty(navigator,'clipboard',
-                {value:{writeText:async()=>{throw new Error('Permission denied');}}})""")
-            launch.click()
-            expect(request).to_be_visible()
-            assert request.evaluate("el => el.selectionEnd-el.selectionStart===el.value.length")
-            launch = area.get_by_role("link", name="Открыть Алису", exact=True)
-        else:
-            page.evaluate("""Object.defineProperty(navigator,'clipboard',
-                {value:{writeText:async text=>{if(text!==document.querySelector('#checkout-test textarea').value)
-                throw new Error('Incomplete order');}}})""")
+        page.evaluate("""Object.defineProperty(navigator,'clipboard',
+            {value:{writeText:async()=>{throw new Error('Permission denied');}}})""")
         page.route("https://alice.yandex.ru/**", lambda route: route.fulfill(body="Alice"))
         launch.click()
-        expect(page).to_have_url("https://alice.yandex.ru/")
+        url = urlsplit(page.url)
+        assert url.hostname == "alice.yandex.ru"
+        prompt = json.loads(parse_qs(url.query)["alice_deeplink"][0])["text"]
+        assert prompt.replace("\u00a0", " ").replace("\u202f", " ") == text
         page.close()
+
+
+def check_cooking_tools(browser, base):
+    page = browser.new_page(viewport={"width":390,"height":844})
+    page.goto(base)
+    page.evaluate("""()=>{Object.assign(state,{step:8,equipment:['Духовка'],grillPrepDays:2});render()}""")
+    expect(page.get_by_role("radio",name="На 2 дня")).to_be_checked()
+    page.get_by_role("button",name="Сковорода на плите",exact=True).click()
+    page.get_by_role("button",name="Каталог рецептов").click()
+    tool = page.get_by_label("Техника",exact=True)
+    expect(tool).to_have_value("mine")
+    tool.select_option("Духовка")
+    page.locator("#catalog-query").fill("тосты с тунцом")
+    expect(page.locator(".catalog-card")).to_have_count(1)
+    tool.select_option("Сковорода на плите")
+    expect(page.locator(".catalog-card")).to_have_count(0)
+    page.get_by_role("button",name="Закрыть каталог").click()
+    page.evaluate("""()=>{Object.assign(state,{step:10,adults:1,children:0,stores:[],budget:10000,
+        diet:'all',meals:['breakfast','lunch','dinner']});save();render()}""")
+    page.get_by_role("button",name="Заготовки",exact=True).click()
+    expect(page.locator(".grill-session")).to_have_count(4)
+    page.get_by_role("radio",name="В день еды").check()
+    expect(page.locator(".grill-session")).to_have_count(7)
+    page.get_by_role("radio",name="На 3 дня").check()
+    page.reload()
+    expect(page.locator(".grill-session")).to_have_count(3)
+    page.close()
 
 
 def check_catalog_refresh(browser, base):
@@ -156,6 +184,7 @@ def smoke(site):
                 assert not errors, errors
                 page.close()
             check_yandex_handoff(browser, base)
+            check_cooking_tools(browser, base)
             check_catalog_refresh(browser, base)
         finally:
             browser.close()

@@ -7,7 +7,7 @@
   const meal = document.getElementById('catalog-meal');
   const time = document.getElementById('catalog-time');
   const diet = document.getElementById('catalog-diet');
-  const grill = document.getElementById('catalog-grill');
+  const tool = document.getElementById('catalog-tool');
   const minimal = document.getElementById('catalog-minimal');
   const category = document.getElementById('catalog-category');
   const exclusions = document.getElementById('catalog-exclusions');
@@ -28,6 +28,7 @@
   let matches = [];
   let shown = 0;
   let exclusionKey;
+  let appliedKitchen;
   let excludedProducts = new Set();
   let unknownTerms = [];
 
@@ -156,9 +157,11 @@
       if (time.value === 'long' && recipe.minutes <= 60) return false;
       if (maxMinutes && recipe.minutes > maxMinutes) return false;
       if (diet.value && dietLevels[recipe.diet] > dietLevels[diet.value]) return false;
-      return !grill.checked || recipe.equipment.includes('Электрогриль');
+      if (tool.value==='mine') return !recipe.equipment.length || Boolean(MenuPlanner.selectedTool(recipe,state.equipment));
+      if (tool.value==='cold') return !recipe.equipment.length;
+      return !tool.value || recipe.equipment.includes(tool.value);
     });
-    const otherFilters = Boolean(query.value || meal.value || time.value || diet.value || grill.checked || minimal.checked || category.value);
+    const otherFilters = Boolean(query.value || meal.value || time.value || diet.value || tool.value || minimal.checked || category.value);
     const hasFilters = otherFilters || exclusions.checked;
     reset.hidden = !otherFilters && (exclusionGroup.hidden || exclusions.checked);
     const noun = { one: 'рецепт', few: 'рецепта', many: 'рецептов' }[plurals.select(catalog.length)] || 'рецептов';
@@ -180,8 +183,15 @@
       const categories = [...new Set(catalog.flatMap(entry => [...entry.categories]).filter(Boolean))];
       categories.sort((a, b) => a.localeCompare(b, 'ru'));
       for (const value of categories) category.add(new Option(value, value));
+      for (const [,name] of equipmentTiles) tool.add(new Option(name,name));
     }
-    if (syncExclusions()) filterCatalog();
+    const kitchenKey=JSON.stringify([state.step>=8,state.equipment]);
+    if (kitchenKey!==appliedKitchen) {
+      tool.value=state.step>=8 ? 'mine' : '';
+      appliedKitchen=kitchenKey;
+    }
+    syncExclusions();
+    filterCatalog();
     dialog.showModal();
   });
   close.addEventListener('click', () => dialog.close());
@@ -192,10 +202,10 @@
     if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
   query.addEventListener('input', filterCatalog);
-  for (const control of [meal, time, diet, grill, minimal, category, exclusions]) control.addEventListener('change', filterCatalog);
+  for (const control of [meal, time, diet, tool, minimal, category, exclusions]) control.addEventListener('change', filterCatalog);
   reset.addEventListener('click', () => {
-    query.value = meal.value = time.value = diet.value = category.value = '';
-    grill.checked = minimal.checked = false;
+    query.value = meal.value = time.value = diet.value = category.value = tool.value = '';
+    minimal.checked = false;
     exclusions.checked = !exclusionGroup.hidden;
     filterCatalog();
     query.focus();

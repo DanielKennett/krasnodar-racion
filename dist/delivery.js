@@ -62,15 +62,17 @@
       }
     });
   }
-  function yandexHandoff(panel, state, data, basket, list) {
+  function yandexHandoff(panel, state, data, basket, list, key) {
+    const lavka = key === 'lavka';
+    const service = lavka ? 'Яндекс Лавке' : 'Яндекс Еде';
     const shop = state.stores?.[0] || '';
     const address = data?.address || 'Краснодар';
     const lines = basket ? window.RetailBasket.exportText(data,basket) : list;
     const request = [
-      'Собери предварительную корзину через «Магазины в Яндекс Еде».',
+      lavka ? 'Собери корзину в Яндекс Лавке в Краснодаре.' : 'Собери предварительную корзину через «Магазины в Яндекс Еде».',
       'Магазин для сравнения — ' + [shop,address].filter(Boolean).join(', ') + '.',
       state.budget > 0 ? 'Мой бюджет на продукты на неделю — ' + formatter.format(state.budget) + ' ₽.' : '',
-      'Проверь по моему адресу наличие и цены в Яндекс Еде. Сохрани фасовки и количества. Предложи согласовать замены и превышение бюджета.',
+      'Проверь по моему адресу наличие и цены в '+service+'. Сохрани фасовки и количества. Предложи согласовать замены и превышение бюджета.',
       'Покажи ссылку на собранную корзину для оформления, сумму товаров после скидок, доставку и сборы отдельно. Заказ я оформлю сам.',
       '',lines
     ].join('\n');
@@ -80,42 +82,45 @@
         {style:'currency',currency:'RUB'});
       panel.append(node('p','delivery-estimate',(partial ? 'По известным ценам ' : 'По ценам ') + (shop || 'магазина') + ' · ' + sum));
     }
-    panel.append(node('p','note','В Алисе открой «Действуй!» и вставь заказ. С опцией «Алиса Плюс» плагин «Магазины в Яндекс Еде» поможет собрать корзину. Итог с доставкой покажет Яндекс Еда.'));
+    const chat = lavka ? services.lavka.url : 'https://alice.yandex.ru/';
+    const direct = new URL(chat);
+    direct.searchParams.set('alice_deeplink',JSON.stringify({text:request}));
+    const fitsLink = direct.href.length < 32000;
+    const note = lavka ? 'Кнопка передаст список агенту Яндекс Лавки. Он подберёт товары по адресу доставки и предложит корзину для проверки.' :
+      'Кнопка отправит список и цены в чат с Алисой. Для сборки корзины нужен доступ к «Магазинам в Яндекс Еде» и режиму «Действуй!» с опцией «Алиса Плюс». Итог и доставку проверь при оформлении.';
+    panel.append(node('p','note',fitsLink ? note : 'Список слишком длинный для передачи по ссылке. Скопируй его целиком и отправь в чат выбранного сервиса.'));
     const actions = node('div','delivery-actions');
-    const launch = openLink('https://alice.yandex.ru/','Скопировать заказ и открыть Алису');
+    const launch = openLink(fitsLink ? direct.href : chat,
+      fitsLink ? (lavka ? 'Передать заказ в Лавку' : 'Передать заказ Алисе') : 'Открыть Алису');
     launch.className='delivery-open primary';
     launch.target='_self';
     const details=node('details','delivery-order');
     const field=node('textarea','delivery-text');
-    field.readOnly=true; field.rows=7; field.value=request; field.setAttribute('aria-label','Запрос для Яндекс Еды');
+    field.readOnly=true; field.rows=7; field.value=request; field.setAttribute('aria-label',lavka ? 'Запрос для Яндекс Лавки' : 'Запрос для Яндекс Еды');
     details.append(node('summary','','Товары, упаковки и цены для передачи'),field);
     const status=node('p','delivery-status fine'); status.setAttribute('role','status');
-    let manual=false;
-    launch.addEventListener('click',async event=>{
-      if (manual || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
+    const copy=node('button','secondary','Скопировать заказ');
+    copy.type='button';
+    copy.addEventListener('click',async ()=>{
       try {
         await navigator.clipboard.writeText(request);
-        // Same-tab navigation works even when the browser waits for clipboard permission.
-        location.assign(launch.href);
+        status.textContent='Заказ скопирован.';
       } catch {
-        manual=true; details.open=true; field.focus(); field.select();
-        status.textContent='Скопируй выделенный заказ, затем открой Алису.';
-        launch.textContent='Открыть Алису';
+        details.open=true; field.focus(); field.select();
+        status.textContent='Браузер выделил заказ для копирования.';
       }
     });
-    actions.append(launch,openLink(services.eda.url,'Открыть каталог Яндекс Еды'));
+    if (fitsLink) details.append(copy);
+    else {details.open=true; actions.append(copy);}
+    actions.append(launch);
+    if (!lavka) actions.append(openLink(services.eda.url,'Открыть каталог Яндекс Еды'));
     panel.append(actions,status,details);
   }
   function handoff(panel, shopping, key, state, data, basket) {
     const service = services[key];
     const list = shoppingText(shopping);
     const actions = node('div','delivery-actions');
-    if (key === 'lavka') {
-      panel.append(node('p','note','Вставь список в чат Лавки. Алиса подберёт упаковки и покажет корзину для проверки.'), actions);
-      copyLink(service.url, 'Скопировать список и открыть чат Лавки', 'Открыть чат Лавки',
-        'Собери корзину в Яндекс Лавке в Краснодаре. Подбери упаковки на указанный вес и покажи корзину для проверки.\n\n' + list, actions);
-    } else if (key === 'magnit' || key === 'pyaterochka') {
+    if (key === 'magnit' || key === 'pyaterochka') {
       panel.append(node('p','note','Добавь нужное количество по карточкам товаров. Автоматическая передача корзины в приложение этой сети сейчас недоступна.'), actions);
       const active = window.RetailShop?.current(state);
       if (active?.store === (key === 'magnit' ? 'magnit' : 'five')) {
@@ -124,7 +129,7 @@
           window.RetailBasket.exportText(data,basket),actions);
       } else copyLink(service.url,'Скопировать список и открыть магазин','Открыть магазин',list,actions);
     } else {
-      yandexHandoff(panel,state,data,basket,list);
+      yandexHandoff(panel,state,data,basket,list,key);
     }
   }
 

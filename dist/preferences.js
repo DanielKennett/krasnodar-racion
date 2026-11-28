@@ -78,9 +78,11 @@ function kitchen() {
     <div class="time-choices">${choices.join("")}<label class="time-choice"><input type="radio" name="cook-time" value="custom" ${state.customCookTime ? "checked" : ""}><span>Своё время</span></label></div>
     ${state.customCookTime ? `<label class="field-label" for="cook-minutes">Минут на одно блюдо</label><input id="cook-minutes" class="text-field" type="number" min="1" max="1440" inputmode="numeric" placeholder="Например, 20" value="${Number(state.maxCookMinutes) || ""}" aria-describedby="cook-time-error"><p id="cook-time-error" class="error" aria-live="polite"></p>` : ""}</fieldset>
     ` +
-    (state.equipment.includes('Электрогриль') ? GrillPrep.controls(state,'grill-prep-kitchen') : '') +
     '<h2 class="section-title kitchen-title">Техника на кухне</h2>' +
-    tiles(equipmentTiles, "equipment", "equipment");
+    tiles(equipmentTiles, "equipment", "equipment") +
+    (state.equipment.includes('Сковорода-гриль') && !state.equipment.some(t=>['Плита','Сковорода на плите'].includes(t)) ?
+      '<p class="fine">Для сковороды-гриль выбери также плиту.</p>' : '') +
+    (GrillPrep.available(state) ? GrillPrep.controls(state,'grill-prep-kitchen') : '');
 }
 function vote(positive) {
   const item = screen.querySelector("[data-taste]")?.dataset.taste;
