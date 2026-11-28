@@ -107,17 +107,20 @@ test('shared SKUs are rounded and counted once, with one common stock limit and 
 
 test('a missing fish switches to an observed compatible SKU only when seven days, stock and price fit', () => {
   const draft = quote();
-  draft.offers.iwashiCan = {...draft.offers.iwashiCan, stock:20, priceKop:1000, nutrients:[65,30,1,0]};
+  draft.offers.tunaCan = {...draft.offers.naturalTunaCan, sku:'other-tuna', stock:20, priceKop:1000, nutrients:[100,24,1,0]};
   draft.offers.naturalTunaCan = {stock:0};
   draft.lastFeesKop = 11800;
   const match = store.replacement(week, draft, 'naturalTunaCan');
-  assert.equal(match?.sku, 'iwashiCan');
+  assert.equal(match?.sku, 'other-tuna');
   const next = store.evaluate(week,{...draft,offers:{...draft.offers,naturalTunaCan:match}});
   assert.ok(next.stockOK && next.days.every(day => day.ok));
   assert.equal(next.totalKop, null);
-  draft.offers.iwashiCan.stock = 0;
+  draft.offers.tunaCan.nutrients = [100,24,12,15];
   assert.equal(store.replacement(week,draft,'naturalTunaCan'), null);
-  draft.offers.iwashiCan.stock = 20;
+  draft.offers.tunaCan.nutrients = [100,24,1,0];
+  draft.offers.tunaCan.stock = 0;
+  assert.equal(store.replacement(week,draft,'naturalTunaCan'), null);
+  draft.offers.tunaCan.stock = 20;
   draft.lastFeesKop = 280000;
   assert.equal(store.replacement(week,draft,'naturalTunaCan'), null);
 });

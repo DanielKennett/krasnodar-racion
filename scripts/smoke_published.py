@@ -98,27 +98,24 @@ def check_published_cold(browser, base):
         quote_panel.locator('[data-focus="store-salad"]').click()
         page.get_by_role("button", name="Нет в наличии", exact=True).click()
         quote_panel.locator('[data-focus="replace-salad"]').click()
-        repair = quote_panel.get_by_label("Запрос для Яндекс Еды").input_value()
-        assert "Нужна замена" in repair and "салат" in repair.lower() and "MGH200" in repair
-        assert "дням 1–7" in repair and "Семейный" in repair
+        repair = quote_panel.get_by_role("link",name="Найти замену в Яндекс Еде")
+        expect(repair).to_be_visible()
+        assert "салат" in unquote(repair.get_attribute("href")).lower().replace("+"," ")
         page.locator('[data-focus="tab-menu"]').click()
         page.locator('[data-focus="tab-cart"]').click()
         direct = page.locator(".rw-delivery")
-        expect(direct.locator("[data-alice-task]")).to_be_visible()
-        assert "нет нужного количества, подбери замену" in direct.get_by_label("Запрос для Яндекс Еды").input_value()
+        expect(direct.locator('[href*="alice.yandex"]')).to_have_count(0)
+        direct.locator("summary").click()
+        expect(direct).to_contain_text("нужна замена")
         page.get_by_role("link", name="Список для доставки").click()
         page.locator("#shared-cart summary").filter(has_text="Список покупок").click()
         expect(page.locator("#shared-cart .delivery-products li").first).to_be_visible()
         cart = json.loads(unquote(urlsplit(page.url).fragment.removeprefix("basket=")))
         assert sum(row[2] for row in cart["items"]) + cart["feesKop"] == expected
         assert cart["budget"] == 2800
-        order = page.locator("#shared-cart").get_by_label("Запрос для Яндекс Еды").input_value()
-        assert "нет нужного количества, подбери замену" in order
-        assert cart["cold"] is True and "без готовки и нагрева" in order
+        assert cart["cold"] is True and cart["replace"]
         assert cart["store"] == "Магнит Семейный" and cart["priceStore"] == "Пятёрочка"
-        assert order.index("Магнит Семейный") < order.index("Пятёрочке")
-        for term in ("синоним", "бренд", "фасовк", "карточк"):
-            assert term in order
+        expect(page.locator("#shared-cart a[href*='/checkout']")).to_have_count(0)
         expect(page.locator("#shared-cart .delivery-estimate")).to_contain_text("Пятёрочка")
         assert len(cart["portions"]) == len(cart["items"]) and all(len(row) == 9 for row in cart["portions"])
         page.get_by_role("button", name="Закрыть корзину").click()

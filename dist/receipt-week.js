@@ -305,15 +305,16 @@
       week = previous ? model.nextWeek(base,previous.ids,previous.products) : model.create(base);
     }
     active = {...(local || {date,week,day:0,tab:'menu',imported:''}),previous};
-    if (url.hash.startsWith('#plan=')) {
+    const fromCheckout = date === window.DeliveryHandoff.verifiedWeek && url.searchParams.get('basket') === '5ka' && !url.hash;
+    if (fromCheckout || url.hash.startsWith('#plan=')) {
       try {
-        const snapshot = unpack(url.hash,date);
+        const snapshot = fromCheckout ? {week:model.create('original'),day:0,tab:'menu'} : unpack(url.hash,date);
         const sharedWeek = packed(snapshot.week);
         const key = JSON.stringify(snapshot.previous ? [sharedWeek,snapshot.previous] : sharedWeek);
         const sameHistory = !local?.previous || !snapshot.previous || JSON.stringify(local.previous) === JSON.stringify(snapshot.previous);
         if (!local || sameHistory && JSON.stringify(packed(local.week)) === JSON.stringify(sharedWeek)) {
           Object.assign(active, snapshot, {imported:key});
-        } else if (local.imported !== key) {
+        } else if (fromCheckout || local.imported !== key) {
           imports = {key,snapshot};
           message('На этом устройстве уже сохранена другая версия недели. Какую открыть?', [
             ['Открыть меню из ссылки', () => finishImport(true)],

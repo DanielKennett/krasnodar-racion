@@ -117,7 +117,9 @@
     let best = null;
     let bestGap = Infinity, lowest = Infinity;
     const previous = isOffer(draft.offers[id]) && draft.offers[id].dailyPercent || Array(7).fill(100);
-    const fees = draft.checkout?.feesKop ?? draft.lastFeesKop ?? 0;
+    const original = isOffer(draft.offers[id]) ? draft.offers[id] : food.products[id];
+    const baseline = model.evaluate(week);
+    const fees = draft.checkout?.feesKop ?? draft.lastFeesKop ?? baseline.basket.feesKop;
     for (const [otherId, other] of Object.entries(draft.offers)) {
       if (otherId === id || food.products[otherId]?.category !== group || !isOffer(other) ||
           !other.stock || other.sku === draft.offers[id]?.sku) continue;
@@ -140,7 +142,16 @@
       }
       const result = evaluate(week, proposed);
       const gap = Math.max(...candidate.dailyPercent.map((value,d) => Math.abs(value/previous[d] - 1)));
-      if (result.stockOK && result.days.every(day => day.ok) && result.subtotalKop + fees <= budget &&
+      const comparable = baseline.days.every((day,d) => day.meals.every(meal => {
+        if (!meal.grams[id]) return true;
+        const serving = (product, percent) => {
+          const grams = meal.grams[id] * percent / 100;
+          return {grams:{portion:grams},nutrients:product.nutrients.map(n => n * grams / 100)};
+        };
+        const match = model.portionMatch(serving(original,previous[d]),serving(candidate,candidate.dailyPercent[d]));
+        return match.similar && match.closeNutrition;
+      }));
+      if (comparable && result.stockOK && result.days.every(day => day.ok) && result.subtotalKop + fees <= budget &&
           (gap < bestGap || gap === bestGap && result.subtotalKop < lowest) && !result.problems.some(p => p.startsWith('Для SKU'))) {
         bestGap = gap;
         lowest = result.subtotalKop;

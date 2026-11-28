@@ -377,7 +377,7 @@
       select.replaceChildren(...groups);
       if (manuallySelected && previous && Array.from(select.options).some(o=>o.value===previous)) select.value = previous;
       select.disabled = !select.options.length;
-      status.textContent = similar.length ? 'Вес в пределах ±20%, калории и белок близки к исходной порции.' :
+      status.textContent = similar.length ? 'Вес в пределах ±20%, калории и БЖУ близки к исходной порции.' :
         'Похожей порции в пределах лимитов нет.' + (showAll.checked ? '' : ' Можно посмотреть все варианты.');
       update();
     }
@@ -420,6 +420,15 @@
       const how = details(meal.coldReady ? 'Подача' : 'Рецепт', 'method-' + c.day + '-' + i, el('p', '', meal.method),
         el('p','rw-muted','Инвентарь · '+meal.tool),
         el('p', 'rw-muted', 'На порцию · ' + nutritionLine(meal.nutrients)));
+      if (Object.hasOwn(root.ReceiptWeekOriginal.recipes, meal.id)) {
+        let serve;
+        if (meal.grams.chicken) serve = meal.grams.bread
+          ? 'Нарежь готовую грудку. Подай с хлебом и остальными продуктами порции.'
+          : 'Соедини порции готовой грудки, овощей и, если есть в составе, каши. Для супа долей воды или бульона и прогрей.';
+        else if (meal.grams.oats) serve = 'Возьми порцию готовой каши. Добавь оставшиеся продукты по граммам из карточки.';
+        else if (meal.grams.apple) serve = 'Нарежь яблоко и подай свежим с остальными продуктами порции.';
+        if (serve) how.prepend(el('p','','Подача из заготовок · ' + serve));
+      }
       if (meal.published) {
         if (meal.note) how.append(el('p','rw-footnote',meal.note));
         if (meal.timeNote) how.append(el('p','rw-footnote',meal.timeNote));
@@ -482,7 +491,7 @@
       storage.append(el('p', '', 'В день покупки раздели сырое филе на партии. То, что понадобится на дни 4–7, заморозь. Накануне готовки переложи следующую партию в холодильник.'));
     }
     storage.append(el('p', '', 'Готовые блюда разложи по неглубоким контейнерам и поставь в холодильник при температуре до 4 °C в течение двух часов. Разогревай только нужную порцию.'));
-    section.append(storage);
+    section.append(el('p','rw-footnote','Три заготовки на неделю. В начале каждой партии приготовь горячие блюда по рецептам на эти дни и сразу раздели по контейнерам. Свежие овощи, салат и сладкое добавляй перед едой.'),storage);
     for (const group of current.prep) {
       const title = 'Дни ' + (group.firstDay + 1) + '–' + (group.lastDay + 1);
       const article = el('article', 'rw-batch', el('div', 'rw-section-head',
@@ -490,6 +499,11 @@
       if (group.batchGrams.chicken) {
         article.append(el('p', 'rw-batch-quantity', weight(group.batchGrams.chicken) + ' сырого филе'));
         if (group.chickenMethod) article.append(el('p', '', group.chickenMethod));
+      }
+      if (group.grams.oats && group.portions.every(p => Object.hasOwn(root.ReceiptWeekOriginal.recipes,p.id))) {
+        article.append(el('p','rw-batch-quantity','Овсяные хлопья · ' + weight(group.grams.oats)),
+          el('p','','Для быстрой подачи свари все хлопья на воде по инструкции на пачке. Для каждой порции возьми такую же долю готовой каши, как доля сухих хлопьев в партии. Сладкие добавки положи при подаче.'),
+          el('p','','Лук и морковь для горячих блюд можно потушить одной партией без масла. Морковь для бутербродов оставь свежей.'));
       }
       for (const [id, amount] of Object.entries(group.batchGrams)) {
         const product = food().products[id];
@@ -592,12 +606,15 @@
     const total = button('', 'rw-budget', () => c.setTab('cart'), 'budget');
     total.append(el('span', '', 'Примерно за неделю'), el('strong', '', money(cart.totalKop)), el('span', '', 'из 2 800 ₽'),
       el('small', '', (estimated ? 'Оценка по каталогу' : 'По ценам прошлого заказа') + ' · с доставкой и сбором'));
+    const verified = c.week.base !== 'cold' && root.DeliveryHandoff.matchesCheckout(c.date,'Пятёрочка',
+      cart.lines.map(line => [line.name,line.boughtGrams]));
     const published = link('Рецепты с авторами', new URL('#published', location.href).href, 'rw-link');
     const cold = c.week.base === 'cold'
       ? link('Готовые продукты',new URL('#cold',location.href).href,'rw-link')
       : button('Без готовки','rw-link',() => presetDialog(host,c,current,'cold'),'cold-mode');
     const options = el('details','rw-options',el('summary','','Настроить неделю'),el('div','rw-options-content',preset,published,share));
     const box = el('div', 'rw-summary', el('div', 'rw-hero', info, total), el('div', 'rw-actions', cold,options), shareNote);
+    if (verified && c.tab !== 'cart') box.querySelector('.rw-actions').prepend(root.DeliveryHandoff.checkoutLink());
     if (c.previous) box.append(previousWeek(host,c,current));
     return box;
   }

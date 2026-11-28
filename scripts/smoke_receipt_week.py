@@ -58,15 +58,11 @@ def check_cart(page, result):
     cart.get_by_text("Порции и питание на 7 дней", exact=True).click(timeout=1500)
     days_view = cart.locator(".delivery-day")
     expect(days_view).to_have_count(7)
-    request = cart.get_by_label("Запрос для Яндекс Еды")
-    order = request.input_value()
-    assert "MGH200" in order and "фактическую скидку" in order and "Согласуй" not in order
+    expect(cart.locator('[href*="alice.yandex"]')).to_have_count(0)
+    expect(cart.locator('a[href*="/checkout"]')).to_have_count(0)
     for line, portions in zip(result["basket"]["lines"], data["portions"], strict=True):
         days = [sum(meal["grams"].get(line["id"], 0) for meal in day["meals"]) for day in result["days"]]
         assert portions[2:] == days
-        day_text = "/".join(f"{n:g}".replace(".", ",") for n in days)
-        assert day_text in order.replace("\u00a0", "").replace("\u202f", "")
-        assert order.count(line["name"]) == 1
     for day_index, day in enumerate(result["days"]):
         shown = days_view.nth(day_index)
         expect(shown).to_contain_text(f"День {day_index + 1}")
@@ -80,11 +76,6 @@ def check_cart(page, result):
         for nutrient in (0, 1):
             calculated = sum(row[nutrient] * row[2 + day_index] / 100 for row in data["portions"])
             assert abs(calculated - day["nutrients"][nutrient]) < 0.000001
-    promo = cart.get_by_label("Промокод для проверки")
-    promo.fill("")
-    assert "MGH200" not in request.input_value() and "доступные купоны в кассе" in request.input_value()
-    promo.fill("OTHER")
-    assert "OTHER" in request.input_value() and "200 ₽" not in request.input_value()
     cart.get_by_role("button", name="Закрыть корзину").click()
 
 
@@ -220,8 +211,8 @@ def check_basket_history(browser, base):
         assert saved(second_device, date)["week"] == state["week"]
         second_device.locator('[data-focus="tab-cart"]').click()
         second_device.get_by_role("link",name="Список для доставки").click()
-        handoff = second_device.locator("#shared-cart").get_by_label("Запрос для Яндекс Еды").input_value()
-        assert "основные продукты прошлой недели — Тунец Барс" in handoff
+        handoff = json.loads(unquote(urlsplit(second_device.url).fragment.removeprefix("basket=")))
+        assert "Тунец Барс" in handoff["recentFoods"]
         host.locator('[data-focus="next-week"]').click()
         next_state = saved(page, "2027-01-09")
         assert next_state["previous"]["source"] == "menu"

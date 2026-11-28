@@ -5,12 +5,14 @@ const food = () => require('../dist/receipt-week-food');
 
 test('portion comparison distinguishes serving weight from calories and protein', () => {
   const lunch = {grams:{fish:200,side:100},nutrients:[410,32,12,41]};
-  const compare = (grams,kcal,protein) => model().portionMatch(lunch,{grams:{dish:grams},nutrients:[kcal,protein,0,0]});
+  const compare = (grams,kcal,protein,fat=12,carbs=41) => model().portionMatch(lunch,{grams:{dish:grams},nutrients:[kcal,protein,fat,carbs]});
   assert.equal(compare(360,410,32).similar,true);
   assert.equal(compare(361,410,32).similar,false);
   assert.equal(compare(300,385,30).closeNutrition,true);
   assert.equal(compare(300,750,30).closeNutrition,false);
   assert.equal(compare(300,410,4).closeNutrition,false);
+  assert.equal(compare(300,410,32,24,41).closeNutrition,false);
+  assert.equal(compare(300,410,32,12,4).closeNutrition,false);
 });
 
 test('a similar lunch can be found in the cold rotation without shrinking another meal', () => {

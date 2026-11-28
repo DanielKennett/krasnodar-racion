@@ -94,26 +94,10 @@
     }
     function searchStore(row, target) {
       if (target.childElementCount) { target.hidden = !target.hidden; return; }
-      const saved = draft(), offers = saved.offers;
-      const verified = model.evaluate(c.week, saved);
-      const order = current.basket.lines.map(line => {
-        const offer = offers[line.id];
-        const checked = verified.rows.find(r => r.id === line.id);
-        const observed = Boolean(checked?.sku);
-        const product = observed ? offer : root.ReceiptWeekFood.products[line.id];
-        const daily = current.days.map((day, d) => Math.round(day.meals.reduce((g,m) =>
-          g + (m.grams[line.id] || 0), 0) * (observed ? (offer.dailyPercent?.[d] ?? 100) : 100)) / 100);
-        const qty = observed ? Math.ceil(daily.reduce((a,b) => a + b,0) / offer.edibleGrams) + ' × ' + grams(offer.unitGrams) :
-          grams(line.boughtGrams);
-        const shortage = checked.status === 'Нет в наличии' || (observed && verified.lines.some(l =>
-          l.sku === checked.sku && l.units > l.stock));
-        return product.name + (shortage ? ' (нужна замена)' : '') + ' · ' + qty + ' | ' +
-          product.nutrients.slice(0,2).join('/') + ' | ' + daily.join('/');
-      });
-      const item = offers[row.id]?.name || row.name;
-      const text = 'Нужна замена для «' + item + '» (' + row.status + '). Остальной список и граммы нужны для пересчёта.\n' +
-        'Купить | ккал/белок на 100 г | съедобные граммы по дням 1–7:\n' + order.join('\n');
-      root.DeliveryHandoff.replaceInStore(target, store, text, {budget:2800,kcal:1500,protein:160});
+      const product = root.ReceiptWeekFood.products[row.id];
+      const query = product.shortName || row.name;
+      target.append(root.DeliveryHandoff.itemLink(store,query,'Найти замену в Яндекс Еде'),
+        el('p','rw-footnote','Сверь вес и БЖУ порции на карточке, затем внеси данные замены.'));
     }
     function selectStore(edit) {
       const form = el('form','rw-store-form');

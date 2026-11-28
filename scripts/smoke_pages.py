@@ -43,63 +43,46 @@ def check_yandex_handoff(browser, base):
         }""")
         area = page.locator("#checkout-test")
         expect(area.locator("select")).to_have_value("eda")
-        request = area.get_by_label("Запрос для Яндекс Еды")
-        expect(request).to_be_attached()
-        text = request.input_value().replace("\u00a0", " ").replace("\u202f", " ")
-        for term in ("Рис фасованный", "2 уп.", "Батончик тестовый", "Творог", "180 г", "2 800", "Московская, 142", "Магнит Семейный", "Пятёрочке"):
-            assert term in text, (term, text)
-        assert "Купленные яйца" not in text
-        assert "1/2/3/4/5/6/7" in text and "1 700" in text
-        expect(area.locator(".delivery-estimate")).to_contain_text("210,00")
-        storefront = area.get_by_role("link", name="Открыть Магнит в Яндекс Еде")
-        expect(storefront).to_have_count(0)
-        area.locator("select").select_option("magnit")
-        expect(area.locator("[data-alice-task]")).to_be_visible()
-        assert "Рис фасованный" in request.input_value() and "Магнит Семейный" in request.input_value()
-        lookup = area.locator("details").filter(has=page.get_by_text("Найти товары в Яндекс Еде", exact=True))
-        lookup.locator("summary").click()
-        expect(lookup.get_by_role("link")).to_have_count(2)
-        rice = lookup.get_by_role("link", name="Рис фасованный", exact=True)
-        search_url = urlsplit(rice.get_attribute("href"))
-        assert search_url.path == "/retail/magnit_celevaya" and search_url.hostname == "eda.yandex.ru"
-        assert parse_qs(search_url.query) == {"query": ["Рис фасованный"]}
-        rice_row = lookup.get_by_role("listitem").filter(has_text="Рис фасованный")
-        expect(rice_row).to_contain_text("2 уп.")
-        expect(rice_row).to_contain_text("160,00")
+        for service in ("eda","magnit"):
+            area.locator("select").select_option(service)
+            expect(area.locator('[href*="alice.yandex"]')).to_have_count(0)
+            expect(area.locator(".delivery-estimate")).to_contain_text("210")
+            lookup = area.locator("details")
+            lookup.locator("summary").click()
+            expect(lookup.get_by_role("link")).to_have_count(3)
+            rice = lookup.get_by_role("link", name="Рис фасованный", exact=True)
+            url = urlsplit(rice.get_attribute("href"))
+            assert url.hostname == "eda.yandex.ru" and url.path == "/retail/magnit_celevaya"
+            assert parse_qs(url.query) == {"query":["Рис фасованный"]}
+            expect(lookup.get_by_role("listitem").filter(has_text="Рис фасованный")).to_contain_text("2 уп.")
+            expect(lookup.get_by_role("listitem").filter(has_text="Творог")).to_contain_text("нужна замена")
+            expect(lookup).not_to_contain_text("Купленные яйца")
         area.locator("select").select_option("lavka")
-        lavka = area.get_by_role("link", name="Передать заказ в Лавку")
-        expect(lavka).to_be_visible()
-        expect(storefront).to_have_count(0)
-        expect(lookup).to_have_count(0)
-        lavka_params=parse_qs(urlsplit(lavka.get_attribute("href")).query)
-        assert lavka_params.get("alice_apps") and "Батончик тестовый" in json.loads(lavka_params["alice_deeplink"][0])["text"]
-        area.locator("select").select_option("eda")
-        launch = area.get_by_role("link", name="Скопировать и открыть «Действуй!»")
-        expect(launch).to_be_visible()
-        assert "160 г" in text and "1 500" in text
-        page.evaluate("""Object.defineProperty(navigator,'clipboard',
-            {configurable:true,value:{writeText:async()=>{throw new Error('Permission denied');}}})""")
-        page.route("https://alice.yandex.ru/**", lambda route: route.fulfill(body="Alice"))
-        launch.click()
-        expect(request).to_be_visible()
-        assert page.url == base
-        page.evaluate("""Object.defineProperty(navigator,'clipboard',
-            {value:{writeText:async text=>sessionStorage.setItem('copied-order',text)}})""")
-        launch.click()
-        page.wait_for_url("https://alice.yandex.ru/**")
-        url = urlsplit(page.url)
-        assert url.hostname == "alice.yandex.ru" and parse_qs(url.query).get("space") == ["agentic"]
-        assert "alice_deeplink" not in parse_qs(url.query)
-        page.go_back()
-        copied = page.evaluate("sessionStorage.getItem('copied-order')")
-        assert copied.replace("\u00a0", " ").replace("\u202f", " ") == text
+        expect(area.get_by_role("link",name="Открыть Яндекс Лавку")).to_have_attribute("href","https://lavka.yandex.ru/")
+        # The paid-order screen must only be offered for the dated, already assembled goods.
+        page.goto(base + "?week=2026-12-05&basket=5ka")
+        direct = page.get_by_role("link",name="Открыть корзину в Яндекс Еде",exact=True)
+        expect(direct).to_be_visible()
+        expect(direct).to_have_attribute("href","https://eda.yandex.ru/checkout?placeSlug=pyatyorochka_wzrvb")
+        page.locator('[data-focus="tab-cart"]').click()
+        expect(direct).to_be_visible()
+        expect(page.locator(".rw-delivery")).to_contain_text("2 772,20 ₽")
+        assert page.evaluate("""() => {
+            const rows = ReceiptWeekModel.evaluate(ReceiptWeekModel.create('original')).basket.lines.map(l => [l.name,l.boughtGrams]);
+            const matches = DeliveryHandoff.matchesCheckout;
+            return matches('2026-12-05','Пятёрочка',rows) && !matches('2026-12-12','Пятёрочка',rows)
+                && !matches('2026-12-05','Магнит',rows) && !matches('2026-12-05','Пятёрочка',rows.slice(1))
+                && !matches('2026-12-05','Пятёрочка',rows.map(([n,g],i)=>[n,g+(i===0?100:0)]));
+        }""")
+        page.locator('[data-focus="next-week"]').click()
+        expect(direct).to_have_count(0)
         page.close()
 
 
 def check_cooking_tools(browser, base):
     page = browser.new_page(viewport={"width":390,"height":844})
     page.goto(base + "#edge-check")
-    expect(page.get_by_text("Эта вкладка не видит расширение.", exact=False)).to_be_visible()
+    expect(page.get_by_text("Корзина открывается напрямую", exact=False)).to_be_visible()
     page.goto(base + "#recipes")
     expect(page.get_by_role("dialog", name="Каталог рецептов")).to_be_visible()
     page.get_by_label("Время до подачи").select_option("10")

@@ -4,8 +4,8 @@
   const services = {
     vkusvill: { name: 'ВкусВилл', url: 'https://vkusvill.ru/' },
     lavka: {
-      name: 'Яндекс Лавка через Алису',
-      url: 'https://alice.yandex.ru/?alice_apps=70f345ca-f81d-4aeb-8cb2-1c68693c5dc7',
+      name: 'Яндекс Лавка',
+      url: 'https://lavka.yandex.ru/',
     },
     eda: { name: 'Яндекс Еда', url: 'https://eda.yandex.ru/krasnodar' },
     pyaterochka: { name: 'Пятёрочка', url: 'https://5ka.ru/' },
@@ -14,10 +14,28 @@
   const selectedServices = new WeakMap();
   const formatter = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
   const nutritionNumber = new Intl.NumberFormat('ru-RU', {maximumFractionDigits:6});
-  const magnitInEda = 'https://eda.yandex.ru/retail/magnit_celevaya';
-  const aliceTasks = 'https://alice.yandex.ru/?space=agentic&suggest_set=delegate';
-  const promoStorage = 'kuban-yandex-promo-code';
-  let preferredPromo = 'MGH200';
+  const verifiedWeek = '2026-12-05';
+  const verifiedCheckout = 'https://eda.yandex.ru/checkout?placeSlug=pyatyorochka_wzrvb';
+  // Weights and quantities observed in this branch's checkout on 28 November.
+  const purchased = {chicken:4500,curd:180,oats:500,bread:380,salad:180,snickers:50.5,onion:800,carrot:1800,apple:1100};
+
+  function matchesCheckout(date, store, items) {
+    if (date !== verifiedWeek || store !== 'Пятёрочка' || items.length !== Object.keys(purchased).length) return false;
+    const weights = new Map(items.map(([name,grams]) => [name,grams]));
+    return Object.entries(purchased).every(([id,grams]) => weights.get(window.ReceiptWeekOriginal.products[id].name) === grams);
+  }
+
+  function checkoutLink() {
+    const a = openLink(verifiedCheckout,'Открыть корзину в Яндекс Еде');
+    a.className = 'delivery-open primary';
+    return a;
+  }
+  function verifiedPlanUrl() {
+    const url = new URL(location.pathname,location.origin);
+    url.searchParams.set('week',verifiedWeek);
+    url.searchParams.set('basket','5ka');
+    return url.href;
+  }
 
   function node(tag, className, text) {
     const el = document.createElement(tag);
@@ -67,186 +85,52 @@
       }
     });
   }
-  function magnitSearch(basket) {
-    const details = node('details', 'delivery-order');
-    details.append(node('summary', '', 'Найти товары в Яндекс Еде'),
-      node('p', 'fine', 'Выбери товар, чтобы проверить цену и наличие по адресу доставки. Здесь указаны цены выбранного «Магнита».'));
-    const items = node('ul', 'delivery-products');
-    function add(name, quantity) {
-      const url = new URL(magnitInEda);
-      url.searchParams.set('query', name);
-      const link = openLink(url.href, name);
-      link.className = 'retail-link';
-      const row = node('li');
-      row.append(link, node('span', 'fine', quantity));
-      items.append(row);
-    }
-    for (const line of basket.lines) {
-      const total = (line.sumKop / 100).toLocaleString('ru-RU', {style:'currency',currency:'RUB'});
-      add(line.product.name, window.RetailBasket.units(line) + ' = ' + total);
-    }
-    for (const row of basket.missing.filter(row => !row.unavailable)) {
-      add(row.name, [row.grams ? formatter.format(row.grams) + ' г' : '', 'Цена требует проверки'].filter(Boolean).join(' · '));
-    }
-    details.append(items);
-    return details;
+  function shopUrl(store) {
+    if (/магнит/i.test(store)) return 'https://eda.yandex.ru/retail/magnit_celevaya';
+    if (/пят[её]рочк/i.test(store)) return 'https://eda.yandex.ru/retail/paterocka';
+    return services.eda.url;
   }
-  function catalogOrder(basket) {
-    return [...basket.lines.map(line => line.product.name + ' — ' + window.RetailBasket.units(line)),
-      ...basket.missing.map(row => row.name + ' — ' + (row.grams ? formatter.format(row.grams) + ' г' : row.extra + ' ед.') +
-        (row.unavailable ? ' (подбери замену)' : ''))].join('\n');
+  function itemUrl(store, name) {
+    const url = new URL(shopUrl(store));
+    if (url.pathname === '/retail/paterocka') {
+      const product = Object.values(window.ReceiptWeekFood?.products || {}).find(p => p.name === name);
+      if (product?.sourceUrl?.startsWith(url.href + '/product/')) return product.sourceUrl;
+    }
+    url.searchParams.set('query',name);
+    return url.href;
   }
-
-  function yandexHandoff(panel, state, data, basket, list, key, compact = false) {
-    const lavka = key === 'lavka';
-    const shop = state.stores?.[0] || '';
-    const reference = window.RetailShop?.stores?.[shop];
-    const branchName = reference && reference.branch === String(data?.branch) ? reference.label : shop;
-    const family = !lavka && branchName === 'Магнит Семейный';
-    const branch = state.branchLabel || [branchName,data?.address].filter(Boolean).join(', ');
-    const protein = Number(String(state.macroLimits?.protein?.min || '').replace(',', '.'));
-    const caps = [state.hasMacros && protein > 0 && 'белок ≥ ' + formatter.format(protein) + ' г',
-      state.hasLimit && state.kcalLimit > 0 && (state.dailyCaps ? 'предел ккал по дням 1–7: ' + state.dailyCaps :
-        '≤ ' + formatter.format(state.kcalLimit) + ' ккал')].filter(Boolean);
-    function requestFor(code) {
-      return [
-        (lavka ? 'Собери корзину на неделю в Яндекс Лавке.' : 'Собери предварительную корзину на 7 дней через «Магазины в Яндекс Еде».') +
-          (branch ? ' Магазин — ' + branch + '.' : '') + ' Адрес — ' + (state.deliveryAddress || 'сохранённый в сервисе') + '.',
-        [state.budget > 0 && 'К оплате до ' + formatter.format(state.budget) + ' ₽ со всеми сборами.',
-          caps.length && 'На взрослого каждый день ' + caps.join(', ') + '.',
-          state.cold && 'Только готовые продукты без готовки и нагрева.'].filter(Boolean).join(' '),
-        'Добавь товары через плагин. Для отсутствующих проверь карточки по бренду, синонимам и фасовке. Замена той же категории, съедобная порция ±20%, с близкими калориями и белком. Проверь дневные лимиты и цену целых упаковок.',
-        state.recentFoods?.length && 'При подборе замен учти основные продукты прошлой недели — ' + state.recentFoods.join(', ') + '. По возможности выбери другие.',
-        family && 'Если неделя здесь не собирается в бюджет, проверь полный заказ в «Пятёрочке».',
-        !lavka && (code ? 'Проверь промокод ' + code + (code.toUpperCase() === 'MGH200' ? ' (200 ₽ от 1 300 ₽)' : '') +
-          ' и купоны в кассе.' : 'Проверь доступные купоны в кассе.') +
-          ' Выбери наименьшую сумму к оплате. Укажи фактическую скидку или причину отказа.',
-        'Покажи карточку корзины плагина или выданную сервисом ссылку с товарами. Проверь состав, количество и итог с доставкой. Если передать товары нельзя, скажи об этом. Только черновик, без оплаты.',
-        list
-      ].filter(Boolean).join('\n');
-    }
-    const promo = node('input','delivery-select');
-    const promoHint = node('p','fine');
-    if (!lavka) {
-      try { preferredPromo = localStorage.getItem(promoStorage) ?? preferredPromo; } catch { /* Keep this tab's choice. */ }
-      promo.type = 'text';
-      promo.maxLength = 64;
-      promo.autocomplete = 'off';
-      promo.value = preferredPromo;
-      const label = node('label','delivery-service');
-      label.append(node('span','fine','Промокод для проверки'),promo);
-      if (compact) {
-        const settings=node('details','delivery-order');
-        settings.append(node('summary','','Промокод'),label,promoHint);
-        panel.append(settings);
-      } else panel.append(label,promoHint);
-    }
-    const request = requestFor(lavka ? '' : promo.value.trim());
-    if (basket?.lines.length) {
-      const partial = basket.totalKop == null || window.RetailBasket.pendingStock(basket);
-      const sum = ((basket.totalKop ?? basket.subtotalKop)/100).toLocaleString('ru-RU',
-        {style:'currency',currency:'RUB'});
-      panel.append(node('p','delivery-estimate',(shop || 'Магазин') + (partial ? ' · по известным ценам ' : ' · ') + sum));
-    }
-    const chat = lavka ? services.lavka.url : aliceTasks;
-    const direct = new URL(chat);
-    if (lavka) direct.searchParams.set('alice_deeplink',JSON.stringify({text:request}));
-    const fitsLink = direct.href.length < 32000;
-    const note = lavka ? 'Кнопка передаст список агенту Яндекс Лавки. Он подберёт товары по адресу доставки и предложит корзину для проверки.' :
-      'Вставь скопированный список в задачу Алисы и отправь. Алиса проверит товары и итог в Яндекс Еде.';
-    const hint = node('p','note',fitsLink ? note : 'Список слишком длинный для передачи по ссылке. Скопируй его целиком и отправь в чат выбранного сервиса.');
-    if (!lavka) {
-      hint.classList.add('alice-manual');
-      panel.append(node('p','note alice-auto','Кнопка отправит список Алисе. Она проверит наличие, скидки и итог в Яндекс Еде.'));
-    }
-    panel.append(hint);
-    const actions = node('div','delivery-actions');
-    const launch = openLink(fitsLink ? direct.href : chat,
-      fitsLink ? (lavka ? 'Передать заказ в Лавку' : 'Скопировать и открыть «Действуй!»') : 'Открыть Алису');
-    launch.className='delivery-open primary';
-    launch.target='_self';
-    const details=node('details','delivery-order');
-    const field=node('textarea','delivery-text');
-    field.readOnly=true; field.rows=7; field.value=request; field.setAttribute('aria-label',lavka ? 'Запрос для Яндекс Лавки' : 'Запрос для Яндекс Еды');
-    details.append(node('summary','','Посмотреть задание для Алисы'),field);
-    const status=node('p','delivery-status fine'); status.setAttribute('role','status');
-    const copy=node('button','secondary','Скопировать заказ');
-    copy.type='button';
-    async function copyRequest() {
-      try {
-        await navigator.clipboard.writeText(field.value);
-        status.textContent='Заказ скопирован.';
-        return true;
-      } catch {
-        details.open=true; field.focus(); field.select();
-        status.textContent='Браузер выделил заказ для копирования.';
-        return false;
-      }
-    }
-    copy.addEventListener('click',copyRequest);
-    if (!lavka) {
-      function updatePromo() {
-        const code = promo.value.trim();
-        field.value = requestFor(code);
-        promoHint.textContent = code.toUpperCase() === 'MGH200' ? 'По условиям — 200 ₽ от 1 300 ₽. Фактическую скидку покажет касса.' :
-          code ? 'Условия и фактическую скидку покажет касса.' : 'Алиса проверит доступные купоны в кассе.';
-      }
-      updatePromo();
-      promo.addEventListener('input',() => {
-        preferredPromo = promo.value.trim();
-        try { localStorage.setItem(promoStorage,preferredPromo); } catch { /* Keep this tab's choice. */ }
-        updatePromo();
-      });
-      launch.dataset.aliceTask = '';
-      launch.replaceChildren(node('span','alice-manual','Скопировать и открыть «Действуй!»'),
-        node('span','alice-auto','Собрать корзину в Алисе'));
-      field.dataset.aliceOrder = '';
-      const openTask = openLink(aliceTasks,'Открыть «Действуй!» после копирования');
-      openTask.target = '_self';
-      openTask.hidden = true;
-      launch.addEventListener('click',async event => {
-        event.preventDefault();
-        if (await copyRequest()) window.location.assign(aliceTasks);
-        else openTask.hidden = false;
-      });
-      details.append(openTask);
-    }
-    if (fitsLink) details.append(copy);
-    else {details.open=true; actions.append(copy);}
-    actions.append(launch);
-    const magnit = !lavka && data?.store === 'magnit';
-    panel.append(actions,status,details);
-    if (magnit && basket) panel.append(magnitSearch(basket));
-    if (compact) panel.prepend(node('h3','',branchName + ' в Яндекс Еде'),actions);
+  function itemLink(store, name, label = name) {
+    const a = openLink(itemUrl(store,name),label);
+    a.className = 'retail-link';
+    return a;
   }
-  function handoff(panel, shopping, key, state, data, basket, days) {
-    const list = shoppingText(shopping);
-    if (key === 'magnit' || key === 'pyaterochka') {
-      if (data?.store !== (key === 'magnit' ? 'magnit' : 'five')) {
-        state = {...state,stores:[services[key].name]};
-        data = basket = null;
-      }
-      key = 'eda';
+  function showProducts(panel, store, rows) {
+    const details = node('details','delivery-order');
+    details.append(node('summary','','Товары в Яндекс Еде · ' + rows.length));
+    const list = node('ul','delivery-products');
+    for (const row of rows) {
+      const li = node('li');
+      li.append(itemLink(store,row.name),node('span','fine',row.amount + (row.missing ? ' · нужна замена' : '')));
+      list.append(li);
     }
-    let order = basket ? catalogOrder(basket) : list;
-    if (days?.length === 7) {
-      const portions = new Map();
-      days.forEach((day,index) => {
-        for (const meal of day.meals) for (const row of meal.ingredients) {
-          if (!portions.has(row.id)) portions.set(row.id,{name:row.name,grams:Array(7).fill(0)});
-          portions.get(row.id).grams[index] += row.grams / (meal.servings || 1);
-        }
-      });
-      order += '\nВ меню на взрослого, граммы по дням 1–7 (выше — только к покупке):\n' +
-        [...portions.values()].map(row => row.name + ' — ' + row.grams.map(g => formatter.format(g)).join('/')).join('\n');
-      if (state.hasLimit && days.some(day => day.kcalLimit && day.kcalLimit !== Number(state.kcalLimit))) {
-        state = {...state,dailyCaps:days.map(day => formatter.format(day.kcalLimit || state.kcalLimit)).join('/')};
-      }
+    details.append(list);
+    panel.append(details);
+  }
+  function handoff(panel, shopping, key, state, basket) {
+    if (key === 'lavka') {
+      panel.append(openLink(services.lavka.url,'Открыть Яндекс Лавку'));
+      return;
     }
-    yandexHandoff(panel,state,data,basket,order,key);
+    const store = key === 'magnit' || key === 'pyaterochka' ? services[key].name : state.stores?.[0] || '';
+    const rows = basket ? [
+      ...basket.lines.map(line => ({name:line.product.name,amount:window.RetailBasket.units(line)})),
+      ...basket.missing.map(row => ({name:row.name,amount:row.grams ? formatter.format(row.grams) + ' г' : (row.extra || 1) + ' шт.',missing:row.unavailable}))
+    ] : shopping.map(row => ({name:row.name,amount:formatter.format(row.grams) + ' г'}));
+    if (basket) panel.append(node('p','delivery-estimate','По каталогу · ' + formatter.format((basket.totalKop ?? basket.subtotalKop)/100) + ' ₽'));
+    showProducts(panel,store,rows);
   }
 
-  function render(container, shopping, state, days) {
+  function render(container, shopping, state) {
     const bought = new Set(state.resultBought || []);
     const inventory = window.PantryLedger ? PantryLedger.amounts(PantryLedger.read(),state) : {};
     const needed = window.PantryLedger ? PantryLedger.net(shopping,inventory) : shopping;
@@ -296,7 +180,7 @@
         }
         window.VkusvillCart.render(panel, order);
       } else {
-        handoff(panel,order,key,state,data,basket,days);
+        handoff(panel,order,key,state,basket);
       }
     }
     select.addEventListener('change', () => {
@@ -390,7 +274,7 @@
           !/^[\p{L}\p{N}][\p{L}\p{N} .,/–—-]{1,149}$/u.test(cart.deliveryAddress))) throw new Error();
       if (cart.placeSlug !== undefined && (typeof cart.placeSlug !== 'string' ||
           !/^[a-z0-9_]{1,90}$/.test(cart.placeSlug))) throw new Error();
-      const lines = [], list = node('ul','delivery-products');
+      const lookupRows = [], list = node('ul','delivery-products');
       let total = 0;
       for (const [index, row] of cart.items.entries()) {
         if (!Array.isArray(row) || row.length !== 3) throw new Error();
@@ -405,17 +289,16 @@
         const amount = quantity + ' · ' + formatter.format(priceKop / 100) + ' ₽';
         const li = node('li');
         const label = cart.replace?.includes(index) ? name + ' (нет нужного количества, подбери замену)' : name;
-        li.append(node('span','',label), node('span','fine',amount));
+        li.append(itemLink(cart.store,name,label), node('span','fine',amount));
         list.append(li);
+        lookupRows.push({name,amount,missing:cart.replace?.includes(index)});
         if (cart.portions) {
           const portions = cart.portions[index];
           if (!Array.isArray(portions) || portions.length !== 9 ||
               !portions.every(n => Number.isFinite(n) && n >= 0) || portions[0] > 1000 || portions[1] > 100) throw new Error();
           const days = portions.slice(2), consumed = days.reduce((sum,n) => sum + n,0);
           if (!consumed || consumed > grams + 0.01) throw new Error();
-          lines.push(label + ' — ' + quantity + ' | ' + portions.slice(0,2).map(n => nutritionNumber.format(n)).join('/') +
-            ' | ' + days.map(n => nutritionNumber.format(n)).join('/'));
-        } else lines.push(label + ' — ' + quantity);
+        }
       }
       const panel = node('div','delivery-panel');
       content.append(panel);
@@ -437,13 +320,16 @@
           if (cart.kcal === 1500 && cart.protein === 160 && cart.budget === 2800) content.append(nextWeekFromCart(cart));
         }
       }
-      const settings = {stores:[cart.store], budget:cart.budget, hasLimit:true, kcalLimit:cart.kcal, cold:cart.cold,
-        hasMacros:true, macroLimits:{protein:{min:cart.protein}}, deliveryAddress:cart.deliveryAddress, branchLabel:cart.branchLabel,
-        recentFoods:Array.isArray(cart.recentFoods) ? cart.recentFoods.slice(0,3).filter(s =>
-          typeof s === 'string' && /^[\p{L}\p{N}][\p{L}\p{N} .,()%+«»/–—-]{0,109}$/u.test(s)) : []};
-      const heading = cart.portions ? 'Товар — купить | ккал/белок на 100 г по меню | съедобные граммы по дням 1–7:' :
-        'Купить на неделю. Распредели съедобные граммы по 7 дням:';
-      yandexHandoff(panel, settings, null, null, heading + '\n' + lines.join('\n'), 'eda',compact);
+      const verified = !cart.cold && !cart.mixedPrices && !cart.replace?.length &&
+        matchesCheckout(cart.weekStart,cart.store,cart.items);
+      if (verified) {
+        panel.append(checkoutLink(),node('p','note','Собрано в Пятёрочке · 2 772,20 ₽ с доставкой и сбором. Проверено 28 ноября. Открывай под тем же Яндекс ID.'));
+      } else {
+        panel.append(node('p','note','Эти товары можно добавить в Яндекс Еде по карточкам.'));
+        if (cart.weekStart === verifiedWeek)
+          panel.append(openLink(verifiedPlanUrl(),'Меню собранной корзины Пятёрочки'));
+      }
+      if (compact) showProducts(panel,cart.store,lookupRows);
     } catch {
       content.replaceChildren(node('p','note','Не удалось прочитать список продуктов из ссылки. Открой исходное меню и перейди к корзине ещё раз.'));
     }
@@ -456,9 +342,5 @@
   });
   window.addEventListener('DOMContentLoaded', openSharedCart, {once:true});
   window.addEventListener('hashchange', openSharedCart);
-  function replaceInStore(panel, store, order, limits) {
-    yandexHandoff(panel, {stores:[store], budget:limits.budget, hasLimit:true, kcalLimit:limits.kcal,
-      hasMacros:true, macroLimits:{protein:{min:limits.protein}}, cold:true}, null, null, order, 'eda');
-  }
-  window.DeliveryHandoff = { render, replaceInStore, renderCartList };
+  window.DeliveryHandoff = {render,renderCartList,itemLink,matchesCheckout,checkoutLink,verifiedPlanUrl,verifiedWeek};
 })();
