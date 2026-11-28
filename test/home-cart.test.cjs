@@ -55,6 +55,15 @@ test('задача принадлежит домашней сети и гото�
   assert.equal((await status(job.id)).state,'failed');
   const next=await (await post('jobs',{week:base})).json();await worker('claim');
   await worker('verify',{rows,total:278220});assert.equal((await status(next.id)).state,'done');
+  const retry=await (await post('jobs',{week:base,allowSimilar:true})).json();
+  await worker('claim');
+  await worker('error',{missing:'salad',text:'Нет в наличии'});
+  assert.equal((await status(retry.id)).state,'waiting');
+  const another=await (await worker('claim')).json();
+  assert.ok(another.lines.some(l=>l.id==='fiveOlivier') && !another.lines.some(l=>l.id==='salad'));
+  await worker('verify',{rows:another.lines.map(({title,quantity})=>({title,quantity})),total:278220});
+  const ready=await status(retry.id);
+  assert.equal(ready.state,'done');assert.ok(ready.changes.length);assert.equal(ready.week.slots[0][1],'five-olivier-lunch');
   const expired=await (await post('jobs',{week:base})).json();clock=100000;
   assert.equal((await status(expired.id)).state,'failed');
 });

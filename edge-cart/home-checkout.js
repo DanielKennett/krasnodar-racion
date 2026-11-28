@@ -25,7 +25,13 @@
           !/недоступ|законч|нет в наличии/.test(notice)) {
         const button=[...dialog.querySelectorAll('button')].find(b=>text(b.innerText)==='понятно');
         if(active(button)) button.click();
-      } else if(/нет в наличии|законч|недоступ/.test(notice)) throw Error('Яндекс сообщил об отсутствии товара. '+dialog.innerText.slice(0,160));
+      } else if(/нет в наличии|законч|недоступ/.test(notice)) {
+        const absent=job.lines.find(line=>notice.includes(text(line.title)));
+        if(absent) throw Object.assign(Error('Нет в наличии: '+absent.title),{missing:absent.id});
+        const ok=[...dialog.querySelectorAll('button')].find(b=>text(b.innerText)==='понятно');
+        if(job.known.some(title=>notice.includes(text(title))) && active(ok)) ok.click();
+        else throw Error('Яндекс сообщил об отсутствии товара. '+dialog.innerText.slice(0,160));
+      }
     }
   }
   function checkoutRows() {
@@ -65,7 +71,12 @@
       const card=await until(()=>{
         priceNotice();
         const title=document.querySelector('h1[data-testid="product-full-card-name"]');
-        if(!visible(title) || text(title.textContent)!==text(line.title)) return;
+        if(!visible(title) || text(title.textContent)!==text(line.title)) {
+          const main=document.querySelector('main');
+          if(main && /этот товар (?:закончился|недоступен)|товар больше не прода[её]тся/i.test(main.innerText))
+            throw Object.assign(Error('Нет в наличии: '+line.title),{missing:line.id});
+          return;
+        }
         return title.closest('[class*="UiKitProductFullCard_root"]') || title.closest('[role=dialog]');
       },'Карточка «'+line.title+'» недоступна в этом магазине.');
       await until(()=>{priceNotice();return addressMatches();},'Адрес доставки в Яндекс Еде отличается от домашнего.');
