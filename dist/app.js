@@ -21,6 +21,28 @@ let stockRetryToken = '';
 function matchesBranch(data,active) {
   return active && data && data.store === active.store && String(data.branch) === String(active.branch);
 }
+function sameCatalog(left,right) {
+  return left && right && left.checkedAt === right.checkedAt && left.lastRefreshAt === right.lastRefreshAt &&
+    left.offline === right.offline && left.live === right.live && JSON.stringify(left.products) === JSON.stringify(right.products);
+}
+let lastPublishedCheck = 0;
+async function refreshPublishedCatalog() {
+  const active = RetailShop.current(state);
+  const interval = 5 * 60 * 1000;
+  if (!RetailShop.staticCatalog || document.hidden || active?.store !== 'magnit' || active.branch !== '992369' ||
+      Date.now() - lastPublishedCheck < interval) return;
+  lastPublishedCheck = Date.now();
+  const data = await RetailShop.catalog(state,true);
+  if (!matchesBranch(data,RetailShop.current(state))) return;
+  if (state.step === steps.length && (!resultCatalog || !sameCatalog(data,resultCatalog))) {
+    resultCatalog = data;
+    if (!cachedResult?.ok) cachedKey = '';
+    if (activeWorker) cancelSearch();
+    render();
+    window.dispatchEvent(new Event('retail-shopping-change'));
+  }
+  window.dispatchEvent(new CustomEvent('published-catalog-checked',{detail:data}));
+}
 function cancelSearch() {
   activeWorker?.terminate();
   activeWorker = null;
@@ -132,9 +154,12 @@ function render() {
       menuNotice = 'Обновили сохранённую неделю. Закреплённые порции сохранены, добор белка можно пересчитать.';
     }
     const pantry = ledger ? PantryLedger.amounts(ledger,state) : {};
-    if (cachedResult.ok && retailer) {
+    let week = cachedResult.ok ? MealSwap.apply(cachedResult,state) : cachedResult;
+    const saladTargets = retailer ? SaladReplacement.blocked(state,resultCatalog,week,pantry) : [];
+    if (cachedResult.ok && retailer && !saladTargets.length) {
       const removed = MealSwap.reconcileStock(state,cachedResult,resultCatalog,pantry);
       if (removed.length) {
+        week = MealSwap.apply(cachedResult,state);
         menuNotice = 'Вернули исходные рецепты. В этом магазине закончились продукты для замены — ' + [...new Set(removed)].join(', ') + '.';
         save();
       }
@@ -144,7 +169,7 @@ function render() {
       save();
     }
     window.MealSwap?.bind(state,cachedResult.ok ? cachedResult : null);
-    const week = cachedResult.ok && window.MealSwap ? MealSwap.apply(cachedResult,state) : cachedResult;
+
     const scheduledDesserts = week.ok ? week.days.flatMap((d,day)=>d.meals.filter(m=>m.isWeekdayDessert)
       .map(m=>({day,product:m.readyProduct,grams:m.portionGrams,reviewed:m.reviewed}))) : [];
     const dessertIssue = scheduledDesserts.length && StoreTreats.prepareWeekdays({...input,weekdayDesserts:scheduledDesserts,
@@ -155,7 +180,7 @@ function render() {
     }).find(Boolean);
     const shortages = retailer && week.ok ? RetailShop.quote(week.shopping,resultCatalog.products,RetailShop.extras(state),[],
       pantry,RetailShop.pricing(state)).missing.filter(r=>r.unavailable || scheduledDesserts.some(s=>s.product.id===r.sku)) : [];
-    if (shortages.length && !stockProblem && !scheduledDesserts.length && !MealSwap.pins(cachedResult,state).length) {
+    if (shortages.length && !stockProblem && !saladTargets.length && !scheduledDesserts.length && !MealSwap.pins(cachedResult,state).length) {
       const token = JSON.stringify([key,resultCatalog.checkedAt,pantry,shortages.map(r=>r.id)]);
       if (stockRetryToken !== token) {
         stockRetryToken = token;
@@ -165,17 +190,27 @@ function render() {
         return;
       }
     }
-    const displayed = stockProblem || shortages.length ? {ok:false,status:stockProblem ? 'treat' : 'filters',
+    const displayed = saladTargets.length ? {ok:false,status:'treat',stockBlocked:true,editStep:9,
+      message:'Для запланированных порций не хватает салата дома и в выбранном филиале. Выбери похожий салат, чтобы проверить меню и стоимость недели.'} : stockProblem || shortages.length ? {ok:false,status:stockProblem ? 'treat' : 'filters',
       dessertDays:scheduledDesserts.map(s=>({day:s.day,label:week.days[s.day].day})),
       stockBlocked:true,editStep:stockProblem ? 9 : 0,message:shortages.length ? 'Чтобы собрать эту неделю, нужна замена. Не удалось подтвердить наличие или цену — ' +
         shortages.map(r=>r.name).join(', ') + '.' : stockProblem + ' Выбери доступный товар или уточни запас дома.'} : week;
     function applyReplan(next,day) {
-      if (cachedKey !== key || state.savedWeekMenu?.key !== key || state.step !== steps.length) return false;
+      if (cachedKey !== key || (cachedResult.ok && state.savedWeekMenu?.key !== key) || state.step !== steps.length) return false;
       const scope = MealSwap.activeScope(state);
       const backup = {key,base:cachedResult,swaps:state.mealSwaps?.[scope],repairs:ProteinBalance.repairRecords(state),
         bought:state.resultBought,shoppingKey:state.resultShoppingKey};
       if (!MealSwap.rebase(state,next.baseWeek,next.pins)) return false;
-      state.weekRepairBackup = backup;
+      if (next.favoriteRows) {
+        const branch = StoreTreats.scopeKey(state);
+        backup.previousKey = key;
+        backup.favoriteRows = StoreTreats.selected(state);
+        state.storeTreatFavorites = {...state.storeTreatFavorites,[branch]:next.favoriteRows};
+        cachedKey = JSON.stringify({...input,storeTreatFavorites:{[branch]:next.favoriteRows}});
+        backup.key = cachedKey;
+      }
+      if (cachedResult.ok) state.weekRepairBackup = backup;
+      else delete state.weekRepairBackup;
       ProteinBalance.repairRecords(state,{});
       const pinned = MealSwap.apply(next.baseWeek,state);
       for (const record of next.dayRepairs || []) ProteinBalance.saveChanges(pinned,state,record.day,record.changes);
@@ -235,18 +270,34 @@ function render() {
       save(); render(); return true;
     }
     MealSwap.setRestoreAction(state,restoreMeal);
+    if (retailer) {
+      const profile = {...input,mealSwaps:state.mealSwaps,retailPricing:RetailShop.pricing(state)};
+      const extras = {...RetailShop.extras(state)};
+      const original = cachedResult;
+      SaladReplacementView.bind(state,{catalog:resultCatalog,profile,pantry,extras,base:cachedResult,week,
+        accept(next,target) {
+          const currentPantry=PantryLedger.amounts(PantryLedger.read(),state);
+          if (original!==cachedResult || JSON.stringify(currentPantry)!==JSON.stringify(pantry) ||
+              JSON.stringify(RetailShop.extras(state))!==JSON.stringify(extras) ||
+              JSON.stringify(RetailShop.pricing(state))!==JSON.stringify(profile.retailPricing)) return false;
+          return applyReplan(next,target.add?.day ?? target.day ?? next.firstDay);
+        },
+        refresh(data) {if (cachedKey===key && matchesBranch(data,retailer)) {resultCatalog=data; render();}}
+      });
+    }
     renderResult(screen, displayed, state, {
       notice:menuNotice,
+      saladTargets,
+      showSalads(container) {
+        SaladReplacementView.panels(container,saladTargets,state,resultCatalog,(target,id,trigger)=>SaladReplacementView.open(state,target,id,trigger));
+      },
       onCatalog(data) {
         if (!matchesBranch(data,RetailShop.current(state)) || cachedKey!==key) return false;
-        const changed = resultCatalog !== data && (data.checkedAt !== resultCatalog?.checkedAt ||
-          JSON.stringify(data.products) !== JSON.stringify(resultCatalog.products));
+        if (sameCatalog(resultCatalog,data)) return false;
         resultCatalog = data;
-        if (changed && week.ok) {
-          const q = RetailShop.quote(week.shopping,data.products,RetailShop.extras(state),[],pantry,RetailShop.pricing(state));
-          if (q.missing.some(r=>r.unavailable)) { render(); return true; }
-        }
-        return false;
+        render();
+        window.dispatchEvent(new Event('retail-shopping-change'));
+        return true;
       },
       edit: editResult,
       dessert(day,trigger) {
@@ -269,7 +320,7 @@ function render() {
           if (base.storeTreatQuote || next.dessert) base.storeTreatQuote=StoreTreats.quoteSummary(baseQuote,[],state.budget);
           state.proteinRepairs=staged.proteinRepairs;
           cachedResult=base; state.resultTab='menu'; state.resultDay=day;
-          menuNotice=next.dessert?'Десерт добавлен в меню.':'Десерт убран из меню.';
+          menuNotice=next.dessert ? next.dessert.name+' · '+next.dessert.portionGrams.toLocaleString('ru-RU')+' г добавлено в меню.' : 'Порция убрана из меню.';
           render(); return true;
         });
       },
@@ -284,6 +335,10 @@ function render() {
         if (previous.swaps) state.mealSwaps[scope]=previous.swaps; else delete state.mealSwaps[scope];
         ProteinBalance.repairRecords(state,previous.repairs || {});
         state.resultBought=previous.bought; state.resultShoppingKey=previous.shoppingKey;
+        if (previous.favoriteRows) {
+          state.storeTreatFavorites={...state.storeTreatFavorites,[StoreTreats.scopeKey(state)]:previous.favoriteRows};
+          cachedKey=previous.previousKey;
+        }
         delete state.weekRepairBackup; cachedResult=previous.base;
         render();
       } : null,
@@ -307,6 +362,7 @@ function render() {
     return;
   }
   cancelSearch();
+  SaladReplacementView.bind(state,null);
   resultCatalog = null; menuNotice = '';
   window.MealSwap?.bind(state,null);
   pendingCatalog++;
@@ -531,6 +587,11 @@ screen.addEventListener("pointercancel", () => {
 window.addEventListener('protein-balance-change',() => { if (state.step === steps.length) render(); });
 window.addEventListener('meal-swaps-change',() => { if (state.step === steps.length) render(); });
 window.addEventListener('pantry-change',() => { if (state.step === steps.length) render(); });
+if (RetailShop.staticCatalog) {
+  window.setInterval(refreshPublishedCatalog,5 * 60 * 1000);
+  document.addEventListener('visibilitychange',refreshPublishedCatalog);
+  window.addEventListener('online',() => { lastPublishedCheck = 0; refreshPublishedCatalog(); });
+}
 window.addEventListener('storage',e => {
   if (e.key === storageKey && syncStoredQuiz()) {
     cancelSearch(); pendingCatalog++; cachedKey = ''; resultCatalog=null; menuNotice=''; render(); return;

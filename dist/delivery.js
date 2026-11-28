@@ -62,6 +62,51 @@
       }
     });
   }
+  function yandexHandoff(panel, state, data, basket, list) {
+    const shop = state.stores?.[0] || '';
+    const address = data?.address || 'Краснодар';
+    const lines = basket ? window.RetailBasket.exportText(data,basket) : list;
+    const request = [
+      'Собери предварительную корзину через «Магазины в Яндекс Еде».',
+      'Магазин для сравнения — ' + [shop,address].filter(Boolean).join(', ') + '.',
+      state.budget > 0 ? 'Мой бюджет на продукты на неделю — ' + formatter.format(state.budget) + ' ₽.' : '',
+      'Проверь по моему адресу наличие и цены в Яндекс Еде. Сохрани фасовки и количества. Предложи согласовать замены и превышение бюджета.',
+      'Покажи ссылку на собранную корзину для оформления, сумму товаров после скидок, доставку и сборы отдельно. Заказ я оформлю сам.',
+      '',lines
+    ].join('\n');
+    if (basket?.lines.length) {
+      const partial = basket.totalKop == null || window.RetailBasket.pendingStock(basket);
+      const sum = ((basket.totalKop ?? basket.subtotalKop)/100).toLocaleString('ru-RU',
+        {style:'currency',currency:'RUB'});
+      panel.append(node('p','delivery-estimate',(partial ? 'По известным ценам ' : 'По ценам ') + (shop || 'магазина') + ' · ' + sum));
+    }
+    panel.append(node('p','note','В Алисе открой «Действуй!» и вставь заказ. С опцией «Алиса Плюс» плагин «Магазины в Яндекс Еде» поможет собрать корзину. Итог с доставкой покажет Яндекс Еда.'));
+    const actions = node('div','delivery-actions');
+    const launch = openLink('https://alice.yandex.ru/','Скопировать заказ и открыть Алису');
+    launch.className='delivery-open primary';
+    launch.target='_self';
+    const details=node('details','delivery-order');
+    const field=node('textarea','delivery-text');
+    field.readOnly=true; field.rows=7; field.value=request; field.setAttribute('aria-label','Запрос для Яндекс Еды');
+    details.append(node('summary','','Товары, упаковки и цены для передачи'),field);
+    const status=node('p','delivery-status fine'); status.setAttribute('role','status');
+    let manual=false;
+    launch.addEventListener('click',async event=>{
+      if (manual || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      try {
+        await navigator.clipboard.writeText(request);
+        // Same-tab navigation works even when the browser waits for clipboard permission.
+        location.assign(launch.href);
+      } catch {
+        manual=true; details.open=true; field.focus(); field.select();
+        status.textContent='Скопируй выделенный заказ, затем открой Алису.';
+        launch.textContent='Открыть Алису';
+      }
+    });
+    actions.append(launch,openLink(services.eda.url,'Открыть каталог Яндекс Еды'));
+    panel.append(actions,status,details);
+  }
   function handoff(panel, shopping, key, state, data, basket) {
     const service = services[key];
     const list = shoppingText(shopping);
@@ -79,13 +124,7 @@
           window.RetailBasket.exportText(data,basket),actions);
       } else copyLink(service.url,'Скопировать список и открыть магазин','Открыть магазин',list,actions);
     } else {
-      const store = key === 'eda' ? state.stores?.[0] : service.name;
-      const preference = store ? ` Предпочтительный магазин — «${store}», если он доставляет по моему адресу.` : '';
-      const request = 'С помощью «Магазинов в Яндекс Еде» собери предварительную корзину продуктов для Краснодара.' +
-        preference + ' Подбери упаковки на указанный вес. Покажи мне корзину с ценами, заменами и недостающими товарами для подтверждения.\n\n' + list;
-      panel.append(node('p','note','Если в Алисе доступен режим «Действуй!», вставь запрос с продуктами. Алиса подберёт корзину через магазины Яндекс Еды. Доступные сети зависят от адреса.'), actions);
-      copyLink('https://alice.yandex.ru/', 'Скопировать запрос и открыть Алису', 'Открыть Алису', request, actions);
-      copyLink(service.url, 'Скопировать список и открыть каталог', 'Открыть каталог', list, actions);
+      yandexHandoff(panel,state,data,basket,list);
     }
   }
 
@@ -107,7 +146,7 @@
       option.value = id;
       select.append(option);
     }
-    const preferred = state.stores?.[0] === 'Магнит' ? 'magnit' : state.stores?.[0] === 'Пятёрочка' ? 'pyaterochka' : 'vkusvill';
+    const preferred = window.RetailShop?.current(state) ? 'eda' : 'vkusvill';
     const previous = selectedServices.get(state);
     select.value = previous?.store === state.stores?.[0] ? previous?.service || preferred : preferred;
     const panel = node('div', 'delivery-panel');

@@ -221,7 +221,7 @@
   }
   function preview(state, raw, di, mi, product, grams, catalog, pantry = homeAmounts(state)) {
     const base = raw?.ok && raw.days[di]?.meals[mi];
-    if (base?.isWeekdayDessert) return {error:'Чтобы заменить закреплённую сладость, открой «Изменить десерт» в меню этого дня.'};
+    if (base?.isWeekdayDessert) return {error:'Чтобы заменить эту порцию, открой «Изменить десерт или перекус» в меню этого дня.'};
     if (base?.isTreatMeal || base?.isProteinSnack) return {error:'Этот приём уже закреплён. Измени настройки читмила или отмени добор.'};
     if (!base || !activeScope(state) || !sameScope(product,current(state))) return {error:'Выбери действующую неделю и филиал.'};
     product = stockProduct(product,catalog,state);
@@ -434,9 +434,14 @@
     dialog.append(top,body);
     document.body.append(dialog);
     const changedStore = () => { if (dialog.open) close(); };
+    const checkedCatalog = event => {
+      if (sameScope(event.detail,current(state)) && catalog && !sameCatalog(catalog,event.detail)) changedStore();
+    };
     root.addEventListener('retail-store-change',changedStore);
+    root.addEventListener('published-catalog-checked',checkedCatalog);
     dialog.addEventListener('close',() => {
       root.removeEventListener('retail-store-change',changedStore);
+      root.removeEventListener('published-catalog-checked',checkedCatalog);
       dialog.remove();
       if (trigger?.isConnected && !trigger.closest('dialog:not([open])')) trigger.focus({preventScroll:true});
     },{once:true});
@@ -476,7 +481,13 @@
       }
       requestAnimationFrame(() => document.querySelectorAll('.day-meal')[Number(meal.value)]?.querySelector('.result-edit-link')?.focus({preventScroll:true}));
     };
-    const submit = btn('Сохранить замену','primary',() => {
+    const submit = btn(target?.saladFor ? 'Проверить замену на всю неделю' : 'Сохранить замену','primary',() => {
+      if (target?.saladFor) {
+        const dayIndex=Number(day.value), slot=Number(meal.value);
+        root.SaladReplacementView.open(state,{product:target.saladFor,day:dayIndex,grams:grams.valueAsNumber,
+          add:{day:dayIndex,slot}},product.id,submit,successful);
+        return;
+      }
       if (weeks.get(state) !== raw || activeScope(state) !== openingScope || !commit(state,raw,Number(day.value),Number(meal.value),product,grams.valueAsNumber,confirmed.checked,catalog)) {
         status.textContent = 'Проверь текущую неделю, порцию и ограничения.'; refresh(); return;
       }
@@ -529,12 +540,12 @@
         previewBox.append(node('p','fine','Твои ограничения — ' + selected + '. Проверь полную маркировку, включая состав сложных ингредиентов.'));
       }
       if (result.stockProblem) previewBox.append(node('p','swap-warning',result.stockProblem));
-      permitted.hidden = !assessment.needsReview;
-      submit.disabled = Boolean(!catalog || result.error || result.stockProblem || assessment.conflicts.length || (assessment.needsReview && !confirmed.checked));
+      permitted.hidden = !assessment.needsReview || Boolean(target?.saladFor);
+      submit.disabled = Boolean(!catalog || result.error || result.stockProblem || assessment.conflicts.length || (assessment.needsReview && !confirmed.checked && !target?.saladFor));
     }
     function setGrams() {
       const saved = entries(raw,state)[day.value + '/' + meal.value];
-      grams.value = saved?.product.id === product.id ? saved.grams :
+      grams.value = saved?.product.id === product.id ? saved.grams : target?.saladFor ? 200 :
         [product.gramsPerPack,product.stepGrams,100].find(value => validGrams(value) && value > 1);
       confirmed.checked = false;
       refresh();

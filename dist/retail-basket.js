@@ -190,7 +190,13 @@
     if (state.resultBought?.length) box.append(el('p','fine',remaining.totalKop != null ?
       'Осталось купить на ' + (pendingStock(remaining) ? '≈ ' : '') + rub(remaining.totalKop) : 'Для оставшихся покупок известна часть цен.'));
     const source = el('p','retail-source fine');
-    if (data.checkedAt) source.append((data.live ? 'Проверка витрины ' : 'Сохранённые цены от ') + date(data.checkedAt) + ' мск. ');
+    if (data.lastRefreshAt) {
+      source.append('Сверка витрины — ' + date(data.lastRefreshAt) + ' мск. ');
+      if (Number.isInteger(data.verifiedCount) && Number.isInteger(data.trackedCount))
+        source.append('Проверено товаров: ' + data.verifiedCount + ' из ' + data.trackedCount + '. ');
+      if (Date.now() - Date.parse(data.lastRefreshAt) > 24 * 60 * 60 * 1000)
+        source.append('С последней сверки прошло больше суток. Цены и наличие могли измениться. ');
+    } else if (data.checkedAt) source.append((data.live ? 'Проверка витрины ' : 'Сохранённые цены от ') + date(data.checkedAt) + ' мск. ');
     else if (data.referenceCheckedAt) source.append('Справочник от ' + new Date(data.referenceCheckedAt).toLocaleDateString('ru-RU', {timeZone:'Europe/Moscow'}) + '. Цены филиала можно внести вручную. ');
     if (data.offline) source.append('Витрина сейчас недоступна. ');
     if (!data.checkedAt && !data.products.some(p=>!p.manual)) source.append('Для этого адреса можно внести цены из приложения или с полки. ');

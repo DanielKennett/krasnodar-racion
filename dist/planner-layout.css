@@ -106,6 +106,9 @@ summary:focus-visible, #recipe-catalog :focus-visible, .time-choice input:focus-
 .grill-content h3 { font-size: 16px; }
 .grill-batches { line-height: 1.5; }
 .retail-basket { margin-top: 22px; }
+.delivery-estimate { margin: 6px 0; font-weight: 650; }
+.delivery-order { margin-top: 10px; }
+.delivery-order summary { color: var(--accent); cursor: pointer; font-size: 14px; }
 #actions {
   position: static; transform: none; width: 100%; padding: 20px 0 0;
   background: transparent;

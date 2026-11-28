@@ -124,7 +124,7 @@
         if (cache.get(key)?.promise === promise) lastCatalog.set(key,data);
         return data;
       }).catch(() => {
-        if (cache.get(key)?.promise === promise) cache.delete(key);
+        if (cache.get(key)?.promise === promise) cache.get(key).expires = 0;
         if (lastCatalog.has(key)) return {...lastCatalog.get(key),live:false,offline:true};
         return { ...active, products:[], live:false, offline:true,
           address:active.branch === pref.branch ? pref.address : active.branch,
@@ -132,7 +132,11 @@
       });
       cache.set(key, { promise, expires:Date.now() + 5 * 60000 });
     }
-    const data = await cache.get(key).promise;
+    let pending, data;
+    do {
+      pending = cache.get(key).promise;
+      data = await pending;
+    } while (cache.get(key)?.promise !== pending);
     if (key !== branchKey(state)) return data;
     const source = new Map(data.products.map(p => [String(p.id),p]));
     const manual = manualRows(state).map(row => {

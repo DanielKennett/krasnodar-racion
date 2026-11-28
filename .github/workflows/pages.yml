@@ -50,6 +50,10 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ needs.refresh.outputs.revision || github.sha }}
+      - name: Check menu, shopping and catalog calculations
+        run: |
+          node --test test/*.test.cjs
+          python3 -m unittest discover -s test -p 'test_*.py'
       - run: python3 scripts/build_pages.py _site
       - name: Check both entry points in Chromium
         run: |

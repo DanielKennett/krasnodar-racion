@@ -15,6 +15,68 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_yandex_handoff(browser, base):
+    for width in (390, 1180):
+        page = browser.new_page(viewport={"width": width, "height": 840})
+        page.goto(base)
+        page.evaluate("""() => {
+            const catalog = {store:'magnit',branch:'992369',address:'Краснодар, Московская, 142',
+                checkedAt:'2026-11-28T08:00:00Z',products:[
+                  {id:'rice',ingredientId:'rice',name:'Рис фасованный',unit:'pack',gramsPerPack:500,
+                   priceKop:8000,available:true,promotion:{kind:'public',regularPriceKop:10000,salePriceKop:8000}},
+                  {id:'treat',name:'Батончик тестовый',unit:'pack',gramsPerPack:50,priceKop:5000,available:true}
+                ]};
+            RetailShop.catalog=async()=>catalog;
+            const area=document.createElement('section'); area.id='checkout-test'; document.body.append(area);
+            DeliveryHandoff.render(area,[{id:'rice',name:'Рис',grams:601},{id:'egg',name:'Купленные яйца',grams:120}],
+                {stores:['Магнит'],retailBranch:'992369',resultBought:['egg'],budget:2800,
+                 retailExtras:{'magnit/992369':{treat:1}}});
+        }""")
+        area = page.locator("#checkout-test")
+        expect(area.locator("select")).to_have_value("eda")
+        request = area.get_by_label("Запрос для Яндекс Еды")
+        expect(request).to_be_attached()
+        text = request.input_value().replace("\u00a0", " ").replace("\u202f", " ")
+        for term in ("Рис фасованный", "2 уп.", "Батончик тестовый", "210,00", "40,00", "2 800", "Московская, 142"):
+            assert term in text, (term, text)
+        assert "Купленные яйца" not in text
+        launch = area.get_by_role("link", name="Скопировать заказ и открыть Алису")
+        expect(launch).to_be_visible()
+        if width == 390:
+            page.evaluate("""Object.defineProperty(navigator,'clipboard',
+                {value:{writeText:async()=>{throw new Error('Permission denied');}}})""")
+            launch.click()
+            expect(request).to_be_visible()
+            assert request.evaluate("el => el.selectionEnd-el.selectionStart===el.value.length")
+            launch = area.get_by_role("link", name="Открыть Алису", exact=True)
+        else:
+            page.evaluate("""Object.defineProperty(navigator,'clipboard',
+                {value:{writeText:async text=>{if(text!==document.querySelector('#checkout-test textarea').value)
+                throw new Error('Incomplete order');}}})""")
+        page.route("https://alice.yandex.ru/**", lambda route: route.fulfill(body="Alice"))
+        launch.click()
+        expect(page).to_have_url("https://alice.yandex.ru/")
+        page.close()
+
+
+def check_catalog_refresh(browser, base):
+    page = browser.new_page()
+    page.goto(base)
+    page.get_by_role("button", name="Магнит", exact=True).click()
+    page.locator("#retail-branch").select_option("992369")
+    page.get_by_role("button", name="Готовая еда", exact=True).click()
+    origin = page.locator("#ready-origin")
+    expect(origin).to_contain_text("Последняя сверка")
+    page.evaluate("""async () => {
+        const branch=await RetailShop.catalog(state);
+        RetailShop.catalog=async()=>({...branch,lastRefreshAt:'2030-02-03T09:05:00Z'});
+        window.dispatchEvent(new Event('online'));
+    }""")
+    expect(origin).to_contain_text("03.02.2030")
+    expect(origin).to_contain_text("12:05")
+    page.close()
+
+
 def smoke(site):
     # Serving the parent makes root-relative script or API URLs fail, just like project Pages.
     handler = partial(QuietHandler, directory=str(site.parent))
@@ -93,6 +155,8 @@ def smoke(site):
                 assert all(url.startswith(base) and "/api/" not in urlsplit(url).path for url in requests), requests
                 assert not errors, errors
                 page.close()
+            check_yandex_handoff(browser, base)
+            check_catalog_refresh(browser, base)
         finally:
             browser.close()
             server.shutdown()

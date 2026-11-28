@@ -100,10 +100,10 @@
     if (p.promotion?.minPacks > 1) price += ' · условие скидки — от ' + p.promotion.minPacks + ' уп.';
     return unit + ' · ' + price;
   }
-  function editor(p) {
+  function editor(p,missing = null) {
     const saved = storeRows().find(r => r.product.id === p.id);
-    const portion = p.gramsPerPack > 0 ? p.gramsPerPack : p.stepGrams > 1 ? p.stepGrams : 100;
-    const grams = saved?.grams ?? (RetailShop.soldOut(p) ? Math.min(portion,PantryLedger.amounts(PantryLedger.read(),state)['ready:' + p.id]) : portion);
+    const portion = p.storeTreatKind === 'dessert' ? SnackShelf.portion(p) : p.gramsPerPack > 0 ? p.gramsPerPack : p.stepGrams > 1 ? p.stepGrams : 100;
+    const grams = missing?.grams ?? saved?.grams ?? (RetailShop.soldOut(p) ? Math.min(portion,PantryLedger.amounts(PantryLedger.read(),state)['ready:' + p.id]) : portion);
     const checked = saved?.reviewed === StoreTreats.reviewKey(p,state);
     const info = StoreTreats.assess(p,state,grams,saved?.reviewed,saved?.allowUnavailable);
     const restricted = info.restriction;
@@ -111,7 +111,7 @@
     const href = p.sourceUrl || p.url;
     const source = href && /^https:\/\//.test(href) ? '<a href="' + escapeText(href) + '" target="_blank" rel="noopener noreferrer">Карточка товара</a>' : '';
     return '<section class="ready-card" data-treat-editor="' + escapeText(p.id) + '">' +
-      '<p class="fine">' + (p.storeTreatKind === 'dessert' ? 'Десерт дополнит основные блюда в день читмила.' : 'Готовое блюдо займёт один из основных приёмов пищи.') + '</p>' +
+      '<p class="fine">' + (p.storeTreatKind === 'dessert' ? 'Перекус дополнит основные блюда в день читмила.' : 'Готовое блюдо займёт один из основных приёмов пищи.') + '</p>' +
       '<p class="fine">' + escapeText(priceInfo(p)) + ' · ' + escapeText(availability(p)) + '.</p>' +
       '<p class="fine">' + source + (Number.isFinite(stamp) ? ' · данные от ' + new Date(stamp).toLocaleDateString('ru',{timeZone:'Europe/Moscow'}) : '') + '</p>' +
       (window.MealSwap.fullNutrition(p) ? '<p class="fine">На 100 г — ' + ru(p,100) + '.</p>' : '') +
@@ -125,8 +125,9 @@
         '>Я сверил(а) маркировку и возможные следы со своими ограничениями.</label>' : '') +
       (info.unavailable ? '<label class="swap-review"><input type="checkbox" id="treat-unavailable"' + (saved?.allowUnavailable ? ' checked' : '') +
         '>Сохранить в любимые с непроверенным наличием. Для расчёта покупки понадобятся цена и наличие в филиале.</label>' : '') +
-      '<p class="fine" role="status" id="store-treat-problem"></p><button class="secondary" type="button" id="save-store-treat">' +
-      (saved ? 'Сохранить порцию' : 'Добавить в любимые') + '</button></section>';
+      '<p class="fine" role="status" id="store-treat-problem"></p><button class="secondary" type="button" id="save-store-treat"' +
+      (missing?.favorite ? ' data-replace-favorite="'+escapeText(missing.product.id)+'"' : '')+'>' +
+      (missing?.favorite ? 'Заменить «'+escapeText(missing.product.name)+'» в любимых' : saved ? 'Сохранить порцию' : 'Добавить в любимые') + '</button></section>';
   }
   function readEditor() {
     const p = findProduct(expandedSku);
@@ -154,15 +155,27 @@
       return;
     }
     const fmtStore = state.stores[0] === 'Магнит' && scope.endsWith('/992369') ? 'Магнит Семейный' : state.stores[0];
+    const showShelf=storeData && !query.trim();
+    const stamp=Date.parse(storeData?.checkedAt);
+    const checked=Number.isFinite(stamp) ? ' · данные от '+new Date(stamp).toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow'}) : '';
     const head = '<p class="field-label">' + escapeText(fmtStore) + ' · ' + escapeText(storeData?.address || scope.split('/')[1]) + '</p>' +
-      '<button type="button" class="result-edit-link" data-edit-treat-pantry>Запасы дома</button>';
+      '<button type="button" class="result-edit-link" data-edit-treat-pantry>Запасы дома</button>' +
+      (showShelf ? '<section class="snack-preferences"><h3>Перекусы из филиала</h3>' +
+        (checked ? '<p class="fine">'+(storeData.offline ? 'Сохранённый каталог' : 'Наличие и цена')+checked+'</p>' : '')+
+        '<div class="snack-shelf"></div></section>' : '');
     const choices = selectable();
     const rows = choices.filter(p => StoreTreats.matches(p,query));
     const featured = ['1000310526','1000085322'];
     const order = p => featured.includes(p.id) ? featured.indexOf(p.id) : 2;
     rows.sort((a,b) => order(a) - order(b) || a.name.localeCompare(b.name,'ru'));
     const unavailableMatch = !rows.length && currentProducts()?.find(p => StoreTreats.matches(p,query));
-    const alternatives = !rows.length && query.trim() ? choices.filter(p =>
+    const pantry = window.PantryLedger ? PantryLedger.amounts(PantryLedger.read(),state) : {};
+    const prior = SaladReplacement.blocked(state,storeData,null,pantry).find(t=>!query.trim() || StoreTreats.matches(t.product,query));
+    const missing = prior ? {...prior,favorite:true} : unavailableMatch && query.trim() && SaladReplacement.salad(unavailableMatch) ?
+      {product:unavailableMatch,grams:200} : null;
+    const similar = missing ? SaladReplacement.offers(state,storeData,missing.product,missing.grams)
+      .filter(o=>!missing.favorite || !storeRows().some(r=>r.product.id===o.product.id)) : [];
+    const alternatives = !missing && !rows.length && query.trim() ? choices.filter(p =>
       (!unavailableMatch || StoreTreats.kind(p) === StoreTreats.kind(unavailableMatch)) &&
       (p.available === true || p.readyConfirmed) && MealSwap.fullNutrition(p) && !MealSwap.restrictions(p,state).conflicts.length).slice(0,3) : [];
     const visibleItems = rows.length ? rows.slice(0,storeLimit) : alternatives;
@@ -171,11 +184,27 @@
     panel.innerHTML = head + '<p class="fine favorite-count" role="status">' + (!storeData && !rows.length ? 'Загружаем товары…' :
       rows.length ? 'Товаров по запросу — ' + rows.length : 'По запросу подходящих товаров нет.' +
         (alternatives.length ? ' Можно выбрать другой товар в наличии.' : '')) + '</p>' +
-      visibleItems.map(p => '<button class="favorite-option" type="button" data-store-treat="' + escapeText(p.id) +
+      (missing ? '<p class="field-label">Вместо «'+escapeText(missing.product.name)+'»</p>'+
+        (similar.length ? similar.map(o=>'<button class="favorite-option" type="button" data-store-treat="'+escapeText(o.product.id)+
+          '" aria-expanded="'+(expandedSku===o.product.id)+'"><span><strong>'+escapeText(o.product.name)+'</strong><small>'+
+          escapeText(SaladReplacement.portionText(o))+' К покупке — '+escapeText(SaladReplacement.packText(o.product,o.purchase))+
+          '.</small></span></button>'+(expandedSku===o.product.id ? editor(o.product,missing) : '')).join('') :
+          '<p class="fine">В этом филиале пока нет похожего салата с подтверждёнными наличием, ценой и КБЖУ.</p>') : '') +
+      visibleItems.filter(p=>!similar.some(o=>o.product.id===p.id)).map(p => '<button class="favorite-option" type="button" data-store-treat="' + escapeText(p.id) +
         '" aria-expanded="' + (p.id === expandedSku) + '"><span><strong>' + escapeText(p.name) + '</strong><small>' +
         escapeText(priceInfo(p)) + ' · ' + escapeText(availability(p)) + '</small></span></button>' + (p.id === expandedSku ? editor(p) : '')).join('') +
       (rows.length > storeLimit ? '<button type="button" class="secondary favorite-more" data-more-treats>Ещё товары</button>' : '') +
       (storeData?.offline ? '<button class="secondary" type="button" data-treat-reload>Повторить загрузку товаров</button>' : '');
+    if(showShelf) {
+      const inventory=PantryLedger.amounts(PantryLedger.read(),state);
+      const suggested=SnackShelf.options(storeData,state,inventory,RetailShop.extras(state));
+      SnackShelf.mount(panel.querySelector('.snack-shelf'),suggested,{choose:item=>{
+        query=item.product.name; expandedSku=item.product.id;
+        document.getElementById('favorite-query').value=query; updateFavorites();
+        const input=document.getElementById('treat-portion');
+        if(input) { if(!storeRows().some(r=>r.product.id===expandedSku)) input.value=item.grams; updateEditor(); input.focus(); }
+      }});
+    }
     updateEditor();
   }
   async function loadStore(refresh = false) {
@@ -333,7 +362,8 @@
     } else if (control.id === 'save-store-treat') {
       const record = readEditor();
       if (!record || StoreTreats.assess(record.product,state,record.grams,record.reviewed,record.allowUnavailable).problem) return;
-      const records = storeRows().slice(), index = records.findIndex(r => r.product.id === record.product.id);
+      const records = storeRows().slice(), index = records.findIndex(r => r.product.id === (data.replaceFavorite || record.product.id));
+      if (data.replaceFavorite && (index<0 || records.some(r=>r.product.id===record.product.id))) return;
       if (index < 0) records.push(record); else records[index] = record;
       if (!StoreTreats.saveRows(state,records)) { updateEditor(); return; }
       save(); expandedSku = '';
@@ -366,6 +396,11 @@
     if (document.getElementById('store-treat-options')) loadStore();
   });
   window.addEventListener('pantry-change',() => {
+    if (document.getElementById('store-treat-options')) updateFavorites();
+  });
+  window.addEventListener('published-catalog-checked',event => {
+    if (storeScope !== event.detail.store + '/' + event.detail.branch || sameCatalog(storeData,event.detail)) return;
+    storeData = event.detail;
     if (document.getElementById('store-treat-options')) updateFavorites();
   });
 }());

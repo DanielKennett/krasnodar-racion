@@ -336,9 +336,13 @@
     const home = inventory();
     let removed = false;
     for (const p of products) {
-      if (!p.chainOnly && window.RetailShop.soldOut(p) && window.RetailShop.stockIssue(p,0.1,home) && favorites.delete(String(p.id))) removed = true;
+      if (!SaladReplacement.salad(p) && !p.chainOnly && RetailShop.soldOut(p) &&
+          RetailShop.stockIssue(p,0.1,home) && favorites.delete(String(p.id))) removed=true;
     }
     if (removed) saveFavorites();
+    const blockedSalads = [...products,...(onlyFavorites.checked ? favorites.values() : [])].filter(p =>
+      SaladReplacement.salad(p) && (RetailShop.stockIssue(p,0.1,home) ||
+        (!products.some(row=>String(row.id)===String(p.id)) && !(home['ready:'+p.id]>0))));
     const selectable = products.filter(p => !window.RetailShop.stockIssue(p,0.1,home) && (!swapTarget || window.MealSwap?.fullNutrition(p)));
     const wordsToFind = words(query.value);
     const matches = p => {
@@ -348,7 +352,9 @@
       return wordsToFind.every(w => text.includes(w));
     };
     const filtered = selectable.filter(matches);
-    const alternatives = !filtered.length && (query.value.trim() || onlyFavorites.checked) ? selectable.filter(p =>
+    const missingSalad = (query.value.trim() || onlyFavorites.checked) && blockedSalads.find(matches);
+    const options = missingSalad ? SaladReplacement.offers(state,data,missingSalad,200) : [];
+    const alternatives = missingSalad ? options.map(o=>o.product) : !filtered.length && (query.value.trim() || onlyFavorites.checked) ? selectable.filter(p =>
       (p.available === true || p.readyConfirmed) && window.MealSwap?.fullNutrition(p) &&
       !window.MealSwap.restrictions(p,state).conflicts.length).slice(0,3) : [];
     status.textContent = filtered.length ? 'Найдено позиций — ' + filtered.length :
@@ -356,9 +362,26 @@
       query.value.trim() ? 'В полученных данных для этого филиала совпадений нет. Можно проверить каталог магазина.' :
       'Для этого филиала пока нет данных о готовых блюдах. Можно проверить каталог магазина.';
     const extras = window.RetailShop.extras(state) || {};
-    if (alternatives.length) status.textContent += ' Можно выбрать другое блюдо в наличии.';
-    list.replaceChildren(...(filtered.length ? filtered.slice(0, shown) : alternatives).map(p => card(p, Number(extras[p.id]) || 0,home)));
+    if (missingSalad) status.textContent = '«'+missingSalad.name+'» — нет подтверждённой порции в филиале. '+
+      (options.length ? 'Похожие готовые салаты по данным этого филиала.' : 'Подходящих салатов с проверенными ценой и КБЖУ пока нет.');
+    else if (alternatives.length) status.textContent += ' Можно выбрать другое блюдо в наличии.';
+    const visible = missingSalad ? [...alternatives,...filtered.filter(p=>!alternatives.some(a=>a.id===p.id)).slice(0,shown)] :
+      filtered.length ? filtered.slice(0,shown) : alternatives;
+    list.replaceChildren(...visible.map(p => {
+      const el=card(p,Number(extras[p.id]) || 0,home);
+      const option=options.find(o=>o.product.id===p.id);
+      if (option) {
+        el.dataset.saladFor=missingSalad.id;
+        el.querySelector('h3').closest('.ready-card-head').after(node('p','fine',SaladReplacement.portionText(option)+
+          ' К покупке — '+SaladReplacement.packText(option.product,option.purchase)+'.'));
+      }
+      return el;
+    }));
     footerLinks();
+    if (missingSalad && favorites.has(String(missingSalad.id))) {
+      const remove=button('Убрать «'+missingSalad.name+'» из избранного','secondary','favorite');
+      remove.dataset.sku=missingSalad.id; links.append(remove);
+    }
     const watches = products.filter(p => window.RetailShop.soldOut(p) && matches(p));
     if (watches.length && scope.store === 'magnit' && window.StockWatch?.control) {
       const section = node('details','ready-watches');
@@ -406,9 +429,11 @@
       branchLabel.textContent = branchName + ' · ' + (data.address || scope.branch);
       const date = dateText(data.checkedAt || data.referenceCheckedAt);
       if (data.products.length || data.productHints?.length) {
-        const provenance = data.live ? 'Данные магазина' : 'Справочные данные';
+        const provenance = data.lastRefreshAt ? 'Данные витрины' : data.live ? 'Данные магазина' : 'Справочные данные';
         origin.append(node('p','fine',provenance + (date ? ' за ' + date : ' · дата не указана') + '.'));
       }
+      if (data.lastRefreshAt) origin.append(node('p','fine','Последняя сверка — ' +
+        new Date(data.lastRefreshAt).toLocaleString('ru-RU',{timeZone:'Europe/Moscow'}) + ' мск.'));
       if (data.operationNote) origin.append(node('p', 'fine', data.operationNote));
       if (data.partial) origin.append(node('p', 'fine', 'Поиск охватывает часть ассортимента этого филиала.'));
       origin.append(node('p','fine',swapTarget ? 'Выбери готовое блюдо для замены. На следующем экране можно указать вес порции и посмотреть КБЖУ дня.' :
@@ -469,13 +494,15 @@
       shown += 20; drawProducts();
       list.children[index]?.querySelector('button')?.focus();
     } else if (action === 'favorite' && sameBranch(scope, currentScope())) {
-      const p = data && readyProducts().find(item => String(item.id) === id);
+      const p = data && (readyProducts().find(item => String(item.id) === id) || favorites.get(id));
       if (p && (favorites.has(id) || !window.RetailShop.stockIssue(p,0.1,inventory()))) { toggleFavorite(p); drawProducts(); }
     } else if (action === 'swap' && data && sameBranch(scope, currentScope())) {
       const p = readyProducts().find(item => String(item.id) === id);
       const candidate = p && !window.RetailShop.stockIssue(p,0.1,inventory()) ? window.MealSwap.snapshot(p,data) : null;
+      const saladId=control.closest('[data-salad-for]')?.dataset.saladFor;
+      const saladFor=saladId && (readyProducts().find(p=>String(p.id)===saladId) || favorites.get(saladId));
       if (candidate) window.MealSwap.openProduct(state,candidate,control,
-        swapTarget ? {...swapTarget,direct:false} : null,data);
+        swapTarget || saladFor ? {...swapTarget,direct:false,saladFor} : null,data);
     } else if (action === 'remove-manual' && data && scope.store === 'five' && sameBranch(scope,currentScope())) {
       window.RetailShop.removeManual(state,id);
       load();
@@ -533,6 +560,9 @@
   window.addEventListener('retail-shopping-change', drawProducts);
   window.addEventListener('pantry-change', drawProducts);
   window.addEventListener('retail-store-change', () => { if (dialog.open) load(); });
+  window.addEventListener('published-catalog-checked',event => {
+    if (dialog.open && sameBranch(scope,event.detail) && !sameCatalog(data,event.detail)) load();
+  });
   window.addEventListener('storage', event => {
     if (dialog.open && data && (event.key === favoriteKey || event.key === null)) {
       readFavorites(); drawProducts();

@@ -17,3 +17,9 @@
 В октябре 2026 года краснодарские гипермаркеты «О’кей» перешли под вывеску «Гипер Лента». [Сообщение группы «Лента»](https://www.lentagroup.ru/ru/media/news-and-press-releases/gruppa-lenta-zavershila-rebrending-gipermarketov-o-key-eshchye-v-chetyryekh-regionakh/), [материал об открытии в Краснодаре](https://kuban.bfm.ru/news/63574).
 
 В референсе для интерфейса используется Onest, для рукописных надписей — Pacifico. Локальные WOFF2 взяты из таблицы стилей квиза. Обе гарнитуры распространяются по SIL Open Font License 1.1. Тексты лицензий включены в `dist/assets/fonts`. [Таблица стилей референса](https://quiz.legkost-test.online/_next/static/chunks/2y8iqtvlgilfm.css), [Onest](https://github.com/google/fonts/tree/main/ofl/onest), [Pacifico](https://github.com/google/fonts/tree/main/ofl/pacifico).
+
+## Фотографии перекусов
+
+Карточка показывает фотографию артикула по ссылке из поля `image` официальной карточки «Магнита». При сборе каталога сверяются артикул и филиал. Изображение загружается с `images-foodtech.magnit.ru`. Например, батончику Snickers 50,5 г соответствует [карточка артикула 1000085322](https://magnit.ru/product/1000085322-shokoladnyy_batonchik_snickers_50_5g?shopCode=992369&shopType=2).
+
+Если магазин не передал фото или оно не загрузилось, показывается «Пример категории». Четыре иллюстрации без брендов для шоколада, печенья, мороженого и чипсов сгенерированы для проекта и поставляются в `dist/assets/snacks`.

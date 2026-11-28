@@ -3,6 +3,7 @@
 
   const dayLabels = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
   const mealNames = { breakfast: 'Завтрак', lunch: 'Обед', dinner: 'Ужин', snack: 'Перекус' };
+  const mealLabel = meal => meal.storeTreatKind === 'dessert' && meal.readyProduct?.snackKind !== 'salty' ? 'Десерт' : mealNames[meal.type];
   const nutrients = { protein: 'Белки', fat: 'Жиры', carbs: 'Углеводы' };
   const number = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
   const plural = new Intl.PluralRules('ru-RU');
@@ -118,7 +119,7 @@
     const summary = element('summary');
     const meta = element('span', 'meal-meta');
     meta.append(element('span', meal.isTreatMeal ? 'is-treat' : '',
-      (meal.storeTreatKind === 'dessert' ? 'Десерт' : mealNames[meal.type]) + (meal.isTreatMeal ? ' · Читмил' : '')));
+      mealLabel(meal) + (meal.isTreatMeal ? ' · Читмил' : '')));
     if (meal.minutes) meta.append(element('span', 'meal-time', '≈ ' + cookTimeText(meal.minutes)));
     meta.append(element('span', 'meal-energy', number.format(meal.kcal) + ' ккал'));
     summary.append(meta, element('strong', '', meal.name));
@@ -159,7 +160,7 @@
       const head = element('div', 'day-head');
       const branch = window.RetailShop?.current(state);
       head.append(element('h2', '', day.day));
-      if (branch && actions.dessert) head.append(button(day.meals.some(m=>m.isWeekdayDessert) ? 'Изменить десерт' : 'Десерт на этот день',
+      if (branch && actions.dessert) head.append(button(day.meals.some(m=>m.isWeekdayDessert) ? 'Изменить десерт или перекус' : 'Десерт или перекус на этот день',
         'result-edit-link',event=>actions.dessert(index,event.currentTarget)));
       if (!branch) head.append(element('span', 'fine', '≈ ' + rubles(day.cost)));
       details.replaceChildren(head, element('p', 'note', kcalText(day, result.kcalLimit)));
@@ -278,7 +279,7 @@
         lines.push(row.name + ' — ' + row.amount + (row.range ? ' (твой диапазон — ' + row.range + ')' : ''));
       }
       for (const meal of day.meals) {
-        lines.push('', (meal.storeTreatKind === 'dessert' ? 'Десерт' : mealNames[meal.type]) + (meal.isTreatMeal ? ' · Читмил' : '') + ' — ' + meal.name,
+        lines.push('', mealLabel(meal) + (meal.isTreatMeal ? ' · Читмил' : '') + ' — ' + meal.name,
           number.format(meal.kcal) + ' ккал на взрослого' + (branch ? '' : ' · ≈ ' + rubles(meal.cost) + ' за блюдо'));
         if (meal.minutes) lines.push('Приготовление ≈ ' + cookTimeText(meal.minutes));
         if (meal.portionNote) lines.push(meal.portionNote);
@@ -337,8 +338,9 @@
       container.append(box);
     }
     const controls = element('div', 'result-actions');
-    if (result.stockBlocked && actions.recalculate) controls.append(button('Подобрать из доступных продуктов','primary',actions.recalculate));
-    for (const {day,label} of result.dessertDays || []) controls.append(button('Изменить десерт · '+label,'secondary',
+    if (actions.saladTargets?.length) actions.showSalads(container);
+    else if (result.stockBlocked && actions.recalculate) controls.append(button('Подобрать из доступных продуктов','primary',actions.recalculate));
+    for (const {day,label} of result.dessertDays || []) controls.append(button('Изменить десерт или перекус · '+label,'secondary',
       event=>actions.dessert(day,event.currentTarget)));
     const labels = ['Изменить магазины', 'Изменить состав семьи', 'Изменить приёмы пищи', 'Изменить бюджет',
       'Изменить калории и БЖУ', 'Изменить тип питания', 'Изменить оценки блюд', 'Проверить исключения', 'Изменить время и технику',
@@ -465,9 +467,13 @@
         control.setAttribute('aria-pressed', String(key === tab));
       }
       panel.replaceChildren();
-      if (tab === 'shopping') renderShopping(panel, result, state, actions, refreshDelivery);
+      if (tab === 'shopping') {
+        renderShopping(panel, result, state, actions, refreshDelivery);
+        panel.prepend(delivery);
+      }
       else if (tab === 'prep') GrillPrep.render(panel, result.days, state, actions.markChanged);
       else renderDays(panel, result, state, actions);
+      if (tab !== 'shopping' && !delivery.isConnected) footer.before(delivery);
     }
     for (const [key, title] of sections) {
       const control = button(title, '', () => {

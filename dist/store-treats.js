@@ -7,7 +7,7 @@
   const normalize = value => String(value || '').toLowerCase().replaceAll('ё','е').trim();
   function kind(p) {
     if (readyCategories.includes(p?.category) || p?.storeTreatKind === 'dish') return 'dish';
-    if (p?.category === 'Сладости' || p?.category === 'sweets' || p?.storeTreatKind === 'dessert') return 'dessert';
+    if (['Сладости','sweets','Снеки','snacks'].includes(p?.category) || p?.storeTreatKind === 'dessert') return 'dessert';
     return null;
   }
   function scopeKey(state) {
@@ -34,7 +34,8 @@
   }
   function snapshot(p, source) {
     const record = labels().snapshot(p,source);
-    return record && {...record,stockPacks:p.stockPacks,category:p.category,storeTreatKind:kind(p),brand:p.brand || '',aliases:
+    return record && {...record,stockPacks:p.stockPacks,category:p.category,storeTreatKind:kind(p),brand:p.brand || '',
+      snackKind:typeof p.snackKind === 'string' ? p.snackKind : '',imageUrl:typeof p.imageUrl === 'string' ? p.imageUrl : '',aliases:
       Array.isArray(p.aliases) ? p.aliases.filter(x => typeof x === 'string') : [],promotion:p.promotion || null};
   }
   function products(catalog) {

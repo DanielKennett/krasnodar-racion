@@ -17,34 +17,34 @@
   }
   function open(week,state,day,catalog,trigger,accept) {
     if (document.getElementById('weekday-dessert-dialog')) return;
-    const dialog=node('dialog','','balance-dialog'), title=node('h2','Десерт · '+week.days[day].day,'section-title');
+    const dialog=node('dialog','','balance-dialog'), title=node('h2','Десерт или перекус · '+week.days[day].day,'section-title');
     dialog.id='weekday-dessert-dialog'; title.id='weekday-dessert-title'; dialog.setAttribute('aria-labelledby',title.id);
     const pantry=PantryLedger.amounts(PantryLedger.read(),state), extras=RetailShop.extras(state);
     const input={...Object.fromEntries(Object.keys(defaults).map(k=>[k,state[k]])),weekStart:state.weekStart,
       savedWeekMenu:state.savedWeekMenu,weekRepairBackup:state.weekRepairBackup,retailPricing:RetailShop.pricing(state)};
     const previous=week.days[day].meals.find(m=>m.isWeekdayDessert);
-    const source=StoreTreats.products(catalog);
-    if (previous && !source.some(p=>p.id===previous.readyProduct.id))
-      source.push(StoreTreats.reconcile({product:previous.readyProduct},state,source));
-    const products=source.filter(p=>StoreTreats.kind(p)==='dessert' && MealSwap.fullNutrition(p) &&
-      (pantry['ready:'+p.id]>=0.1 || (p.available===true || p.manual && p.readyConfirmed) && RetailShop.usable(p)) &&
-      !RetailShop.stockIssue(p,0.1,pantry,p.unit==='pack' ? (extras[p.id] || 0)*(p.gramsPerPack || 0) : extras[p.id] || 0));
-    const search=node('input','','text-field'), select=node('select','','text-field'), grams=node('input','','text-field');
+    const options=SnackShelf.options(catalog,state,pantry,extras,previous?.readyProduct);
+    const search=node('input','','text-field'), shelf=node('div','','snack-shelf'), grams=node('input','','text-field');
     search.type='search'; search.placeholder='Например, Сникерс'; grams.type='number'; grams.min='0.1'; grams.max='5000'; grams.step='0.1';
     const info=node('p','','fine'), composition=node('details','','swap-composition'), compositionText=node('p','','fine');
     composition.append(node('summary','Состав и аллергены'),compositionText);
     const check=node('input'); check.type='checkbox';
     const review=node('label','','swap-review'); review.append(check,' Я сверил(а) состав и возможные следы на упаковке.');
+    const detail=node('section','','snack-portion'), name=node('h3'), origin=node('a','Карточка товара','result-edit-link');
+    origin.target='_blank'; origin.rel='noopener noreferrer';
     const status=node('p','','note'); status.setAttribute('role','status');
     const calculate=control('Проверить порцию','secondary'), apply=control('Добавить в меню','primary');
-    const close=control('Закрыть','secondary'), remove=control('Убрать десерт','result-edit-link');
+    const close=control('×','snack-close'), remove=control('Убрать из этого дня','result-edit-link');
+    close.setAttribute('aria-label','Закрыть'); close.title='Закрыть';
     remove.hidden=!previous; apply.hidden=true;
     const body=node('div','','balance-body');
     if (previous) body.append(node('p','В меню — '+previous.name+' · '+fmt(previous.portionGrams)+' г.','fine'));
-    body.append(label('Найти сладость в магазине',search,'weekday-sweet-search'),search,
-      label('Товар филиала',select,'weekday-sweet-sku'),select,
-      label('Вес порции, г',grams,'weekday-sweet-grams'),grams,info,composition,review,status,calculate,apply,remove);
-    dialog.append(title,body,close); document.body.append(dialog);
+    const stamp=Date.parse(catalog?.checkedAt || catalog?.referenceCheckedAt);
+    const branchText=[catalog?.address, Number.isFinite(stamp) ? 'данные от '+new Date(stamp).toLocaleDateString('ru-RU') : ''].filter(Boolean).join(' · ');
+    detail.append(name,label('Вес порции, г',grams,'weekday-sweet-grams'),grams,info,composition,review,origin,calculate);
+    body.append(node('p',branchText,'fine'),label('Найти по названию',search,'weekday-sweet-search'),search,shelf,detail,status,apply,remove);
+    const header=node('div','','snack-heading'); header.append(title,close);
+    dialog.append(header,body); document.body.append(dialog);
     let selected, result, worker, revision=0;
     const invalidate=()=>{ revision++; result=null; worker?.terminate(); worker=null; apply.hidden=true; };
     const record=()=>({product:selected,grams:grams.valueAsNumber,reviewed:check.checked ? StoreTreats.reviewKey(selected,state) : ''});
@@ -52,28 +52,23 @@
       invalidate();
       if (!selected) {
         info.textContent=''; composition.hidden=true; review.hidden=true; calculate.disabled=true;
-        status.textContent='Подходящих сладостей в каталоге филиала нет.'; return;
+        detail.hidden=true; status.textContent=''; return;
       }
       const r=record(), p=selected, assessment=StoreTreats.assess(p,{...state,retailPantry:pantry},r.grams,r.reviewed,false);
       const portion=r.grams>0 && MealSwap.fullNutrition(p) ? StoreTreats.dose(p,r.grams) : null;
-      info.textContent=[p.gramsPerPack>0 ? 'Упаковка '+fmt(p.gramsPerPack)+' г' : '',
-        portion ? 'порция '+fmt(portion.kcal)+' ккал · Б '+fmt(portion.macros.protein)+' · Ж '+fmt(portion.macros.fat)+' · У '+fmt(portion.macros.carbs)+' г' : ''].filter(Boolean).join(' · ');
+      detail.hidden=false; name.textContent=p.name;
+      info.textContent=portion ? 'Порция '+fmt(portion.kcal)+' ккал · Б '+fmt(portion.macros.protein)+' · Ж '+fmt(portion.macros.fat)+' · У '+fmt(portion.macros.carbs)+' г' : '';
+      const href=p.url || p.sourceUrl; origin.hidden=!/^https:\/\//.test(href || '');
+      if (!origin.hidden) origin.href=href;
       composition.hidden=false; compositionText.textContent=[p.ingredientsText,p.allergensText].filter(Boolean).join(' ') || 'Состав уточни на упаковке.';
       review.hidden=!assessment.restriction?.needsReview;
       status.textContent=assessment.problem || ''; calculate.disabled=!!assessment.problem;
     }
-    function productChanged() {
-      selected=products.find(p=>p.id===select.value);
-      grams.value=selected && previous?.readyProduct.id===selected.id ? previous.portionGrams : selected?.gramsPerPack || 50;
-      if (selected && RetailShop.soldOut(selected)) grams.value=Math.min(Number(grams.value),pantry['ready:'+selected.id] || 0);
+    function productChanged(item,explicit) {
+      selected=item?.product;
+      grams.value=selected && previous?.readyProduct.id===selected.id ? previous.portionGrams : item?.grams || '';
       check.checked=!!selected && previous?.readyProduct.id===selected.id && previous.reviewed===StoreTreats.reviewKey(selected,state);
-      assess();
-    }
-    function filter(preferred) {
-      const rows=products.filter(p=>StoreTreats.matches(p,search.value));
-      select.replaceChildren(...rows.map(p=>new Option(p.name,p.id)));
-      if (rows.some(p=>p.id===preferred)) select.value=preferred;
-      productChanged();
+      assess(); if (explicit) grams.focus();
     }
     function preview(selection) {
       invalidate(); const version=revision;
@@ -99,7 +94,9 @@
       }
       fallback();
     }
-    search.oninput=()=>filter(select.value); select.onchange=productChanged; grams.oninput=assess; check.onchange=assess;
+    const browser=SnackShelf.mount(shelf,options,{selectedId:previous?.readyProduct.id,choose:productChanged,autoSelect:true});
+    if (!selected) productChanged(options.find(x=>x.product.id===previous?.readyProduct.id) || null,false);
+    search.oninput=()=>browser.search(search.value); grams.oninput=assess; check.onchange=assess;
     calculate.onclick=()=>preview(record()); remove.onclick=()=>preview(null);
     apply.onclick=()=>{if (result?.ok && accept(result)) dialog.close(); else {invalidate(); status.textContent='Меню изменилось. Открой день ещё раз.';}};
     close.onclick=()=>dialog.close();
@@ -110,7 +107,7 @@
       invalidate(); for (const event of events) root.removeEventListener(event,changed);
       dialog.remove(); if (trigger.isConnected) trigger.focus();
     },{once:true});
-    filter(previous?.readyProduct.id); dialog.showModal(); search.focus();
+    dialog.showModal(); title.tabIndex=-1; title.focus();
   }
   root.WeekdayDessertView={open};
 })(globalThis);
