@@ -84,7 +84,7 @@
       node('strong', 'catalog-name', r.name), node('span', 'catalog-facts', facts.join(' · ')));
     const arrow = node('span', 'catalog-arrow');
     arrow.setAttribute('aria-hidden', 'true');
-    summary.append(heading, arrow);
+    summary.append(window.FoodIcons.element(r,'catalog-thumb food-category-icon'),heading, arrow);
     card.append(summary);
     card.addEventListener('toggle', () => {
       if (!card.open || card.children.length > 1) return;
@@ -131,7 +131,7 @@
       node('span', 'catalog-facts', (p.estimated ? '≈ ' : '') + rubles(p.priceKop) + ' за ' + grams(p.unitGrams)));
     const arrow = node('span', 'catalog-arrow');
     arrow.setAttribute('aria-hidden', 'true');
-    summary.append(heading, arrow);
+    summary.append(window.FoodIcons.element(p,'catalog-thumb food-category-icon'),heading, arrow);
     const body = node('div', 'catalog-recipe-body pub-body');
     if (p.servingNote) body.append(node('p', 'pub-method', p.servingNote));
     body.append(node('p', 'pub-detail', 'На 100 г · ' + nutrition(p.nutrients)));

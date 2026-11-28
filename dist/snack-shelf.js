@@ -62,19 +62,8 @@
     return node;
   }
   function photo(item) {
-    const box=element('span','snack-photo'), img=element('img'), caption=element('small','snack-photo-caption');
-    const p=item.product;
-    img.width=84; img.height=84; img.loading='lazy'; img.decoding='async'; img.referrerPolicy='no-referrer';
-    function illustration() {
-      img.onerror=null;
-      if (item.kind==='other') { box.replaceChildren(element('small','','Без фото')); return; }
-      img.src='assets/snacks/'+item.kind+'.webp';
-      img.alt=''; caption.textContent='Пример категории';
-    }
-    box.append(img,caption);
-    if (p.store==='magnit' && /^https:\/\/images-foodtech\.magnit\.ru\//.test(p.imageUrl)) {
-      img.alt='Упаковка товара «'+p.name+'»'; img.onerror=illustration; img.src=p.imageUrl;
-    } else illustration();
+    const box=element('span','snack-photo');
+    box.append(window.FoodIcons.element(item.product));
     return box;
   }
   function card(item) {

@@ -15,8 +15,7 @@ function tastes() {
   );
   const voted = new Set([...state.likes, ...state.dislikes]);
   const item = deck.find((recipe) => !voted.has(recipe.id));
-  const credits =
-    '<a class="credit" href="assets/food/credits.html" target="_blank" rel="noopener">Авторы фотографий</a>';
+  const credits = '';
   if (!item)
     return (
       heading("Твои вкусы учтены") +

@@ -122,7 +122,7 @@
       mealLabel(meal) + (meal.isTreatMeal ? ' · Читмил' : '')));
     if (meal.minutes) meta.append(element('span', 'meal-time', '≈ ' + cookTimeText(meal.minutes)));
     meta.append(element('span', 'meal-energy', number.format(meal.kcal) + ' ккал'));
-    summary.append(meta, element('strong', '', meal.name));
+    summary.append(window.FoodIcons.element(meal),meta, element('strong', '', meal.name));
     const nutrition = mealNutrition(meal);
     if (nutrition) summary.append(element('span', 'meal-macros fine', nutrition));
     const body = element('div', 'recipe-body');

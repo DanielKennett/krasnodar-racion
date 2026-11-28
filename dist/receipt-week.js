@@ -132,6 +132,7 @@
       },
       quizUrl:location.pathname + '?quiz=1'
     }, requestedId);
+    window.dispatchEvent(new CustomEvent('receipt-week-rendered',{detail:{tab:active.tab}}));
   }
   function weekForCatalog() {
     if (active) return active;
@@ -146,6 +147,12 @@
   }
   window.ReceiptWeekCatalog = {
     current:weekForCatalog,
+    open(tab = 'menu') {
+      ensureWeek();
+      active.tab = tabOrMenu(tab);
+      persist();
+      render();
+    },
     selectCold() {
       ensureWeek();
       if (active.week.base !== 'cold') host.querySelector('[data-focus="cold-mode"]').click();

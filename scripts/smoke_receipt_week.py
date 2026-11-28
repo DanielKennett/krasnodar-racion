@@ -94,11 +94,12 @@ def check_receipt_week(browser, base):
     page.on("pageerror", lambda err: errors.append(str(err)))
     try:
         page.goto(base)
-        page.get_by_role("link", name="Моя неделя").click()
+        page.locator('body > .app-bottom-nav [data-app-tab="menu"]').click()
         host = page.locator("#receipt-week")
         expect(host).to_be_visible()
         assert check_limits(page, saved(page)["week"])["basket"]["totalKop"] == 277220
         host.locator('[data-focus="method-0-0"]').click()
+        host.locator('.rw-options > summary').click()
         host.locator('[data-focus="preset"]').click()
         dialog = page.locator("dialog.rw-dialog[open]")
         expect(dialog.locator(".rw-table")).to_be_visible()
@@ -116,6 +117,7 @@ def check_receipt_week(browser, base):
         assert current["day"] == 1
         page.evaluate("""Object.defineProperty(navigator,'clipboard',{configurable:true,
             value:{writeText:async text => window.receiptCopied = text}})""")
+        host.locator('.rw-options > summary').click()
         host.locator('[data-focus="share"]').click()
         page.wait_for_function("window.receiptCopied && window.receiptCopied.includes('#plan=')")
         check_snapshot(browser, base, page.evaluate("window.receiptCopied"), current)

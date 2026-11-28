@@ -116,15 +116,7 @@
       nutrition.append(item);
     }
     content.append(meta, node('strong', 'catalog-name', recipe.name), tags, nutrition);
-    if (image) {
-      const photo = node('img', 'catalog-thumb');
-      photo.src = image;
-      photo.alt = '';
-      photo.loading = 'lazy';
-      photo.width = 80;
-      photo.height = 80;
-      summary.append(photo);
-    }
+    summary.append(window.FoodIcons.element(recipe,'catalog-thumb food-category-icon'));
     const arrow = node('span', 'catalog-arrow');
     arrow.setAttribute('aria-hidden', 'true');
     summary.append(content, arrow);

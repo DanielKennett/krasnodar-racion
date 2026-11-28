@@ -273,8 +273,10 @@
     section.append(strip, el('h2', 'rw-day-title', dayTitle), nutritionTiles(day.nutrients));
     const cards = el('div', 'rw-meals');
     day.meals.forEach((meal, i) => {
-      const swap = button(i === 3 ? 'Заменить перекус' : 'Заменить блюдо', 'rw-link', () => swapDialog(host, c, current, i), 'swap-' + i);
-      const how = details(meal.coldReady ? 'Как подать' : 'Как приготовить', 'method-' + c.day + '-' + i, el('p', '', meal.method),
+      const swap = button('Заменить', 'rw-link', () => swapDialog(host, c, current, i), 'swap-' + i);
+      swap.setAttribute('aria-label',i === 3 ? 'Заменить перекус' : 'Заменить блюдо');
+      const how = details(meal.coldReady ? 'Подача' : 'Рецепт', 'method-' + c.day + '-' + i, el('p', '', meal.method),
+        el('p','rw-muted','Инвентарь · '+meal.tool),
         el('p', 'rw-muted', 'На порцию · ' + nutritionLine(meal.nutrients)));
       if (meal.published) {
         if (meal.note) how.append(el('p','rw-footnote',meal.note));
@@ -282,7 +284,8 @@
         how.append(sourceLine(meal));
       }
       cards.append(el('article', 'rw-meal',
-        el('div', 'rw-meal-meta', el('span', 'rw-slot', labels[i]), el('span', '', meal.minutes + ' мин · ' + meal.tool)),
+        window.FoodIcons.element(meal),
+        el('div', 'rw-meal-meta', el('span', 'rw-slot', labels[i]), el('span', '', meal.minutes + ' мин')),
         el('h3', '', meal.name), ingredients(meal.grams), el('div', 'rw-meal-footer', how, swap)));
     });
     function jumpToDay(i) {
@@ -431,7 +434,7 @@
     const info = el('div', 'rw-hero-copy',
       el('div', 'rw-breadcrumb', link('Анкета', c.quizUrl, 'rw-link'), el('span', '', '/'), el('span', '', 'Моя неделя')),
       el('h1', '', c.week.base === 'cold' ? 'Неделя без готовки' : 'Меню на неделю'), dateNavigator(c),
-      el('p', 'rw-muted', 'Пятёрочка · 1 человек · до 1 500 ккал и от 160 г белка в день'));
+      el('p', 'rw-muted', 'Пятёрочка · цель 1 500 ккал / 160 г белка'));
     const total = button('', 'rw-budget', () => c.setTab('cart'), 'budget');
     total.append(el('span', '', 'Корзина на неделю'), el('strong', '', money(cart.totalKop)), el('span', '', 'из 2 800 ₽'),
       el('small', '', (estimated ? 'Есть расчётные цены' : 'Цены исходной корзины') + ' · с доставкой и сбором'));
@@ -439,7 +442,8 @@
     const cold = c.week.base === 'cold'
       ? link('Готовые продукты',new URL('#cold',location.href).href,'rw-link')
       : button('Без готовки','rw-link',() => presetDialog(host,c,current,'cold'),'cold-mode');
-    return el('div', 'rw-summary', el('div', 'rw-hero', info, total), el('div', 'rw-actions', preset, cold, published, share), shareNote);
+    const options = el('details','rw-options',el('summary','','Настроить неделю'),el('div','rw-options-content',preset,published,share));
+    return el('div', 'rw-summary', el('div', 'rw-hero', info, total), el('div', 'rw-actions', cold,options), shareNote);
   }
   function mount(host, c, requestedId) {
     const open = new Set(Array.from(host.querySelectorAll('details[open][data-detail]'), node => node.dataset.detail));

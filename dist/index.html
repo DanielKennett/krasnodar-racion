@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#f9faf7" />
+    <meta name="theme-color" content="#fcfcf9" />
     <meta
       name="description"
       content="Собери недельное меню для Краснодара с учётом бюджета, калорий и БЖУ и перенеси продукты в доставку."
@@ -22,6 +22,9 @@
     <link rel="stylesheet" href="grill-prep.css" />
     <link rel="stylesheet" href="planner-layout.css" />
     <link rel="stylesheet" href="receipt-week.css" />
+    <link rel="stylesheet" href="editorial.css" />
+    <script defer src="food-icons.js"></script>
+    <script defer src="goals-model.js"></script>
     <script defer src="stores.js"></script>
     <script defer src="recipe-library.js"></script>
     <script defer src="kitchen-recipes.js"></script>
@@ -69,6 +72,8 @@
     <script defer src="receipt-week.js"></script>
     <script defer src="published-browser.js"></script>
     <script defer src="app.js"></script>
+    <script defer src="app-navigation.js"></script>
+    <script defer src="goals.js"></script>
   </head>
   <body>
     <div class="shell" id="app">
@@ -91,10 +96,12 @@
             Рецепты
           </button>
           <button class="catalog-entry" type="button" data-open-ready aria-haspopup="dialog" aria-controls="ready-food">Готовая еда</button>
+          <a class="settings-entry" href="?quiz=1" aria-label="Настройки питания"><img src="assets/icons/settings-2.svg" width="21" height="21" alt="" /><span>Настройки</span></a>
         </nav>
       </header>
       <aside id="week-notice" class="week-notice" aria-live="polite" hidden></aside>
       <main id="receipt-week" aria-label="Моя неделя" hidden></main>
+      <main id="goals-page" aria-label="Цели" hidden></main>
       <div class="planner-layout">
         <aside class="week-summary" aria-label="Параметры недели">
           <h2>Параметры недели</h2>

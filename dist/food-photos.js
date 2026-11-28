@@ -1,10 +1,10 @@
 const FOOD_PHOTOS = {
-  'hummus': 'assets/food/hummus.webp',
-  'tabbouleh': 'assets/food/tabbouleh.webp',
-  'ratatouille': 'assets/food/ratatouille.webp',
-  'lentil-soup': 'assets/food/lentil-soup.webp',
-  'greek-salad': 'assets/food/greek-salad.webp',
-  'shakshuka': 'assets/food/shakshuka.webp',
-  'salmon-rice': 'assets/food/salmon-rice.webp',
-  'chicken-buckwheat': 'assets/food/chicken-buckwheat.webp',
+  'hummus': 'assets/icons/bowl-spoon.svg',
+  'tabbouleh': 'assets/icons/salad.svg',
+  'ratatouille': 'assets/icons/carrot.svg',
+  'lentil-soup': 'assets/icons/soup.svg',
+  'greek-salad': 'assets/icons/salad.svg',
+  'shakshuka': 'assets/icons/bowl-spoon.svg',
+  'salmon-rice': 'assets/icons/fish.svg',
+  'chicken-buckwheat': 'assets/icons/meat.svg',
 };

@@ -99,6 +99,7 @@ def check_published_cold(browser, base):
         page.get_by_role("button", name="Закрыть корзину").click()
         page.evaluate("""Object.defineProperty(navigator, 'clipboard', {configurable:true,
             value:{writeText:async text => window.sharedWeekUrl=text}})""")
+        page.locator('.rw-options > summary').click()
         page.locator('[data-focus="share"]').click()
         page.wait_for_function("window.sharedWeekUrl")
         other = browser.new_page()

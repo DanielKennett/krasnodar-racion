@@ -11,6 +11,7 @@ from urllib.parse import parse_qs, quote, urlsplit
 from playwright.sync_api import expect, sync_playwright
 from smoke_receipt_week import check_receipt_week
 from smoke_published import check_published_cold
+from smoke_design import check_editorial_goals
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -100,7 +101,7 @@ def check_cooking_tools(browser, base):
     page.evaluate("""()=>{Object.assign(state,{step:8,equipment:['Духовка'],grillPrepDays:2});render()}""")
     expect(page.get_by_role("radio",name="На 2 дня")).to_be_checked()
     page.get_by_role("button",name="Сковорода на плите",exact=True).click()
-    page.get_by_role("button",name="Каталог рецептов").click()
+    page.locator('body > .app-bottom-nav [data-app-tab="recipes"]').click()
     tool = page.get_by_label("Техника",exact=True)
     expect(tool).to_have_value("mine")
     tool.select_option("Духовка")
@@ -221,6 +222,7 @@ def smoke(site):
             check_cooking_tools(browser, base)
             check_receipt_week(browser, base)
             check_published_cold(browser, base)
+            check_editorial_goals(browser, base)
             check_catalog_refresh(browser, base)
         finally:
             browser.close()

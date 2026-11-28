@@ -24,7 +24,7 @@ def build(target):
     target.mkdir(parents=True, exist_ok=True)
     # Limit public files to browser code, assets and attributed source licenses.
     patterns = ("*.js", "*.css", "assets/**/*.woff2", "assets/**/*.webp", "assets/**/*.svg",
-                "assets/**/*.css", "assets/food/credits.html", "assets/fonts/*OFL.txt")
+                "assets/**/*.css", "assets/food/credits.html", "assets/fonts/*OFL.txt", "assets/icons/*LICENSE.txt")
     for pattern in patterns:
         for src in sorted(frontend.glob(pattern)):
             dst = target / src.relative_to(frontend)
