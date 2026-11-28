@@ -49,6 +49,18 @@ test('daily sessions and a two-day batch schedule both respect the tight oven-an
   assert.equal(prep.sessions(w.days,2,settings).length,4);
 });
 const choices = new Map();
+test('oven-only batch cooking and frying without snacks offer more than four mains on a modest budget', () => {
+  const catalog=require('./fixtures/magnit-992369-2026-11-28.json');
+  for(const [equipment,maxCookMinutes] of [[['Духовка'],30],[['Сковорода на плите','Духовка'],15]]) {
+    const settings={equipment,maxCookMinutes,minimalCooking:maxCookMinutes===15,adults:1,meals:['breakfast','lunch','dinner'],
+      kcalLimit:1500,macroLimits:{protein:{min:160}},budget:2800,retailProducts:catalog.products,
+      stores:['Магнит'],retailBranch:'992369',retailPricing:{hasCard:true},weekStart:'2026-11-23'};
+    const w=planner.buildMenu(settings);
+    assert.ok(w.ok,w.message);
+    assert.ok(w.retailQuote.totalKop<=280000 && w.days.every(d=>d.kcal<=1500 && d.macros.protein>=160));
+    assert.ok(new Set(w.days.flatMap(d=>d.meals.map(m=>m.id))).size>4,equipment.join(', '));
+  }
+});
 function meal(id, type = 'lunch') {
   if (!choices.has(type)) choices.set(type, planner.mealChoices(family, type, type === 'dinner' ? 2.65 : 1));
   return structuredClone(choices.get(type).find(item => item.id === id));
