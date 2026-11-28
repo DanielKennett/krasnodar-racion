@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const swaps = require('../dist/meal-swap.js');
 const shop = require('../dist/retail-shop.js');
-const data = require('../retail-data/magnit-992369.json');
+const data = require('./fixtures/magnit-992369-2026-11-28.json');
 const crab = swaps.snapshot(data.products.find(p => String(p.id) === '1000310526'),data);
 const other = {...crab,id:'test-vegetables',name:'Овощной салат',ingredientsText:'Свежий огурец, томат.',unit:'pack',
   gramsPerPack:200,priceKop:12000,available:true,kcal:75,macros:{protein:3,fat:5,carbs:4}};

@@ -65,7 +65,7 @@ test('a ready replacement, a dessert from the store and a cold meal require no g
 });
 test('a saved ready swap on a generated week removes just its grill allocation and restoring returns it', () => {
   const swaps = require('../dist/meal-swap.js');
-  const catalog = require('../retail-data/magnit-992369.json');
+  const catalog = require('./fixtures/magnit-992369-2026-11-28.json');
   const product = swaps.snapshot(catalog.products.find(p => p.id === '1000310526'),catalog);
   const state = {...family,stores:['Магнит'],retailBranch:'992369',weekStart:'2026-11-23',
     exclusions:[],diet:'all',budget:60000,retailPantry:{['ready:'+product.id]:300},minimalCooking:true,

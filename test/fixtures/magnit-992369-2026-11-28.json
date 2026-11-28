@@ -1,0 +1,1692 @@
+{
+  "store": "magnit",
+  "branch": "992369",
+  "address": "Краснодар, ул. Московская, 142",
+  "checkedAt": "2026-11-28T05:45:07+00:00",
+  "products": [
+    {
+      "id": "9072651201",
+      "name": "Морковь",
+      "unit": "kg",
+      "priceKop": 3399,
+      "url": "https://magnit.ru/product/9072651201-morkov?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "carrot",
+      "stepGrams": 700,
+      "kcal": 32,
+      "macros": {
+        "protein": 1.3,
+        "fat": 0.1,
+        "carbs": 6.9
+      },
+      "checkedAt": "2026-11-28T07:58:53+00:00"
+    },
+    {
+      "id": "1000237197",
+      "name": "Килька Знак качества обжаренная в томатном соусе 240г",
+      "unit": "pack",
+      "priceKop": 8499,
+      "url": "https://magnit.ru/product/1000237197-kilka_obzharennaya_znak_kachestva_v_tomatnom_souse_240g?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "spratsTomato",
+      "stockPacks": 15,
+      "gramsPerPack": 240,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 9999,
+        "salePriceKop": 8499,
+        "validUntil": "2027-01-12T23:59:59Z"
+      },
+      "kcal": 176,
+      "macros": {
+        "protein": 12,
+        "fat": 13,
+        "carbs": 4
+      },
+      "ingredientsText": "Килька черноморская (sprattus sprattus) неразделанная, вода питьевая, паста томатная, сахар-песок, мука пшеничная, масло подсолнечное рафинированное, лук обжаренный, соль пищевая, регулятор кислотности уксусная кислота Е260, специи молотые (кориандр, перец черный, перец душистый, гвоздика, лавровый лист)",
+      "checkedAt": "2026-11-28T07:52:45+00:00"
+    },
+    {
+      "id": "3412070012",
+      "name": "Томаты",
+      "unit": "kg",
+      "priceKop": 23999,
+      "url": "https://magnit.ru/product/3412070012-tomaty?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "tomato",
+      "stepGrams": 500,
+      "kcal": 20.0,
+      "macros": {
+        "protein": 0.6,
+        "fat": 0.2,
+        "carbs": 4.2
+      }
+    },
+    {
+      "id": "1444282020",
+      "name": "Перец красный",
+      "unit": "kg",
+      "priceKop": 32999,
+      "url": "https://magnit.ru/product/1444282020-perets_krasnyy?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "pepper",
+      "stepGrams": 550
+    },
+    {
+      "id": "1000227406",
+      "name": "Огурцы короткоплодные тепличные 450г",
+      "unit": "pack",
+      "priceKop": 16999,
+      "url": "https://magnit.ru/product/1000227406-ogurtsy_korotkoplodnye_teplichnye_450g?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "cucumber",
+      "stockPacks": 5,
+      "gramsPerPack": 450,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 18999,
+        "salePriceKop": 16999,
+        "validUntil": "2026-12-01T23:59:59Z"
+      },
+      "kcal": 15.0,
+      "macros": {
+        "protein": 0.7,
+        "fat": 0.1,
+        "carbs": 3.63
+      }
+    },
+    {
+      "id": "9072651210",
+      "name": "Картофель",
+      "unit": "kg",
+      "priceKop": 4199,
+      "url": "https://magnit.ru/product/9072651210-kartofel_1kg?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "potato",
+      "stepGrams": 2000,
+      "kcal": 80.0,
+      "macros": {
+        "protein": 2.0,
+        "fat": 0.4,
+        "carbs": 18.1
+      }
+    },
+    {
+      "id": "9072651205",
+      "name": "Капуста белокочанная",
+      "unit": "kg",
+      "priceKop": 6599,
+      "url": "https://magnit.ru/product/9072651205-kapusta_belokochannaya_1kg?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "cabbage",
+      "stepGrams": 3000,
+      "kcal": 28.0,
+      "macros": {
+        "protein": 1.8,
+        "fat": 0.1,
+        "carbs": 4.7
+      }
+    },
+    {
+      "id": "9072651204",
+      "name": "Лук репчатый",
+      "unit": "kg",
+      "priceKop": 4599,
+      "url": "https://magnit.ru/product/9072651204-luk_repchatyy?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "onion",
+      "stepGrams": 700,
+      "kcal": 41.0,
+      "macros": {
+        "protein": 1.4,
+        "fat": 0.2,
+        "carbs": 8.2
+      }
+    },
+    {
+      "id": "1445100176",
+      "name": "Морковь мытая 1кг",
+      "unit": "pack",
+      "priceKop": 8999,
+      "url": "https://magnit.ru/product/1445100176-morkov_mytaya_fasovannaya_1upak?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "carrot",
+      "stockPacks": 7,
+      "gramsPerPack": 1000,
+      "kcal": 30.0,
+      "macros": {
+        "protein": 1.3,
+        "fat": 0.1,
+        "carbs": 7.2
+      }
+    },
+    {
+      "id": "3412070011",
+      "name": "Свекла",
+      "unit": "kg",
+      "priceKop": 4999,
+      "url": "https://magnit.ru/product/3412070011-svekla?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "beet",
+      "stepGrams": 600,
+      "kcal": 44.0,
+      "macros": {
+        "protein": 0.5,
+        "fat": 0.1,
+        "carbs": 10.4
+      }
+    },
+    {
+      "id": "3412080003",
+      "name": "Кабачки",
+      "unit": "kg",
+      "priceKop": 25999,
+      "url": "https://magnit.ru/product/3412080003-kabachki?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "zucchini",
+      "stepGrams": 700,
+      "kcal": 12.0,
+      "macros": {
+        "protein": 0.6,
+        "fat": 0.2,
+        "carbs": 2.1
+      }
+    },
+    {
+      "id": "3412100008",
+      "name": "Баклажаны весовые",
+      "unit": "kg",
+      "priceKop": 24999,
+      "url": "https://magnit.ru/product/3412100008-baklazhany?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "eggplant",
+      "stepGrams": 600
+    },
+    {
+      "id": "9072651208",
+      "name": "Тыква Баттернат",
+      "unit": "kg",
+      "priceKop": 9990,
+      "url": "https://magnit.ru/product/9072651208-tykva_batternat_1kg?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "pumpkin",
+      "stepGrams": 2300,
+      "ingredientsText": "Тыква"
+    },
+    {
+      "id": "3412080023",
+      "name": "Укроп М Свежесть 50г",
+      "unit": "pack",
+      "priceKop": 6999,
+      "url": "https://magnit.ru/product/3412080023-ukrop_50g?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "dill",
+      "stockPacks": 19,
+      "gramsPerPack": 50,
+      "kcal": 40.0,
+      "macros": {
+        "protein": 2.5,
+        "fat": 0.5,
+        "carbs": 6.3
+      }
+    },
+    {
+      "id": "1000198549",
+      "name": "Петрушка М Свежесть 100г",
+      "unit": "pack",
+      "priceKop": 9599,
+      "url": "https://magnit.ru/product/1000198549-petrushka-m-svezhest-100g?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "parsley",
+      "stockPacks": 1,
+      "gramsPerPack": 100,
+      "kcal": 28.0,
+      "macros": {
+        "protein": 1.8,
+        "fat": 0.1,
+        "carbs": 4.7
+      }
+    },
+    {
+      "id": "3062160105",
+      "name": "Чеснок 3шт 100г",
+      "unit": "pack",
+      "priceKop": 6999,
+      "url": "https://magnit.ru/product/3062160105-chesnok_3sht?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "garlic",
+      "stockPacks": 14,
+      "gramsPerPack": 100,
+      "kcal": 149.0,
+      "macros": {
+        "protein": 6.4,
+        "fat": 0.5,
+        "carbs": 33.1
+      }
+    },
+    {
+      "id": "9009072909",
+      "name": "Фасоль зеленая быстрозамороженная 4 Сезона 400г",
+      "unit": "pack",
+      "priceKop": 15999,
+      "url": "https://magnit.ru/product/9009072909-fasol_zelenaya_4_sezona_400g?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "greenBean",
+      "stockPacks": 14,
+      "gramsPerPack": 400,
+      "kcal": 28.0,
+      "ingredientsText": "Стручковая зеленая фасоль"
+    },
+    {
+      "id": "2400023187",
+      "name": "Яблоки Гала",
+      "unit": "kg",
+      "priceKop": 10439,
+      "url": "https://magnit.ru/product/2400023187-yabloki_gala?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "apple",
+      "stepGrams": 800
+    },
+    {
+      "id": "3414400029",
+      "name": "Груши Конференция",
+      "unit": "kg",
+      "priceKop": 29999,
+      "url": "https://magnit.ru/product/3414400029-grushi_konferentsiya?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "pear",
+      "stepGrams": 700
+    },
+    {
+      "id": "9072651501",
+      "name": "Бананы",
+      "unit": "kg",
+      "priceKop": 15999,
+      "url": "https://magnit.ru/product/9072651501-banany?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "banana",
+      "stepGrams": 1000,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 19999,
+        "salePriceKop": 15999
+      }
+    },
+    {
+      "id": "9072651504",
+      "name": "Лимоны",
+      "unit": "kg",
+      "priceKop": 20999,
+      "url": "https://magnit.ru/product/9072651504-limony?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "lemon",
+      "stepGrams": 400
+    },
+    {
+      "id": "3385770002",
+      "name": "Изюм темный Дары природы 150г",
+      "unit": "pack",
+      "priceKop": 26999,
+      "url": "https://magnit.ru/product/3385770002-dary_prirody_izyum_vinograd_sush_150g?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "raisin",
+      "stockPacks": 6,
+      "gramsPerPack": 150,
+      "kcal": 278.0,
+      "macros": {
+        "protein": 2.5,
+        "fat": 0.6,
+        "carbs": 63.9
+      },
+      "ingredientsText": "Виноград (сушеный без косточек) - размер jumbo"
+    },
+    {
+      "id": "1000146531",
+      "name": "Хлопья Царь овсяные Геркулес 400г",
+      "unit": "pack",
+      "priceKop": 5299,
+      "url": "https://magnit.ru/product/1000146531-tsar_khlopya_ovsyanye_gerkules_400g_briket_soyuzpishcheprom_20?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "oat",
+      "stockPacks": 12,
+      "gramsPerPack": 400,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 6999,
+        "salePriceKop": 5299,
+        "validUntil": "2027-05-18T23:59:59Z"
+      },
+      "kcal": 350.0,
+      "macros": {
+        "protein": 12.0,
+        "fat": 6.0,
+        "carbs": 62.0
+      },
+      "ingredientsText": "Хлопья овсяные"
+    },
+    {
+      "id": "3152910002",
+      "name": "Крупа Гречневая первый сорт фасованная 800г",
+      "unit": "pack",
+      "priceKop": 4799,
+      "url": "https://magnit.ru/product/3152910002-krupa_grechnevaya_1_sort_fasovannaya_800g?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "buckwheat",
+      "stockPacks": 20,
+      "gramsPerPack": 800
+    },
+    {
+      "id": "1000303412",
+      "name": "Рис Семейные секреты/Магнит шлифованный круглозерный 800г",
+      "unit": "pack",
+      "priceKop": 9999,
+      "url": "https://magnit.ru/product/1000303412-magnit_ris_shlifovanyy_kruglozernyy_1sort_900g_p_up_6?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "rice",
+      "stockPacks": 9,
+      "gramsPerPack": 800,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 11789,
+        "salePriceKop": 9999,
+        "validUntil": "4000-01-01T23:59:59Z"
+      }
+    },
+    {
+      "id": "3139480009",
+      "name": "Крупа Пшено 800г",
+      "unit": "pack",
+      "priceKop": 2999,
+      "url": "https://magnit.ru/product/3139480009-krupa_psheno_1s_fas_800g_6?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "millet",
+      "stockPacks": 8,
+      "gramsPerPack": 800
+    },
+    {
+      "id": "1000252272",
+      "name": "Крупа пшеничная Мистраль Булгур 500г",
+      "unit": "pack",
+      "priceKop": 10999,
+      "url": "https://magnit.ru/product/1000252272-krupa_mistral_krupa_pshenichnaya_bulgur_11605_krupa_pshenichnaya_bulgur_500g_polietilenovaya_upakovk?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "bulgur",
+      "stockPacks": 2,
+      "gramsPerPack": 500,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 16999,
+        "salePriceKop": 10999,
+        "validUntil": "2027-01-05T23:59:59Z"
+      },
+      "kcal": 343.0,
+      "macros": {
+        "protein": 14.2,
+        "fat": 1.1,
+        "carbs": 73.4
+      },
+      "ingredientsText": "Крупа пшеничная булгур"
+    },
+    {
+      "id": "1391400234",
+      "name": "Батон Нарезной нарезанный Аютинский хлеб 380г",
+      "unit": "pack",
+      "priceKop": 6999,
+      "url": "https://magnit.ru/product/1391400234-baton_nareznoy_narez_0_38kg_p_up_ayutinskiy_khleb?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "bread",
+      "stockPacks": 6,
+      "gramsPerPack": 380,
+      "kcal": 264.0,
+      "macros": {
+        "protein": 7.5,
+        "fat": 2.9,
+        "carbs": 50.9
+      },
+      "ingredientsText": "Мука пшеничная хлебопекарная высшего сорта, вода питьевая, сахар белый, маргарин, эмульгаторы, соль поваренная пищевая, ароматизатор, красители - каротин, регулятор кислотности - лимонная кислота, дрожжи хлебопекарные"
+    },
+    {
+      "id": "1000175566",
+      "name": "Макароны Barilla спирали Джирандоле 450г",
+      "unit": "pack",
+      "priceKop": 9999,
+      "url": "https://magnit.ru/product/1000175566-makarony_barilla_spirali_girandole_450g?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "pasta",
+      "stockPacks": 19,
+      "gramsPerPack": 450,
+      "kcal": 359.0,
+      "macros": {
+        "protein": 14.0,
+        "fat": 2.0,
+        "carbs": 69.7
+      },
+      "ingredientsText": "Мука из твердой пшеницы высшего сорта, вода. Может содержать следы яичных, молочных и соевых продуктов"
+    },
+    {
+      "id": "1342500003",
+      "name": "Чечевица Мистраль Персидская красная колотая 450г",
+      "unit": "pack",
+      "priceKop": 19999,
+      "url": "https://magnit.ru/product/1342500003-chechevitsa_krasnaya_mistral_kolotaya_persidskaya_450g?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "lentil",
+      "stockPacks": 1,
+      "gramsPerPack": 450,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 27999,
+        "salePriceKop": 19999,
+        "validUntil": "2027-07-06T23:59:59Z"
+      },
+      "kcal": 328.0,
+      "macros": {
+        "protein": 24.7,
+        "fat": 1.2,
+        "carbs": 62.5
+      },
+      "ingredientsText": "Красная чечевица"
+    },
+    {
+      "id": "3139480010",
+      "name": "Горох колотый 800г",
+      "unit": "pack",
+      "priceKop": 3199,
+      "url": "https://magnit.ru/product/3139480010-krupa_gorokh_fas_800g_6?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "splitpea",
+      "stockPacks": 14,
+      "gramsPerPack": 800
+    },
+    {
+      "id": "1000189503",
+      "name": "Фасоль Магнит красная натуральная 400г",
+      "unit": "pack",
+      "priceKop": 7999,
+      "url": "https://magnit.ru/product/1000189503-fasol_krasnaya_semeynye_sekrety_400g?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "bean",
+      "stockPacks": 12,
+      "measureNote": "Масса съедобной части без заливки не подтверждена для этой упаковки.",
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 11999,
+        "salePriceKop": 7999,
+        "validUntil": "2027-01-12T23:59:59Z"
+      },
+      "kcal": 84.0,
+      "macros": {
+        "protein": 6.1,
+        "fat": 0.0,
+        "carbs": 14.9
+      },
+      "ingredientsText": "Фасоль продовольственная красная, вода питьевая, сахар, соль"
+    },
+    {
+      "id": "8000013399",
+      "name": "Нут Green Ribbon 400г",
+      "unit": "pack",
+      "priceKop": 5999,
+      "url": "https://magnit.ru/product/8000013399-green_ribbon_nut_400g_zh_b_s_kl?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "chickpea",
+      "stockPacks": 23,
+      "measureNote": "Масса съедобной части без заливки не подтверждена для этой упаковки.",
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 6999,
+        "salePriceKop": 5999,
+        "validUntil": "4000-01-01T23:59:59Z"
+      }
+    },
+    {
+      "id": "1820810414",
+      "name": "Молоко Кореновочка пастеризованное 2.5% 900г",
+      "unit": "pack",
+      "priceKop": 7699,
+      "url": "https://magnit.ru/product/1820810414-korovka_iz_korenovki_moloko_past_0_9l_f_p_kmkk_12?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "milk",
+      "stockPacks": 81,
+      "gramsPerPack": 900,
+      "kcal": 97.0,
+      "macros": {
+        "protein": 9.0,
+        "fat": 3.0,
+        "carbs": 3.0
+      },
+      "ingredientsText": "Молоко нормализованное"
+    },
+    {
+      "id": "1899911997",
+      "name": "Творог Кубанский Молочник 5% 180г",
+      "unit": "pack",
+      "priceKop": 7599,
+      "url": "https://magnit.ru/product/1899911997-tvorog_kubanskiy_molochnik_5_180g?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "curd",
+      "stockPacks": 62,
+      "gramsPerPack": 180,
+      "kcal": 121.0,
+      "macros": {
+        "protein": 16.0,
+        "fat": 5.0,
+        "carbs": 3.0
+      },
+      "ingredientsText": "Молоко цельное, обезжиренное молоко с использованием заквасочных микроорганизмов - лактококков или смеси лактококков и термофильных молочнокислых стрептококков"
+    },
+    {
+      "id": "1000509084",
+      "name": "Сыр Беловежские сыры Белая фета 40% 250г",
+      "unit": "pack",
+      "priceKop": 15999,
+      "url": "https://magnit.ru/product/1000509084-belovezhskie_syry_syr_belaya_feta_40_250g_pl_kon?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Сыры",
+      "stockPacks": 11,
+      "gramsPerPack": 250,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 22999,
+        "salePriceKop": 15999,
+        "validUntil": "4000-01-01T23:59:59Z"
+      },
+      "kcal": 164.0,
+      "ingredientsText": "Молоко коровье пастеризованного, с использованием соли поваренной пищевой (агент антислеживающий –– ферроцианид калия), бактериальная закваска на основе мезофильно-термофильных гомоферментативных молочнокислых микроорганизмов, натурального молокосвертывающего сычужного ферментного препарата животного происхождения, технологические вспомогательные средства: противовспенивающий спрей sh7140, противолипнущее средство primoslip 20 (полисорбат 20)"
+    },
+    {
+      "id": "1000251488",
+      "name": "Сыр Адыгейский МК Адыгейский 45% 300г",
+      "unit": "pack",
+      "priceKop": 32999,
+      "url": "https://magnit.ru/product/1000251488-syr_adygeyskiy_45_300g_t_up_adygeyskiy_mk_4?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "cheese",
+      "stockPacks": 4,
+      "gramsPerPack": 300,
+      "kcal": 228.0,
+      "ingredientsText": "Молоко нормализованное, сыворотка молочная, соль пищевая"
+    },
+    {
+      "id": "1000246228",
+      "name": "Яйца Лето С1 коричневые 10шт",
+      "unit": "pack",
+      "priceKop": 11499,
+      "url": "https://magnit.ru/product/1000246228-leto_yaytsa_kurinoe_kategoriya_pervaya_10_0_65_kg_kartonnaya_upakovka_ooo_belyanka_16?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "egg",
+      "stockPacks": 30,
+      "measureNote": "Масса съедобной части без скорлупы не подтверждена для этой упаковки.",
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 12999,
+        "salePriceKop": 11499,
+        "validUntil": "2027-01-12T23:59:59Z"
+      },
+      "kcal": 157.0,
+      "macros": {
+        "protein": 13.0,
+        "fat": 12.0,
+        "carbs": 1.0
+      },
+      "ingredientsText": "Яйцо куриное"
+    },
+    {
+      "id": "1000329800",
+      "name": "Филе цыпленка-бройлера Петелинка 450г",
+      "unit": "pack",
+      "priceKop": 30999,
+      "url": "https://magnit.ru/product/1000329800-tm_petelinka_file_maloe_450g_plastikovyy_konteyner_zao_mosselprom_5?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "chicken",
+      "stockPacks": 2,
+      "gramsPerPack": 450,
+      "kcal": 110.0,
+      "ingredientsText": "Филе грудки цыплят-бройлеров"
+    },
+    {
+      "id": "1000261026",
+      "name": "Филе грудки индейки Индилайт 500г",
+      "unit": "pack",
+      "priceKop": 38899,
+      "url": "https://magnit.ru/product/1000261026-indilayt_file_grudki_indeyki_okhl500g_lotok_penzamolinvest_4?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "turkey",
+      "stockPacks": 2,
+      "gramsPerPack": 500,
+      "kcal": 110.0,
+      "ingredientsText": "Филе грудки индейки"
+    },
+    {
+      "id": "1000301762",
+      "name": "Стейк Black Angus Тендер мраморная говядина Мираторг 260г",
+      "unit": "pack",
+      "priceKop": 33999,
+      "url": "https://magnit.ru/product/1000301762-steyk_miratorg_black_angus_tender_mramornaya_govyadina_260g?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "beef",
+      "stockPacks": 1,
+      "gramsPerPack": 260,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 44999,
+        "salePriceKop": 33999,
+        "validUntil": "2027-01-26T23:59:59Z"
+      },
+      "kcal": 230.0,
+      "ingredientsText": "Говядина"
+    },
+    {
+      "id": "1000200904",
+      "name": "Филе минтая без кожи 400г",
+      "unit": "pack",
+      "priceKop": 34699,
+      "url": "https://magnit.ru/product/1000200904-file_mintaya_s_m_400g_v_u_6?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "pollock",
+      "stockPacks": 4,
+      "gramsPerPack": 400,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 39999,
+        "salePriceKop": 34699
+      }
+    },
+    {
+      "id": "2400010295",
+      "name": "Масло подсолнечное Слобода рафинированное 1л",
+      "unit": "pack",
+      "priceKop": 14499,
+      "url": "https://magnit.ru/product/2400010295-maslo_podsolnechnoe_sloboda_rafinirovannoe_1l?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "oil",
+      "stockPacks": 1,
+      "gramsPerPack": 920,
+      "measureNote": "Масса нетто бутылки 1 л по испытаниям Роскачества.",
+      "measureSource": "https://rskrf.ru/goods/maslo-podsolnechnoe-rafinirovannoe-dezodorirovannoe-vysshiy-sort-sloboda-vymorozhennoe/",
+      "kcal": 899.0,
+      "ingredientsText": "Масло подсолнечное рафинированное дезодорированное вымороженное (выработанное из смеси полнозрелых семян и семян молочной спелости)"
+    },
+    {
+      "id": "1000233680",
+      "name": "Семечки Крутой Окер Ядра Подсолнечника Жареные 50г",
+      "unit": "pack",
+      "priceKop": 3999,
+      "url": "https://magnit.ru/product/1000233680-krutoy_oker_semechki_yadra_podsoln_zhar50g_pl_st_sistema_27?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "seeds",
+      "stockPacks": 9,
+      "gramsPerPack": 50,
+      "kcal": 558.0,
+      "macros": {
+        "protein": 20.7,
+        "fat": 52.9,
+        "carbs": 3.4
+      },
+      "ingredientsText": "Ядра семян подсолнечника жареные"
+    },
+    {
+      "id": "1000484953",
+      "name": "Орехи грецкие очищенные",
+      "unit": "kg",
+      "priceKop": 129990,
+      "url": "https://magnit.ru/product/1000484953-orekh_gretskiy_ochishchennyy_v?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "walnut",
+      "stepGrams": 200
+    },
+    {
+      "id": "1000293448",
+      "name": "Оливки Моя цена зеленые без кости 280г",
+      "unit": "pack",
+      "priceKop": 11999,
+      "url": "https://magnit.ru/product/1000293448-olivki_zelenye_moya_tsena_bez_kosti_280g?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "olives",
+      "stockPacks": 4,
+      "measureNote": "Масса съедобной части без заливки не подтверждена для этой упаковки.",
+      "kcal": 145.0,
+      "macros": {
+        "protein": 0.9,
+        "fat": 15.0,
+        "carbs": 0.0
+      },
+      "ingredientsText": "Вода питьевая, оливки (сорт охибланка), соль, регуляторы кислотности: лимонная кислота, молочная кислота, антиокислитель: аскорбиновая кислота"
+    },
+    {
+      "id": "1000562586",
+      "name": "Мёд Иванова Пасека горный 250г",
+      "unit": "pack",
+      "priceKop": 15999,
+      "url": "https://magnit.ru/product/1000562586-ivanova_paseka_myed_gornyy_250g_st_ban?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "honey",
+      "stockPacks": 14,
+      "gramsPerPack": 250,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 17999,
+        "salePriceKop": 15999,
+        "validUntil": "2027-01-19T23:59:59Z"
+      }
+    },
+    {
+      "id": "1000279455",
+      "name": "Тунец желтоперый натуральный филе-кусочки Магуро 170г",
+      "unit": "pack",
+      "priceKop": 23099,
+      "url": "https://magnit.ru/product/1000279455-file_tuntsa_maguro_naturalnoe_170g?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "tunaTin",
+      "stockPacks": 25,
+      "gramsPerPack": 95,
+      "measureNote": "Масса рыбы без жидкости по этикетке производителя.",
+      "measureSource": "https://maguro-tuna.ru/production/file-kusochki-zheltoperogo-tuntsa-naturalnye/",
+      "kcal": 90.0,
+      "macros": {
+        "protein": 20.6,
+        "fat": 0.8,
+        "carbs": 0.0
+      },
+      "ingredientsText": "Тунец желтоперый, вода, соль пищевая. Произведено из мороженого сырья. Не содержит ГМО"
+    },
+    {
+      "id": "1000164859",
+      "name": "Свекла отварная соломкой 500г",
+      "unit": "pack",
+      "priceKop": 11999,
+      "url": "https://magnit.ru/product/1000164859-svekla_otvarnaya_solomkoy_500g?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "cookedBeet",
+      "stockPacks": 14,
+      "gramsPerPack": 500,
+      "kcal": 44.0,
+      "macros": {
+        "protein": 1.5,
+        "fat": 0.08,
+        "carbs": 8.6
+      }
+    },
+    {
+      "id": "1000164855",
+      "name": "Картофель отварной в вакууме 500г",
+      "unit": "pack",
+      "priceKop": 10999,
+      "url": "https://magnit.ru/product/1000164855-kartofel_otvarnoy_v_vakuume_500g?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "cookedPotato",
+      "stockPacks": 8,
+      "gramsPerPack": 500,
+      "kcal": 75.0,
+      "macros": {
+        "protein": 1.5,
+        "fat": 0.1,
+        "carbs": 17.0
+      },
+      "ingredientsText": "Картофель отварной"
+    },
+    {
+      "id": "1000048834",
+      "name": "Лаваш Армянский тонкий ХК Лавина 300г",
+      "unit": "pack",
+      "priceKop": 7699,
+      "url": "https://magnit.ru/product/1000048834-lavash_armyanskiy_tonkiy_300g_p_up_lavina?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "flatbread",
+      "stockPacks": 9,
+      "gramsPerPack": 300,
+      "kcal": 270.0,
+      "macros": {
+        "protein": 9.1,
+        "fat": 1.1,
+        "carbs": 56.0
+      },
+      "ingredientsText": "Мука пшеничная хлебопекарная высшего сорта, вода питьевая, соль пищевая"
+    },
+    {
+      "id": "1000389164",
+      "name": "Сырники От Ильиной По-домашнему 260г",
+      "unit": "pack",
+      "priceKop": 23999,
+      "url": "https://magnit.ru/product/1000389164-ot_ilinoy_syrniki_po_domashnemu_260g?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Замороженные блюда",
+      "stockPacks": 14,
+      "gramsPerPack": 260,
+      "kcal": 150.0,
+      "macros": {
+        "protein": 12.0,
+        "fat": 2.5,
+        "carbs": 19.0
+      },
+      "ingredientsText": "Творог с м.д.ж. 5% (молоко нормализованное пастеризованное, закваска), мука пшеничная высшего сорта, сахар, ароматизатор: ванилин"
+    },
+    {
+      "id": "1600000297",
+      "name": "Печенье овсяное классическое Посиделкино 320г",
+      "unit": "pack",
+      "priceKop": 8999,
+      "url": "https://magnit.ru/product/1600000297-pechene_posidelkino_ovsyanoe_klassicheskoe_320g?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Сладости",
+      "ingredientId": "oatcookie",
+      "brand": "Посиделкино",
+      "snackKind": "cookies",
+      "stockPacks": 10,
+      "gramsPerPack": 320,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 11999,
+        "salePriceKop": 8999,
+        "validUntil": "4000-01-01T23:59:59Z"
+      },
+      "kcal": 450.0,
+      "macros": {
+        "protein": 6.0,
+        "fat": 16.0,
+        "carbs": 70.0
+      },
+      "ingredientsText": "Мука пшеничная, сахар, мука овсяная, масло растительное рафинированное дезодорированное, вода питьевая, повидло яблочное (яблоки, сахар, регулятор кислотности лимонная кислота), патока, эмульгатор лецитин соевый, соль, разрыхлители: гидрокарбонат аммония, гидрокарбонат натрия (сода пищевая), корица молотая, ароматизатор «Ваниль», регулятор кислотности лимонная кислота"
+    },
+    {
+      "id": "1000048703",
+      "name": "Мороженое Коровка из Кореновки Пломбир Крем-Брюле в вафельном стаканчике 100г",
+      "unit": "pack",
+      "priceKop": 8999,
+      "url": "https://magnit.ru/product/1000048703-korovka_iz_korenovki_mor_plomb_vaf_st_kr_bryul_100g_kormk_30?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Сладости",
+      "ingredientId": "iceCream",
+      "brand": "Коровка из Кореновки",
+      "snackKind": "icecream",
+      "stockPacks": 26,
+      "gramsPerPack": 100,
+      "kcal": 216.0,
+      "macros": {
+        "protein": 3.0,
+        "fat": 14.0,
+        "carbs": 19.0
+      },
+      "ingredientsText": "Сливки, сахар, вафельный стакан (мука пшеничная хлебопекарная, масло растительное, сахар-песок, соль поваренная пищевая, сода пищевая), молоко цельное сгущенное с сахаром, молоко сухое обезжиренное, стабилизатор – «Кремодан» (моно- и диглицериды жирных кислот, камедь рожкового дерева, гуаровая камедь, каррагинан)"
+    },
+    {
+      "id": "1000202167",
+      "name": "Чипсы картофельные классические с солью Naturals 100г",
+      "unit": "pack",
+      "priceKop": 13999,
+      "url": "https://magnit.ru/product/1000202167-chipsy_lorenz_naturals_klassicheskie_s_solyu_100g?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Снеки",
+      "ingredientId": "saltChips",
+      "brand": "Naturals",
+      "snackKind": "salty",
+      "stockPacks": 14,
+      "gramsPerPack": 100,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 18999,
+        "salePriceKop": 13999,
+        "validUntil": "2026-12-15T23:59:59Z"
+      },
+      "kcal": 527.0,
+      "macros": {
+        "protein": 5.2,
+        "fat": 34.0,
+        "carbs": 48.0
+      },
+      "ingredientsText": "Картофель, масло подсолнечное, соль, соль морская. Продукт может содержать следы молока и продукты его переработки (в том числе лактозу)"
+    },
+    {
+      "id": "1000421281",
+      "name": "Горбуша Polar Филе порционное 400г",
+      "unit": "pack",
+      "priceKop": 56600,
+      "url": "https://magnit.ru/product/1000421281-polar_file_gorbushi_portsionnoe_zam_400g?shopCode=992369&shopType=2",
+      "available": false,
+      "ingredientId": "salmon",
+      "stockPacks": 0,
+      "gramsPerPack": 400,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 79999,
+        "salePriceKop": 56600
+      },
+      "kcal": 140.0
+    },
+    {
+      "id": "1000553871",
+      "name": "Хумус Casa Kubana Классический 90г",
+      "unit": "pack",
+      "priceKop": 17100,
+      "url": "https://magnit.ru/product/1000553871-casa_kubana_khumus_klassicheskiy_90g_st_ban?shopCode=992369&shopType=2",
+      "available": false,
+      "ingredientId": "hummusReady",
+      "stockPacks": 0,
+      "gramsPerPack": 90,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 18999,
+        "salePriceKop": 17100
+      },
+      "kcal": 160.0,
+      "macros": {
+        "protein": 2.0,
+        "fat": 15.0,
+        "carbs": 3.5
+      },
+      "ingredientsText": "Нут, вода питьевая, масло подсолнечное рафинированное дезодорированное, тахини (кунжутная паста), экстракт дрожжевой, соль морская пищевая, чеснок сушёный, загуститель (камедь гуаровая), кумин, перец красный острый сушёный, куркума подчеркнуть в составе: тахини (кунжутная паста)"
+    },
+    {
+      "id": "1559800002",
+      "name": "Шоколад Lindt Excellence Горький 85% 100г",
+      "unit": "pack",
+      "priceKop": 13599,
+      "url": "https://magnit.ru/product/1559800002-shokolad_lindt_excellence_gorkiy_85_100g?shopCode=992369&shopType=2",
+      "available": false,
+      "category": "Сладости",
+      "ingredientId": "chocolate",
+      "brand": "Lindt",
+      "snackKind": "chocolate",
+      "stockPacks": 0,
+      "gramsPerPack": 100,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 32999,
+        "salePriceKop": 13599,
+        "validUntil": "2027-05-10T23:59:59Z"
+      },
+      "kcal": 584.0,
+      "macros": {
+        "protein": 12.0,
+        "fat": 46.0,
+        "carbs": 19.0
+      },
+      "ingredientsText": "Какао-масса, какао с пониженным содержанием жира, масло какао, тростниковый сахар демерола, ваниль"
+    },
+    {
+      "id": "1000550604",
+      "name": "Плов с курицей",
+      "unit": "kg",
+      "priceKop": 79990,
+      "url": "https://magnit.ru/product/1000550604-plov_s_kuritsey_ms_kulinariya?shopCode=992369&shopType=2",
+      "available": false,
+      "ingredientId": "readyPilaf",
+      "stepGrams": 300,
+      "kcal": 183.0,
+      "macros": {
+        "protein": 7.0,
+        "fat": 10.7,
+        "carbs": 14.5
+      },
+      "ingredientsText": "Рис, бедро куриное без кости, морковь, лук репчатый, масло подсолнечное, чеснок свежий, соус для приготовления плова, соль, перец черный молотый. Возможно содержание в следовых количествах горчицы, молока, сельдерея, яиц, моллюсков, ракообразных, рыбы и продуктов переработки перечисленных компонентов"
+    },
+    {
+      "id": "8000058414",
+      "name": "Филе куриное с прованскими травами су-вид Ремит весовое",
+      "unit": "kg",
+      "priceKop": 124990,
+      "url": "https://magnit.ru/product/8000058414-remit_file_kurinoe_s_provanskimi_travami_v_u?shopCode=992369&shopType=2",
+      "available": false,
+      "ingredientId": "readyChicken",
+      "stepGrams": 300,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 169990,
+        "salePriceKop": 124990,
+        "validUntil": "2027-01-12T23:59:59Z"
+      },
+      "kcal": 110.0,
+      "macros": {
+        "protein": 23.0,
+        "fat": 2.0,
+        "carbs": 0.1
+      },
+      "ingredientsText": "Филе грудки куриной, соль пищевая, масло растительное подсолнечное рафинированное, пряности (розмарин, тимьян, луковый порошок). Производится на предприятии, где также используются горчица, молоко, орехи, глютен, сельдерей, соя и яйца"
+    },
+    {
+      "id": "8000144367",
+      "name": "Заливное из курицы и индейки Зожно Несложно 300г",
+      "unit": "pack",
+      "priceKop": 20999,
+      "url": "https://magnit.ru/product/8000144367-zozhno_neslozhno_zalivnoe_iz_kuritsy_i_indeyki_300g?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Готовая еда",
+      "stockPacks": 1,
+      "gramsPerPack": 300,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 41999,
+        "salePriceKop": 20999
+      },
+      "kcal": 35.0,
+      "macros": {
+        "protein": 7.0,
+        "fat": 0.4,
+        "carbs": 0.7
+      },
+      "ingredientsText": "Вода питьевая, бедро индейки, филе куриной грудки, желатин говяжий, соль пищевая, глюкоза, агенты антислеживающие (каррагинан, хлорид калия), регуляторы кислотности (цитрат натрия 3-замещенный, ацетат и диацетат натрия), чеснок свежий, усилитель вкуса и аромата глутамат натрия 1-замещенный, пряности и их экстракты (перец черный, душистый), консервант сорбат калия. Производится на предприятии, где также используются горчица, молоко, орехи, пшеница, сельдерей, соя и яйца"
+    },
+    {
+      "id": "1000460365",
+      "name": "Люля-Кебаб с картофельным пюре 300г",
+      "unit": "pack",
+      "priceKop": 17999,
+      "url": "https://magnit.ru/product/1000460365-lyulya_kebab_s_kartofelnym_pyure_0_3kg_kont_safonov?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Готовая еда",
+      "stockPacks": 11,
+      "gramsPerPack": 250,
+      "kcal": 497.0,
+      "macros": {
+        "protein": 23.0,
+        "fat": 34.0,
+        "carbs": 23.0
+      },
+      "ingredientsText": "Фарш куриный, картофель, лук, специи, чеснок, масло, зелень, молоко, масло сливочное"
+    },
+    {
+      "id": "1000573618",
+      "name": "Курица с лапшой 300г",
+      "unit": "pack",
+      "priceKop": 18999,
+      "url": "https://magnit.ru/product/1000573618-vkusnye_traditsii_kuritsa_s_lapshoy_0_3kg_pl_kon_safonov?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Готовая еда",
+      "stockPacks": 4,
+      "gramsPerPack": 300,
+      "kcal": 277.0,
+      "macros": {
+        "protein": 18.0,
+        "fat": 7.8,
+        "carbs": 2.5
+      },
+      "ingredientsText": "Филе куриное, перец болгарский лук, масло растительное, морковь, лапша \"Удон\", бульон, черный молотый перец, соль, чеснок, имбирь сушёный, соевый соус, специи"
+    },
+    {
+      "id": "8000078767",
+      "name": "Онигири с крабовыми палочками и соусом спайси 100г",
+      "unit": "pack",
+      "priceKop": 11999,
+      "url": "https://magnit.ru/product/8000078767-prosushi_onigiri_s_krabovymi_palochkami_i_sous_spaysi_100g?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Готовая еда",
+      "stockPacks": 7,
+      "gramsPerPack": 100,
+      "kcal": 157.0,
+      "macros": {
+        "protein": 4.0,
+        "fat": 2.0,
+        "carbs": 25.0
+      },
+      "ingredientsText": "Рис для суши (крупа рисовая шлифованная, вода питьевая, сахар, соль, уксус рисовый 4.5%), майонез с массовой долей жира 67% (масло подсолнечное, рафинированное дезодорированное, вода питьевая, загустители — крахмалы модифицированные, ксантановая камедь, гуаровая камедь, уксус, яичный желток, соль, сахар, регулятор кислотности лимонная кислота, консерванты — сорбат калия и бензоат натрия, ароматизатор, краситель каротин, подсластитель сахарин), палочки крабовые «снежный краб» имитация пастеризованные мороженные (фарш рыбный (сурими): мясо рыбы, сахар, яичный белок, агент влагоудерживающий сорбит, стабилизаторы: пирофосфат натрия, полифосфат натрия, вода питьевая, крахмал картофельный, масло растительное, соль, ароматизаторы (содержат натуральные экстракты краба, креветки, устриц, усилитель вкуса и аромата глутамат натрия 1-замещенный), красители: диоксид титана, кармины, экстракт паприки), соус шрирача (перец чили 35%, сахар, вода, чеснок, соль, регулятор кислотности уксусная кислота ледяная, усилитель вкуса и аромата глутамат натрия, стабилизатор ксантановая камедь), соус кимчи (вода, паста перца чили, сахар, соль, паприка красная молотая, чеснок сушеный молотый, соус рыбный (рыба, соль, уксус яблочный, уксус натуральный, ароматизатор, загустители: модифицированный крахмал и ксантановая камедь, усилители вкуса и аромата Е627 и Е631, регулятор кислотности лимонная кислота, имбирь молотый, консервант сорбат калия)), нори (морские водоросли нори порфира (porphyra)), соевый соус (вода питьевая, соевые бобы, пшеница, соль пищевая)"
+    },
+    {
+      "id": "8000102283",
+      "name": "Онигири с креветкой и васаби М Кухня 100г",
+      "unit": "pack",
+      "priceKop": 10599,
+      "url": "https://magnit.ru/product/8000102283-m_kukhnya_onigiri_s_krevetkoy_i_vasabi_100g_lotok_optprodukt?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Готовая еда",
+      "stockPacks": 10,
+      "gramsPerPack": 100,
+      "kcal": 218.0,
+      "macros": {
+        "protein": 3.3,
+        "fat": 10.0,
+        "carbs": 28.6
+      },
+      "ingredientsText": "Рис для суши (крупа рисовая шлифованная, вода питьевая, сахар, соль, уксус рисовый 4.5%), майонез массовая доля жира 67% (масло подсолнечное, рафинированное дезодорированное, вода питьевая, загустители — крахмалы модифицированные, ксантановая камедь, гуаровая камедь, уксус, яичный желток, соль, сахар, регулятор кислотности — лимонная кислота, консерванты — сорбат калия и бензоат натрия, ароматизатор, краситель — каротин, подсластитель — сахарин), сыр творожный массовая доля жира в сухом веществе 65% (нормализованное пастеризованное коровье молоко, молокосвертывающий фермент микробного происхождения химозин (штамм-продуцент aspergillus niger var. awamori)), закваска бактериальная (содержит микроорганизмы родового наименования lactococcus и streptococcus, полученные из животного сырья), стабилизатор камедь рожкового дерева, соль пищевая), креветки белоногие (litopenaeus vannamei) (продукция аквакультуры, произведено из мороженого сырья), соус шрирача (перец чили 35%, сахар, вода, чеснок, соль, регулятор кислотности — уксусная кислота ледяная, усилитель вкуса и аромата — глутамат натрия, стабилизатор — ксантановая камедь), приправа сухая на основе хрена «васаби» (порошок горчичный, приправа сухая на основе хрена (хрен сушеный молотый, крахмал кукурузный), мука кукурузная, крахмал кукурузный, антислёживающий агент — E551; антиокислители — аскорбиновая кислота, лимонная кислота, E223; красители — E102, E133)), ананас консервированный (ананас, вода, антиокислитель — лимонная кислота), нори (морские водоросли нори порфира (porphyra)), соевый соус (вода питьевая, соевые бобы, пшеница, соль пищевая)"
+    },
+    {
+      "id": "8000108211",
+      "name": "Филе тунца с кускусом и бобами Магуро 230г",
+      "unit": "pack",
+      "priceKop": 20999,
+      "url": "https://magnit.ru/product/8000108211-maguro_file_tuntsa_s_kuskusom_i_bobami_230g?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Готовая еда",
+      "stockPacks": 2,
+      "gramsPerPack": 230,
+      "kcal": 140.0,
+      "macros": {
+        "protein": 9.5,
+        "fat": 6.2,
+        "carbs": 12.5
+      },
+      "ingredientsText": "Вода питьевая, тунец полосатый, крупа кускус (пшеница твердых сортов), бобы эдамаме, масло подсолнечное рафинированное дезодорированное, соль пищевая, эстрагон сушеный"
+    },
+    {
+      "id": "8000132885",
+      "name": "Куриный оладушек с булгуром и овощами 210г",
+      "unit": "pack",
+      "priceKop": 20999,
+      "url": "https://magnit.ru/product/8000132885-cook_chart_oladushek_kur_bulg_ovoshch_210g_pl_kon_yunion_fud_yug_?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Готовая еда",
+      "stockPacks": 3,
+      "gramsPerPack": 210,
+      "kcal": 145.0,
+      "macros": {
+        "protein": 7.3,
+        "fat": 7.1,
+        "carbs": 13.0
+      },
+      "ingredientsText": "Булгур отварной (вода питьевая, крупа пшеничная булгур, масло подсолнечное рафинированное дезодорированное, соль пищевая), оладушек куриный (филе грудки цыпленка-бройлера, майонез (масло подсолнечное рафинированное дезодорированное, вода питьевая, сахар, соль пищевая, сухой яичный порошок, спиртовой уксус 20%, краситель Е160а, масло горчичное эфирное), вода питьевая, масло подсолнечное рафинированное дезодорированное, лук репчатый свежий, петрушка свежая, крахмал картофельный, соль пищевая, комплексная пищевая добавка (регулятор кислотности Е260, антиокислитель Е392, экстракты пряностей ацерола, лимон, гвоздика, орегано, фермент животного происхождения лизоцим)), чеснок свежий, мука пшеничная, перец черный молотый, лук репчатый свежий, перец красный, кабачки, морковь свежая, масло подсолнечное рафинированное дезодорированное, соль пищевая, комплексная пищевая добавка (консерванты Е211, Е202), соль пищевая, вода питьевая, комплексная пищевая добавка (фермент животного происхождения лизоцим, лактоза, антиокислитель Е330). Возможно попадание косточки"
+    },
+    {
+      "id": "1000428859",
+      "name": "Сэндвич с ветчиной 170г",
+      "unit": "pack",
+      "priceKop": 13999,
+      "url": "https://magnit.ru/product/1000428859-vkusnye_traditsii_sendvich_s_vetchinoy_0_13kg_p_k_ip_safonov?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Готовая еда",
+      "stockPacks": 1,
+      "gramsPerPack": 150,
+      "kcal": 240.0,
+      "macros": {
+        "protein": 9.5,
+        "fat": 14.0,
+        "carbs": 19.0
+      },
+      "ingredientsText": "Хлеб сэндвич, ветчина, сыр, соус, лист салата, огурец"
+    },
+    {
+      "id": "8000073063",
+      "name": "Сэндвич с тунцом консервированным М Кухня 145г",
+      "unit": "pack",
+      "priceKop": 14999,
+      "url": "https://magnit.ru/product/8000073063-m_kukhnya_sendvich_s_tuntsom_konser_145g_yunion_fud_yug?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Готовая еда",
+      "stockPacks": 1,
+      "gramsPerPack": 145,
+      "kcal": 318.0,
+      "macros": {
+        "protein": 8.4,
+        "fat": 18.2,
+        "carbs": 30.1
+      },
+      "ingredientsText": "Хлеб тостовый пшеничный (мука хлебопекарная пшеничная высшего сорта, вода питьевая, масло подсолнечное рафинированное, сахар, дрожжи хлебопекарные прессованные, соль пищевая, клейковина пшеничная, улучшитель хлебопекарный (мука пшеничная, ферменты микробного происхождения (амилазы, гемицеллюлазы, липаза, глюкозоксидаза)), майонез массовой доли жира 67% (масло подсолнечное рафинированное дезодорированное, вода питьевая, сахар, соль пищевая, сухой яичный желток, спиртовой уксус 20%, краситель Е160а, масло горчичное эфирное), яйцо куриное варёное очищенное в маринаде (яйцо вареное очищенное, маринад (вода питьевая, регулятор кислотности - лимонная кислота, соль), рыбные консервы стерилизованные филе-ломтики тунца полосатого в собственном соку (филе полосатого тунца katsuwonus pelamis, вода, соль (произведено из мороженого сырья)). Возможно попадание косточки"
+    },
+    {
+      "id": "2199910011",
+      "name": "Суп Главсуп Гороховый с копченостями 250г",
+      "unit": "pack",
+      "priceKop": 15999,
+      "url": "https://magnit.ru/product/2199910011-glavsup_gorokhovyy_s_kopchen_0_25g_k_up_kafe_in_kafe_int_12?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Готовая еда",
+      "stockPacks": 1,
+      "gramsPerPack": 250,
+      "kcal": 56.0,
+      "macros": {
+        "protein": 2.7,
+        "fat": 2.6,
+        "carbs": 6.5
+      },
+      "ingredientsText": "Вода питьевая, горох, лук репчатый свежий, картофель свежий, колбаса варено-копченая, масло подсолнечное рафинированное, соль, морковь сушеная, приправа универсальная (соль, имбирь, кориандр, куркума, лук репчатый, мальтодекстрин, сахар, кукурузный крахмал)"
+    },
+    {
+      "id": "1000297798",
+      "name": "Баклажаны по-корейски 200г",
+      "unit": "pack",
+      "priceKop": 9599,
+      "url": "https://magnit.ru/product/1000297798-baklazhany_po_koreyski_200g_plastikovaya_banka_6?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Готовая еда",
+      "stockPacks": 3,
+      "gramsPerPack": 200,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 11999,
+        "salePriceKop": 9599,
+        "validUntil": "2026-12-11T23:59:59Z"
+      },
+      "kcal": 115.0,
+      "macros": {
+        "protein": 12.0,
+        "fat": 5.0,
+        "carbs": 7.0
+      },
+      "ingredientsText": "Баклажаны, масло подсолнечное рафинированное дезодорированное, сахар, соль, чеснок свежий, кориандр, карри, перец красный острый, уксусная кислота"
+    },
+    {
+      "id": "1000486065",
+      "name": "КимЧи 200г",
+      "unit": "pack",
+      "priceKop": 10499,
+      "url": "https://magnit.ru/product/1000486065-kimchi_200g_pl_ban?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Готовая еда",
+      "stockPacks": 1,
+      "gramsPerPack": 200,
+      "kcal": 20.0,
+      "macros": {
+        "protein": 1.8,
+        "fat": 0.0,
+        "carbs": 4.8
+      },
+      "ingredientsText": "Капуста пекинская, морковь, джусай, перец сладкий, перец острый стручковый, чеснок, имбирь, дайкон, соль поваренная"
+    },
+    {
+      "id": "1000310526",
+      "name": "Салат Крабовый с огурцом",
+      "unit": "kg",
+      "priceKop": 59990,
+      "url": "https://magnit.ru/product/1000310526-salat_salat_krabovyy_s_ogurtsom_ms_1kg_v_ne_upakovan_sp_gm?shopCode=992369&shopType=2",
+      "available": false,
+      "category": "Готовая еда",
+      "stepGrams": 300,
+      "kcal": 176.0,
+      "macros": {
+        "protein": 4.3,
+        "fat": 13.1,
+        "carbs": 10.1
+      },
+      "ingredientsText": "Огурцы свежие, крабовые палочки, кукуруза консервированная, майонезный соус, яичная масса отварная, лук репчатый, масло подсолнечное, зелень свежая, соль, перец черный молотый. Возможно содержание в следовых количествах горчицы, молока, орехов, сельдерея, яиц, сои, моллюсков, ракообразных, рыбы и продуктов переработки перечисленных компонентов. Упаковано с помощью газовой модифицированной среды"
+    },
+    {
+      "id": "1000233462",
+      "name": "Филе цыпленка-бройлера",
+      "unit": "kg",
+      "priceKop": 48499,
+      "url": "https://magnit.ru/product/1000233462-file_tsb_okhl_lotok_1_kg_v_lotok_ooo_soyuzptitseprom_5?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "chicken",
+      "stepGrams": 1000,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 57999,
+        "salePriceKop": 48499
+      }
+    },
+    {
+      "id": "1921259012",
+      "name": "Филе цыпленка-бройлера Петелинка",
+      "unit": "kg",
+      "priceKop": 62900,
+      "url": "https://magnit.ru/product/1921259012-file-grudki-petelinka-bez-kozhi?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "chicken",
+      "stepGrams": 900,
+      "kcal": 120.0,
+      "ingredientsText": "Филе цыпленка-бройлера"
+    },
+    {
+      "id": "8000074445",
+      "name": "Сырники жареные 220г",
+      "unit": "pack",
+      "priceKop": 17999,
+      "url": "https://magnit.ru/product/8000074445-molochnaya_legenda_syrniki_zharenye_220g_lotok?shopCode=992369&shopType=2",
+      "available": false,
+      "ingredientId": "readySyrniki",
+      "stockPacks": 0,
+      "gramsPerPack": 220,
+      "kcal": 200.0,
+      "macros": {
+        "protein": 14.0,
+        "fat": 4.5,
+        "carbs": 27.0
+      },
+      "ingredientsText": "Творог (молоко нормализованное пастеризованное, закваска), сахар, мука пшеничная, пищевое волокно, ароматизатор ванилин, соль"
+    },
+    {
+      "id": "8000080201",
+      "name": "Плов с курицей М Кухня 500г",
+      "unit": "pack",
+      "priceKop": 27999,
+      "url": "https://magnit.ru/product/8000080201-m_kukhnya_plov_s_kuritsey_500g_pl_kon_yunion_fud_yug?shopCode=992369&shopType=2",
+      "available": false,
+      "ingredientId": "readyPilaf",
+      "stockPacks": 0,
+      "gramsPerPack": 500,
+      "kcal": 143.0,
+      "macros": {
+        "protein": 4.0,
+        "fat": 5.3,
+        "carbs": 19.8
+      },
+      "ingredientsText": "Морковь столовая свежая, крупа рисовая, окорочок бескостный без кожи цыплят-бройлеров, лук репчатый свежий, масло подсолнечное рафинированное дезодорированное, чеснок свежий, соль пищевая, кумин (зира). Возможно попадание косточки"
+    },
+    {
+      "id": "1000313498",
+      "name": "Сыр в рассоле Фетакса 45% 250г",
+      "unit": "pack",
+      "priceKop": 17499,
+      "url": "https://magnit.ru/product/1000313498-fetaksa_syr_rassolnyy_45_200g_plastikovaya_vanna_khokhland_russland_ooo_9?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "feta",
+      "stockPacks": 1,
+      "gramsPerPack": 200,
+      "measureNote": "В упаковке 250 г с рассолом, сыра 200 г по маркировке Фетакса.",
+      "measureSource": "https://images-foodtech.magnit.ru/aLdh336pWVYryH9VeFoHLNBOk-ORp7jw0oGejGzaaRA/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/705/7054b7e19eda5c3d8f61aaf0138a9df0/e05324c4529ddfb9f095b8f1adb81174.jpeg@webp",
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 28999,
+        "salePriceKop": 17499,
+        "validUntil": "2027-01-26T23:59:59Z"
+      },
+      "kcal": 201.0,
+      "macros": {
+        "protein": 11.0,
+        "fat": 16.5,
+        "carbs": 2.0
+      },
+      "ingredientsText": "Молоко пастеризованное нормализованное, молокосвертывающий ферментный препарат микробного происхождения, бактериальная закваска мезофильных и термофильных молочнокислых микроорганизмов, рассол (вода питьевая, соль)"
+    },
+    {
+      "id": "1000076535",
+      "name": "Филе Минтая замороженное",
+      "unit": "kg",
+      "priceKop": 54999,
+      "url": "https://magnit.ru/product/1000076535-file_mintaya_zamorozhennoe?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "pollock",
+      "stepGrams": 300,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 94990,
+        "salePriceKop": 54999,
+        "validUntil": "2026-12-01T23:59:59Z"
+      }
+    },
+    {
+      "id": "1000239562",
+      "name": "Минтай Магнит/Северная гавань филе 600г",
+      "unit": "pack",
+      "priceKop": 36799,
+      "url": "https://magnit.ru/product/1000239562-mintay_file_b_kozh_s_m_600g_poli_up_6?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "pollock",
+      "stockPacks": 3,
+      "gramsPerPack": 600
+    },
+    {
+      "id": "1000574325",
+      "name": "Филе минтая Borealis свежемороженое 300г",
+      "unit": "pack",
+      "priceKop": 23999,
+      "url": "https://magnit.ru/product/1000574325-borealis_mintay_file_blochnoe_s_m_300g_v_u?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "pollock",
+      "stockPacks": 3,
+      "gramsPerPack": 300,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 27999,
+        "salePriceKop": 23999,
+        "validUntil": "2027-01-26T23:59:59Z"
+      },
+      "kcal": 90.0,
+      "ingredientsText": "Минтай (theragra chalcogramma) филе без кожи без костей"
+    },
+    {
+      "id": "3284010204",
+      "name": "Хлопья Моя цена Геркулес овсяные 400г",
+      "unit": "pack",
+      "priceKop": 1999,
+      "url": "https://magnit.ru/product/3284010204-moya_tsena_krupa_gerkules_fas_400g_6?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "oat",
+      "stockPacks": 9,
+      "gramsPerPack": 400,
+      "ingredientsText": "Хлопья овсяные геркулес"
+    },
+    {
+      "id": "1000306424",
+      "name": "Творог Савушкин Рассыпчатый 5% 700г",
+      "unit": "pack",
+      "priceKop": 27299,
+      "url": "https://magnit.ru/product/1000306424-savushkin_tvorog_rassypchatyy_zhirnyy_rassypchatyy_5_700_g_stabilo_beg_6?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "curd",
+      "stockPacks": 15,
+      "gramsPerPack": 700,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 32999,
+        "salePriceKop": 27299
+      },
+      "kcal": 117.0,
+      "macros": {
+        "protein": 16.5,
+        "fat": 5.0,
+        "carbs": 1.5
+      },
+      "ingredientsText": "Изготовлен из молока нормализованного пастеризованного с использованием закваски, количество молочнокислых микроорганизмов кое в 1г продукта не менее 1*10^6"
+    },
+    {
+      "id": "3060830554",
+      "name": "Фасоль Бондюэль красная 400г",
+      "unit": "pack",
+      "priceKop": 13999,
+      "url": "https://magnit.ru/product/3060830554-bonduelle_fasol_krasnaya_425ml_bondyuel_12?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "bean",
+      "stockPacks": 33,
+      "gramsPerPack": 240,
+      "measureNote": "Банка 400 г, 240 г фасоли без заливки по маркировке Бондюэль.",
+      "measureSource": "https://vkusvill.ru/goods/fasol-bondyuel-krasnaya-400-g-40581/",
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 18999,
+        "salePriceKop": 13999,
+        "validUntil": "4000-01-01T23:59:59Z"
+      },
+      "kcal": 85.0,
+      "macros": {
+        "protein": 5.4,
+        "fat": 0.8,
+        "carbs": 14.0
+      },
+      "ingredientsText": "Красная фасоль, пряная заливка (вода питьевая, сахар-песок, соль поваренная, уксус, перец красный сладкий, чеснок, перец белый, уплотнитель: хлорид кальция)"
+    },
+    {
+      "id": "1000567452",
+      "name": "Чечевица Красная колотая Premiere of Taste 450г",
+      "unit": "pack",
+      "priceKop": 11999,
+      "url": "https://magnit.ru/product/1000567452-premiere_of_taste_chechevitsa_krasnaya_kolot_0_45kg_p_up?shopCode=992369&shopType=2",
+      "available": false,
+      "ingredientId": "lentil",
+      "stockPacks": 0,
+      "gramsPerPack": 450,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 15999,
+        "salePriceKop": 11999,
+        "validUntil": "2027-01-12T23:59:59Z"
+      },
+      "kcal": 350.0,
+      "macros": {
+        "protein": 25.0,
+        "fat": 1.0,
+        "carbs": 60.0
+      },
+      "ingredientsText": "Чечевица"
+    },
+    {
+      "id": "1000299642",
+      "name": "Макароны Gusto Di Roma Fusilli Спирали 450г",
+      "unit": "pack",
+      "priceKop": 6499,
+      "url": "https://magnit.ru/product/1000299642-gusto_di_roma_fusilli_spirali_iz_tvyerdykh_sortov_450_g?shopCode=992369&shopType=2",
+      "available": true,
+      "ingredientId": "pasta",
+      "stockPacks": 21,
+      "gramsPerPack": 450,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 10599,
+        "salePriceKop": 6499,
+        "validUntil": "2027-01-19T23:59:59Z"
+      },
+      "kcal": 350.0,
+      "macros": {
+        "protein": 12.0,
+        "fat": 1.0,
+        "carbs": 72.0
+      },
+      "ingredientsText": "Мука из твердой пшеницы высшего сорта, вода питьевая"
+    },
+    {
+      "id": "1000085322",
+      "name": "Шоколадный батончик Snickers 50.5г",
+      "unit": "pack",
+      "priceKop": 4999,
+      "url": "https://magnit.ru/product/1000085322-shokoladnyy_batonchik_snickers_50_5g?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Сладости",
+      "brand": "Snickers",
+      "snackKind": "chocolate",
+      "stockPacks": 48,
+      "gramsPerPack": 50.5,
+      "kcal": 500.0,
+      "macros": {
+        "protein": 7.9,
+        "fat": 25.8,
+        "carbs": 58.2
+      },
+      "ingredientsText": "Карамель: арахис, глюкозный сироп (кукурузный, пшеничный), сахар, масло пальмовое рафинированное дезодорированное, сухое обезжиренное молоко, соль, ароматизатор (ванилин), молочный шоколад (общий сухой остаток какао – не менее 27%, сухой молочный остаток – не менее 20%): сахар, какао масло, какао тертое, лактоза, сухое цельное молоко, сухая молочная сыворотка, молочный жир, эмульгатор (соевый лецитин), ароматизатор (ванилин), нуга: глюкозный сироп (кукурузный, пшеничный), сахар, арахис, масло пальмовое рафинированное дезодорированное, соль, сухой яичный белок. Может содержать незначительное количество фундука, миндаля, кешью. Трансизомеров ненасыщенных жирных кислот в шоколаде – не более 1%"
+    },
+    {
+      "id": "1000378229",
+      "name": "Шоколадный батончик с карамелью арахисом и нугой Snickers Super 80г в ассортименте",
+      "unit": "pack",
+      "priceKop": 9499,
+      "url": "https://magnit.ru/product/1000378229-snickers_shokoladnyy_batonchik_10227820_80g_floupak_rossiya_mars_32_128?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Сладости",
+      "brand": "Snickers",
+      "snackKind": "chocolate",
+      "stockPacks": 17,
+      "gramsPerPack": 80,
+      "kcal": 499.0,
+      "macros": {
+        "protein": 8.0,
+        "fat": 25.4,
+        "carbs": 58.8
+      },
+      "ingredientsText": "Молочный шоколад (сахар, какао масло, какао тертое, сухое цельное молоко (W) или сухое обезжиренное молоко (R), лактоза, молочный жир, эмульгатор (соевый лецитин), ароматизатор (ванилин)), глюкозный сироп (кукурузный, пшеничный), арахис, сахар, масло пальмовое рафинированное дезодорированное, сухое обезжиренное молоко, соль, сухой яичный белок, ароматизатор (ванилин). Содержит глютен, может содержать незначительное количество фундука, миндаля"
+    },
+    {
+      "id": "1635300020",
+      "name": "Шоколадный батончик с карамелью Twix Xtra 82г",
+      "unit": "pack",
+      "priceKop": 9899,
+      "url": "https://magnit.ru/product/1635300020-shokoladnyy_batonchik_twix_ekstra_82g?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Сладости",
+      "brand": "Twix",
+      "snackKind": "chocolate",
+      "stockPacks": 24,
+      "gramsPerPack": 82,
+      "kcal": 497.0,
+      "macros": {
+        "protein": 3.9,
+        "fat": 24.0,
+        "carbs": 65.4
+      },
+      "ingredientsText": "Молочный шоколад (общий сухой остаток какао – не менее 25%, сухой обезжиренный остаток какао – не менее 4%, сухой молочный остаток – не менее 20%, молочный жир – не менее 3.5%): сахар, какао-масло, какао тертое, лактоза, сухое цельное молоко, сухая молочная сыворотка, молочный жир, эмульгатор (соевый лецитин), ароматизатор «Ванилин»; карамель: глюкозный сироп (кукурузный, пшеничный), сахар, масло пальмовое рафинированное дезодорированное, сухое обезжиренное молоко, соль, ароматизатор «Ванилин»; печенье: пшеничная мука, жир специального назначения (пальмовое масло), сахар, какао-порошок, соль, разрыхлитель (гидрокарбонат натрия), ароматизатор «Ванилин». Содержит глютен, может содержать незначительное количество яичного белка, арахиса"
+    },
+    {
+      "id": "3071090601",
+      "name": "Батончик с карамелью и нугой Mars 50г",
+      "unit": "pack",
+      "priceKop": 4999,
+      "url": "https://magnit.ru/product/3071090601-batonchik_mars_50g?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Сладости",
+      "brand": "Mars",
+      "snackKind": "chocolate",
+      "stockPacks": 118,
+      "gramsPerPack": 50,
+      "kcal": 455.0,
+      "macros": {
+        "protein": 7.6,
+        "fat": 25.1,
+        "carbs": 59.0
+      },
+      "ingredientsText": "Молочный шоколад (общий сухой остаток какао – не менее 26%, сухой молочный остаток – не менее 23%): сахар, какао-масло, какао тертое, сухое обезжиренное молоко, лактоза, сухое цельное молоко, молочный жир, сухая молочная сыворотка, эмульгатор (соевый лецитин), ароматизатор «Ванилин»; нуга: сахар, глюкозный сироп (кукурузный, пшеничный), масло пальмовое рафинированное дезодорированное, какао-порошок, ячменный солодовый экстракт, сухое обезжиренное молоко, сухой яичный белок, соль; карамель: глюкозный сироп (кукурузный, пшеничный), сахар, масло пальмовое рафинированное дезодорированное, сухое обезжиренное молоко, соль. Содержит глютен, может содержать незначительное количество арахиса, фундука, миндаля"
+    },
+    {
+      "id": "1635300004",
+      "name": "Батончик шоколадный с нежной мякотью кокоса Bounty 55г",
+      "unit": "pack",
+      "priceKop": 4999,
+      "url": "https://magnit.ru/product/1635300004-batonchik_bounty_55g?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Сладости",
+      "brand": "Bounty",
+      "snackKind": "chocolate",
+      "stockPacks": 150,
+      "gramsPerPack": 55,
+      "kcal": 487.0,
+      "macros": {
+        "protein": 3.0,
+        "fat": 25.8,
+        "carbs": 59.7
+      },
+      "ingredientsText": "Начинка: сушеная мякоть кокоса, сахар, глюкозный сироп (кукурузный, пшеничный), эмульгатор (моно- и диглицериды жирных кислот), регулятор влажности (глицерин), соль, ароматизатор «Ванилин», мука пшеничная, молочный шоколад (какао продуктов 27%, сухой молочный остаток – не менее 20%), сахар, какао-масло, цельное сухое молоко, какао тертое, лактоза, сухая молочная сыворотка, эмульгатор (соевый лецитин), молочный жир, идентичный натуральному ароматизатор «Ванилин», молоко сухое обезжиренное"
+    },
+    {
+      "id": "3113530008",
+      "name": "Шоколадный батончик Milky Way 26г",
+      "unit": "pack",
+      "priceKop": 3399,
+      "url": "https://magnit.ru/product/3113530008-batonchik_milkyway_26g?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Сладости",
+      "brand": "Milky Way",
+      "snackKind": "chocolate",
+      "stockPacks": 121,
+      "gramsPerPack": 26,
+      "kcal": 446.0,
+      "macros": {
+        "protein": 2.7,
+        "fat": 15.5,
+        "carbs": 73.6
+      },
+      "ingredientsText": "Суфле: сахар, глюкозный сироп (кукурузный, пшеничный), масло пальмовое рафинированное дезодорированное, сухое обезжиренное молоко, ячменный солодовый экстракт, соль, сухой яичный белок, ароматизатор «Ванилин»; молочный шоколад (общий сухой остаток какао - не менее 25%, сухой молочный остаток - не менее 21%): сахар, какао-масло, какао тертое, лактоза, сухое цельное молоко, сухая молочная сыворотка, молочный жир, эмульгатор (соевый лецитин), ароматизатор «Ванилин». Содержит глютен, может содержать незначительное количество арахиса, фундука, миндаля"
+    },
+    {
+      "id": "3071600001",
+      "name": "Вафли Bueno с молочным шоколадом и молочно-ореховой начинкой Kinder 43г",
+      "unit": "pack",
+      "priceKop": 9499,
+      "url": "https://magnit.ru/product/3071600001-batonchik_kinder_bueno_43g?shopCode=992369&shopType=2",
+      "available": true,
+      "category": "Сладости",
+      "brand": "Kinder",
+      "snackKind": "chocolate",
+      "stockPacks": 165,
+      "gramsPerPack": 43,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 12999,
+        "salePriceKop": 9499,
+        "validUntil": "2026-12-15T23:59:59Z"
+      },
+      "kcal": 575.0,
+      "macros": {
+        "protein": 8.6,
+        "fat": 37.3,
+        "carbs": 49.5
+      },
+      "ingredientsText": "Молочный шоколад (сахар, масло какао, тертое какао, сухое обезжиренное молоко, молочный жир, эмульгатор: лецитины, ароматизатор), сахар, растительный жир, пшеничная мука, лесные орехи, сухое обезжиренное молоко, сухое цельное молоко, шоколад (сахар, тертое какао, масло какао, эмульгатор: лецитины, ароматизатор), обезжиренный какао-порошок, эмульгатор: лецитины, разрыхлители: гидрокарбонат натрия и карбонат аммония, соль, ароматизатор"
+    }
+  ],
+  "sourceUrl": "https://magnit.ru/product/2400010295-maslo_podsolnechnoe_sloboda_rafinirovannoe_1l?shopCode=992369&shopType=2",
+  "catalogUrl": "https://magnit.ru/catalog?shopCode=992369&shopType=2",
+  "readyUrl": "https://magnit.ru/catalog/65055-testmmgotovaya_eda?shopCode=992369&shopType=2",
+  "cart": {
+    "mode": "product-links",
+    "prefilled": false,
+    "catalogUrl": "https://magnit.ru/catalog?shopCode=992369&shopType=2",
+    "note": "При переходе проверьте выбранный адрес магазина в Магните."
+  },
+  "live": false,
+  "partial": true
+}

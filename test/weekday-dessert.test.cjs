@@ -7,7 +7,7 @@ const dessert = require('../dist/weekday-dessert');
 const shop = require('../dist/retail-shop');
 const repair = require('../dist/protein-repair');
 const swaps = require('../dist/meal-swap');
-const catalog = require('../retail-data/magnit-992369.json');
+const catalog = require('./fixtures/magnit-992369-2026-11-28.json');
 const foods = treat.products(catalog);
 const snickers = foods.find(p=>p.id==='1000085322'), salad=foods.find(p=>p.id==='1000310526');
 const pantry = {['ready:'+salad.id]:200};

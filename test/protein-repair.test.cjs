@@ -4,7 +4,7 @@ const repair = require('../dist/protein-repair.js');
 const planner = require('../dist/menu.js');
 const shop = require('../dist/retail-shop.js');
 const swaps = require('../dist/meal-swap.js');
-const catalog = require('../retail-data/magnit-992369.json');
+const catalog = require('./fixtures/magnit-992369-2026-11-28.json');
 
 const state = {adults:1,stores:['Магнит'],retailBranch:'992369',weekStart:'2026-11-23',
   meals:['breakfast','lunch','dinner'], exclusions:['Лактоза'], maxCookMinutes:15,

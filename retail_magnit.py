@@ -1,17 +1,22 @@
 """Public Magnit storefront for two explicitly selected Krasnodar branches."""
 
 from concurrent.futures import ThreadPoolExecutor
+from collections import Counter
 from copy import deepcopy
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 import gzip
+from http.client import HTTPException
 from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+from tempfile import NamedTemporaryFile
 import threading
 import time
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
+from urllib.parse import urlsplit
 
 
 DATA = Path(__file__).resolve().parent / "retail-data"
@@ -125,7 +130,9 @@ def parse_product(html, branch, seed):
     page.feed(html)
     street, house = BRANCHES[branch][2:]
     title = page.value("title")
-    if street.lower() not in title.lower() or not re.search(r"\b" + house + r"\b", title):
+    address = title.rsplit("|", 1)[-1]
+    street_house = rf"\b{street}\b\s*(?:улица|ул\.?)?\s*,?\s*(?:д(?:ом)?\.?\s*)?{house}\s*$"
+    if not re.search(r"\bКраснодар\b", address, re.I) or not re.search(street_house, address, re.I):
         raise ValueError("Витрина вернула другой адрес")
     nodes = json.loads(page.value("__NUXT_DATA__"))
     schema = json.loads(page.value("product-scheme"))
@@ -138,15 +145,22 @@ def parse_product(html, branch, seed):
     offers = schema.get("offers", {})
     price = _number(offers.get("price"))
     cents = nodes[detail["price"]]
-    if offers.get("priceCurrency") != "RUB" or not price or price <= 0 or price * 100 != cents:
+    if offers.get("priceCurrency") != "RUB" or not price or price <= 0 or type(cents) is not int or price * 100 != cents:
         raise ValueError("Цена за позицию не подтверждена")
     availability = offers.get("availability", "").rsplit("/", 1)[-1]
     available = {"InStock": True, "OutOfStock": False, "SoldOut": False}.get(availability)
     quantity = _unpack(nodes, detail["quantity"]) if "quantity" in detail else None
-    if isinstance(quantity, (float, int)) and available is not None and (quantity > 0) != available:
+    if quantity is not None and (type(quantity) not in (int, float) or quantity < 0 or (quantity > 0) != available):
+        available = None
+    if available and "isMissing" in detail and _unpack(nodes, detail["isMissing"]) is True:
         available = None
     result = {"id": sku, "name": schema["name"], "unit": "pack", "priceKop": int(cents),
               "url": product_url(branch, seed["path"]), "available": available}
+    images = schema.get("image", [])
+    for image in [images] if isinstance(images, str) else images or []:
+        if isinstance(image, str) and image.startswith("https://images-foodtech.magnit.ru/"):
+            result["imageUrl"] = image
+            break
     for key in ("category", "ingredientId", "brand", "snackKind"):
         if key in seed:
             result[key] = seed[key]
@@ -154,7 +168,8 @@ def parse_product(html, branch, seed):
     if weighted.get("isWeighted"):
         per_kg = weighted.get("unitPrice")
         step = weighted.get("step")
-        if weighted.get("unitLabel") not in {"1кг", "1 кг"} or not per_kg or not step:
+        if (weighted.get("unitLabel") not in {"1кг", "1 кг"} or type(per_kg) is not int or per_kg <= 0
+                or type(step) is not int or step <= 0):
             raise ValueError("У весового товара не подтверждены цена за кг и шаг")
         result.update(unit="kg", priceKop=int(per_kg), stepGrams=int(step))
     else:
@@ -196,8 +211,12 @@ def fetch_product(branch, seed):
     url = product_url(branch, seed["path"])
     # shopCode is the same non-authenticated store preference the storefront sets.
     request = Request(url, headers={"Cookie": f"shopCode={branch}", "Accept": "text/html",
+                                    "Cache-Control": "no-cache",
                                     "Accept-Encoding": "gzip, identity"})
     with urlopen(request, timeout=10) as response:
+        final = urlsplit(response.geturl())
+        if final.scheme != "https" or final.netloc != "magnit.ru":
+            raise ValueError("Страница перенаправлена с сайта Магнита")
         if response.headers.get("Content-Encoding", "").lower() == "gzip":
             with gzip.GzipFile(fileobj=response) as expanded:
                 raw = expanded.read(4_000_001)
@@ -229,24 +248,90 @@ _pending = set()
 _attempt = {}
 
 
+class CatalogRefreshError(RuntimeError):
+    """The previous branch snapshot must remain intact."""
+
+
+def _utc_now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def collect_catalog(branch, seeds, previous):
+    if previous.get("branch") != branch or previous.get("address") != BRANCHES[branch][1] or previous.get("store") != "magnit":
+        raise ValueError("Предыдущий снимок относится к другому магазину")
+    ids = []
+    for seed in seeds:
+        product_url(branch, seed["path"])
+        ids.append(seed["path"].split("/product/")[1].split("-")[0])
+    if not ids or len(ids) != len(set(ids)):
+        raise ValueError("Нужен список уникальных артикулов")
+    stopped = threading.Event()
+
+    def read_one(seed):
+        if stopped.is_set():
+            return None, "не запрашивался"
+        try:
+            product = fetch_product(branch, seed)
+            return dict(product, checkedAt=_utc_now()), None
+        except HTTPError as exc:
+            if exc.code in (401, 403, 429):
+                stopped.set()
+            return None, f"HTTP {exc.code}"
+        except (ValueError, OSError, HTTPException, EOFError, KeyError, TypeError, IndexError, RecursionError) as exc:
+            return None, type(exc).__name__
+
+    with ThreadPoolExecutor(max_workers=3) as workers:
+        results = list(workers.map(read_one, seeds))
+    failures = Counter(error for _, error in results if error)
+    verified = len(seeds) - sum(failures.values())
+    if stopped.is_set() or verified < len(seeds) * 0.70:
+        raise CatalogRefreshError(f"{branch}: сверено {verified}/{len(seeds)}; {dict(failures)}")
+
+    prior = {p["id"]: p for p in previous["products"]}
+    products = []
+    for sku, (product, _) in zip(ids, results):
+        if product is None:
+            if sku not in prior:
+                continue
+            old = prior[sku]
+            product = dict(old, checkedAt=old.get("checkedAt") or previous["checkedAt"], available=None)
+            product.pop("stockPacks", None)
+            product.pop("stockGrams", None)
+        products.append(product)
+    # Older clients use the catalog date for every price they display.
+    oldest = min((p["checkedAt"] for p in products), key=datetime.fromisoformat)
+    catalog = _catalog(branch, products, oldest, True)
+    catalog.update(lastRefreshAt=_utc_now(), verifiedCount=verified, trackedCount=len(seeds),
+                   partial=verified < len(seeds))
+    return catalog
+
+
+def write_snapshot(branch, seeds, destination):
+    previous = json.loads(destination.read_text(encoding="utf-8"))
+    data = collect_catalog(branch, seeds, previous)
+    data["live"] = False
+    tmp = NamedTemporaryFile(dir=destination.parent, delete=False, mode="w", encoding="utf-8", newline="\n")
+    staged = Path(tmp.name)
+    try:
+        with tmp:
+            json.dump(data, tmp, ensure_ascii=False, indent=2, allow_nan=False)
+            tmp.write("\n")
+        staged.replace(destination)
+    finally:
+        staged.unlink(missing_ok=True)
+    return data
+
+
 def _refresh(branch):
     try:
-        seeds = _read("magnit-seeds.json")
-
-        def read_one(seed):
-            try:
-                return fetch_product(branch, seed)
-            except (ValueError, OSError, EOFError, KeyError, TypeError, IndexError, RecursionError):
-                return None
-
-        with ThreadPoolExecutor(max_workers=3) as workers:
-            products = [p for p in workers.map(read_one, seeds) if p]
-        # A site-wide network/markup error must not replace a usable dated snapshot.
-        if len(products) >= len(seeds) * 0.70:
-            data = _catalog(branch, products, datetime.now(timezone.utc).isoformat(timespec="seconds"), True)
-            data["partial"] = len(products) < len(seeds)
-            with _guard:
-                _cache[branch] = (time.monotonic(), data)
+        with _guard:
+            cached = _cache.get(branch)
+        previous = cached[1] if cached else _read(f"magnit-{branch}.json")
+        data = collect_catalog(branch, _read("magnit-seeds.json"), previous)
+        with _guard:
+            _cache[branch] = (time.monotonic(), data)
+    except CatalogRefreshError:
+        pass  # Continue serving the last dated observation.
     finally:
         with _guard:
             _pending.discard(branch)
@@ -271,3 +356,16 @@ def get_catalog(branch):
         data = _read(f"magnit-{branch}.json")
     data["live"] = False
     return data
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Обновить снимок выбранного магазина Магнит")
+    parser.add_argument("--branch", choices=BRANCHES, default="992369")
+    code = parser.parse_args().branch
+    try:
+        result = write_snapshot(code, _read("magnit-seeds.json"), DATA / f"magnit-{code}.json")
+    except CatalogRefreshError as error:
+        parser.exit(1, f"{error}\n")
+    print(f"{code}: {result['verifiedCount']}/{result['trackedCount']} verified, {result['lastRefreshAt']}")

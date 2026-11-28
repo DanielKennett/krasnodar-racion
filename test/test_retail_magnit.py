@@ -4,6 +4,8 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.error import HTTPError
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -35,7 +37,8 @@ def product_page(store=M, price="179.97", weighted=True, quantity=0, promo=None,
          "weighted": {"isWeighted": weighted, "unitLabel": "1кг", "unitPrice": 59990, "step": 300},
          "details": [{"name": "Состав", "value": "Огурец, крабовые палочки"}]})
     offer = {"priceCurrency": "RUB", "price": price, "availability": "https://schema.org/OutOfStock"}
-    schema = {"name": "Салат Крабовый", "sku": "1000310526", "offers": offer, "weight": weight}
+    schema = {"name": "Салат Крабовый", "sku": "1000310526", "offers": offer, "weight": weight,
+              "image": ["https://images-foodtech.magnit.ru/salad.webp"]}
     return (f'<title>Магнит, Краснодар, Московская улица, 142</title>'
             f'<script id="__NUXT_DATA__">{json.dumps(nodes)}</script>'
             f'<script id="product-scheme">{json.dumps(schema)}</script>')
@@ -62,9 +65,20 @@ class MagnitCatalogTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             magnit.parse_product(product_page(price="599.90"), M, SALAD)
 
+    def test_address_and_image_are_from_the_requested_storefront(self):
+        page = product_page()
+        self.assertEqual(magnit.parse_product(page, M, SALAD)["imageUrl"],
+                         "https://images-foodtech.magnit.ru/salad.webp")
+        self.assertNotIn("imageUrl", magnit.parse_product(page.replace("images-foodtech.magnit.ru", "example.org"), M, SALAD))
+        for other in ["Москва, Московская улица, 142", "Краснодар, Московская улица, 142/1",
+                      "Краснодар, Московская улица, 24"]:
+            with self.subTest(address=other), self.assertRaises(ValueError):
+                magnit.parse_product(page.replace("Краснодар, Московская улица, 142", other), M, SALAD)
+
     def test_real_http_content_encoding_is_decoded_before_parsing(self):
         response = BytesIO(gzip.compress(product_page().encode()))
         response.headers = {"Content-Encoding": "gzip"}
+        response.geturl = lambda: magnit.product_url(M, SALAD["path"])
         with patch.object(magnit, "urlopen", return_value=response):
             self.assertEqual(magnit.fetch_product(M, SALAD)["priceKop"], 59990)
 
@@ -100,9 +114,39 @@ class MagnitCatalogTest(unittest.TestCase):
                 self.assertEqual(len({p["id"] for p in items}), len(items))
                 self.assertGreaterEqual(len({p.get("ingredientId") for p in items}), 50)
                 self.assertTrue(all(f"shopCode={code}" in p["url"] for p in items))
-                salad = next(p for p in items if p["id"] == "1000310526")
-                self.assertEqual((salad["priceKop"], salad["stepGrams"]), (59990, 300))
-                self.assertIs(salad["available"], False)
+                self.assertTrue(all(type(p["priceKop"]) is int and p["priceKop"] > 0 for p in items))
+                self.assertTrue(all(p["available"] is None or type(p["available"]) is bool for p in items))
+
+    def test_refresh_keeps_failed_skus_dated_and_clears_unverified_stock(self):
+        seeds = [dict(SALAD, path=f"/product/{i}-food") for i in range(4)]
+        old = "2026-01-01T00:00:00+00:00"
+        previous = magnit._catalog(M, [{"id":"3", "priceKop":300, "available":True, "stockPacks":5}], old, False)
+
+        def fetch(branch, seed):
+            sku = seed["path"].split("/")[2][0]
+            if sku == "3":
+                raise ValueError("Wrong store")
+            return {"id":sku, "available":True, "priceKop":123}
+
+        with patch.object(magnit, "fetch_product", side_effect=fetch):
+            result = magnit.collect_catalog(M, seeds, previous)
+        self.assertEqual([p["id"] for p in result["products"]], ["0", "1", "2", "3"])
+        self.assertEqual(result["products"][-1], {"id":"3", "priceKop":300, "available":None, "checkedAt":old})
+        self.assertEqual((result["verifiedCount"], result["trackedCount"], result["checkedAt"]), (3, 4, old))
+        self.assertGreater(result["lastRefreshAt"], old)
+        self.assertIn("checkedAt", result["products"][0])
+        self.assertTrue(previous["products"][0]["available"])
+
+    def test_failed_refresh_leaves_previous_snapshot_intact(self):
+        with TemporaryDirectory() as directory:
+            dest = Path(directory) / f"magnit-{M}.json"
+            before = json.dumps(magnit._catalog(M, [], "2026-01-01T00:00:00+00:00", False)).encode()
+            dest.write_bytes(before)
+            for exc in [ValueError("bad markup"), HTTPError("https://magnit.ru/", 429, "Slow down", {}, None)]:
+                with self.subTest(error=exc), patch.object(magnit, "fetch_product", side_effect=exc):
+                    with self.assertRaises(magnit.CatalogRefreshError):
+                        magnit.write_snapshot(M, [SALAD], dest)
+                    self.assertEqual(dest.read_bytes(), before)
 
     def test_stale_cache_returns_dated_report_while_refresh_is_in_progress(self):
         with patch.dict(magnit._cache, {M: (0, {"live": True, "checkedAt": "old"})}, clear=True), \

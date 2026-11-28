@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const treats = require('../dist/store-treats.js');
 const {buildMenu} = require('../dist/menu.js');
 const retail = require('../dist/retail-shop.js');
-const data = require('../retail-data/magnit-992369.json');
+const data = require('./fixtures/magnit-992369-2026-11-28.json');
 const products = treats.products(data);
 const salad = products.find(p => p.id === '1000310526');
 const snickers = products.find(p => p.id === '1000085322');
