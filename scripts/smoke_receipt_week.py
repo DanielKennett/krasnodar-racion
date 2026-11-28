@@ -82,7 +82,7 @@ def check_cart(page, result):
             assert abs(calculated - day["nutrients"][nutrient]) < 0.000001
     promo = cart.get_by_label("Промокод для проверки")
     promo.fill("")
-    assert "MGH200" not in request.input_value()
+    assert "MGH200" not in request.input_value() and "доступные купоны в кассе" in request.input_value()
     promo.fill("OTHER")
     assert "OTHER" in request.input_value() and "200 ₽" not in request.input_value()
     cart.get_by_role("button", name="Закрыть корзину").click()
