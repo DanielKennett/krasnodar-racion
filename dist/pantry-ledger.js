@@ -79,13 +79,25 @@
     }
     return next;
   }
-  function transition(current,expected,items,advance) {
-    if (current.week !== expected.week || current.revision !== expected.revision) throw new Error('Запасы изменились. Открой список ещё раз.');
-    return {version:1,week:advance ? plusDays(current.week,7) : current.week,items:checkedItems(items),revision:current.revision+1};
+  function dishIds(result) {
+    const meals = result?.days?.flatMap(day => day.meals) || [];
+    return [...new Set(meals.map(meal => meal.readyProduct
+      ? 'sku/' + meal.readyProduct.store + '/' + meal.readyProduct.id : meal.id).filter(Boolean))];
   }
-  async function commit(state,expected,items,advance = false) {
+  function previousDishIds(ledger) {
+    const previous = ledger?.previousMenu;
+    return Array.isArray(previous?.dishIds) && previous.week === plusDays(ledger.week,-7) ? previous.dishIds : [];
+  }
+  function transition(current,expected,items,advance,result) {
+    if (current.week !== expected.week || current.revision !== expected.revision) throw new Error('Запасы изменились. Открой список ещё раз.');
+    const next = {version:1,week:advance ? plusDays(current.week,7) : current.week,items:checkedItems(items),revision:current.revision+1};
+    if (advance && result?.ok) next.previousMenu = {week:current.week,dishIds:dishIds(result)};
+    if (!advance && current.previousMenu) next.previousMenu = current.previousMenu;
+    return next;
+  }
+  async function commit(state,expected,items,advance = false,result) {
     function write() {
-      const next = transition(read(),expected,items,advance);
+      const next = transition(read(),expected,items,advance,result);
       try { localStorage.setItem(storageKey,JSON.stringify(next)); } catch {}
       memory = next; sync(state);
       if (typeof save === 'function') save();
@@ -94,7 +106,7 @@
     if (root.navigator?.locks) await root.navigator.locks.request(storageKey,write);
     else write();
   }
-  const api = {storageKey,monday,weekLabel,plusDays,read,sync,storeKey,amounts,net,projection,transition,commit};
+  const api = {storageKey,monday,weekLabel,plusDays,read,sync,storeKey,amounts,net,projection,dishIds,previousDishIds,transition,commit};
   root.PantryLedger = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(globalThis);

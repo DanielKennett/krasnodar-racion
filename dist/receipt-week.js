@@ -30,6 +30,41 @@
     return typeof s === 'string' && /^(20\d{2})-\d{2}-\d{2}$/.test(s) &&
       !Number.isNaN(Date.parse(s + 'T12:00:00Z')) && new Date(s + 'T12:00:00Z').toISOString().slice(0,10) === s;
   }
+  function shiftDate(date, days) {
+    const value = new Date(date + 'T12:00:00Z');
+    value.setUTCDate(value.getUTCDate() + days);
+    return value.toISOString().slice(0,10);
+  }
+  function checkedHistory(raw, date) {
+    if (!raw || !validDate(raw.date) || raw.date !== shiftDate(date,-7) ||
+        !['menu','basket'].includes(raw.source) || typeof raw.cold !== 'boolean' ||
+        !Array.isArray(raw.ids) || raw.ids.length > 28 ||
+        raw.ids.some(id => typeof id !== 'string' || !Object.hasOwn(window.ReceiptWeekFood.recipes,id)) ||
+        !Array.isArray(raw.products) || raw.products.length > 100 ||
+        raw.products.some(name => typeof name !== 'string' || !name.trim() || name.length > 110) ||
+        !(raw.ids.length || raw.products.length)) return null;
+    if (new Set(raw.products).size !== raw.products.length || (raw.grams !== undefined && (!Array.isArray(raw.grams) ||
+        raw.grams.length !== raw.products.length || raw.grams.some(n => !Number.isFinite(n) || n < 0 || n > 1000000)))) return null;
+    const positions = raw.products.map((_,i) => i);
+    if (raw.grams) positions.sort((a,b) => raw.grams[b] - raw.grams[a]);
+    return {date:raw.date,source:raw.source,cold:raw.cold,ids:[...new Set(raw.ids)],products:positions.map(i => raw.products[i]),
+      ...(raw.grams && {grams:positions.map(i => raw.grams[i])})};
+  }
+  function previousMenu(date) {
+    const start = shiftDate(date,-7);
+    try {
+      // A change in package prices does not change which dishes were planned last week.
+      const week = JSON.parse(read(start))?.week;
+      if (week?.v !== 1 || !['original','varied','cold'].includes(week.base) || !Array.isArray(week.slots) ||
+          week.slots.length !== 7 || week.slots.some(row => !Array.isArray(row) || row.length !== 4)) return null;
+      const products = new Map();
+      for (const item of model.evaluate(week).basket?.lines || []) {
+        products.set(item.name,(products.get(item.name) || 0) + item.grams);
+      }
+      return checkedHistory({date:start,source:'menu',cold:week.base === 'cold',ids:week.slots.flat(),
+        products:[...products.keys()],grams:[...products.values()]},date);
+    } catch { return null; }
+  }
   function dayOrFirst(n) { return Number.isInteger(n) && n >= 0 && n < 7 ? n : 0; }
   function tabOrMenu(t) { return ['menu','prep','cart'].includes(t) ? t : 'menu'; }
   function urlFor(date) {
@@ -44,7 +79,8 @@
     try {
       const raw = JSON.parse(read(date));
       const week = raw && checked(raw.week);
-      return week ? {date,week,day:dayOrFirst(raw.day),tab:tabOrMenu(raw.tab),imported:raw.imported || ''} : null;
+      return week ? {date,week,day:dayOrFirst(raw.day),tab:tabOrMenu(raw.tab),imported:raw.imported || '',
+        previous:checkedHistory(raw.previous,date)} : null;
     } catch { return null; }
   }
   function persist() {
@@ -61,10 +97,10 @@
     }));
     return [1, week.base, swaps, week.adjustments];
   }
-  function unpack(hash) {
-    if (hash.length > 20000) throw Error();
+  function unpack(hash,date) {
+    if (hash.length > 100000) throw Error();
     const data = JSON.parse(decodeURIComponent(hash.slice(6)));
-    if (!Array.isArray(data) || data.length !== 6 || data[0] !== 1 ||
+    if (!Array.isArray(data) || !(data.length === 6 && data[0] === 1 || data.length === 7 && data[0] === 2) ||
         !['original','varied','cold'].includes(data[1]) || !Array.isArray(data[2]) || data[2].length > 28) throw Error();
     const week = model.create(data[1]);
     for (const pair of data[2]) {
@@ -75,7 +111,9 @@
     week.adjustments = data[3];
     const validated = checked(week);
     if (!validated) throw Error();
-    return {week:validated,day:dayOrFirst(data[4]),tab:tabOrMenu(data[5])};
+    const previous = data[0] === 2 ? checkedHistory(data[6],date) : null;
+    if (data[0] === 2 && !previous) throw Error();
+    return {week:validated,day:dayOrFirst(data[4]),tab:tabOrMenu(data[5]),...(previous && {previous})};
   }
   function render(requestedId) {
     if (!active) return;
@@ -87,7 +125,7 @@
       render();
     }
     view.mount(host, {
-      date:active.date, week:active.week, day:active.day, tab:active.tab,
+      date:active.date, week:active.week, day:active.day, tab:active.tab, previous:active.previous,
       setDate(date) {
         if (!validDate(date) || date === active.date) return;
         history.pushState(null, '', urlFor(date));
@@ -104,15 +142,27 @@
           return;
         }
         if (active.week.base !== week.base) write('no-cook', week.base === 'cold' ? 'yes' : 'no');
+        if (latest) active.previous = latest.previous;
         active.week = week;
         persist();
         render();
       },
       setDay(day) { changePosition('day', dayOrFirst(day)); },
       setTab(tab) { changePosition('tab', tabOrMenu(tab)); },
+      setPreviousDishes(ids) {
+        const latest = saved(active.date) || active;
+        if (latest.previous?.source !== 'basket') return;
+        const previous = checkedHistory({...latest.previous,ids},latest.date);
+        if (!previous) return;
+        active = {...latest,previous};
+        persist();
+        render();
+      },
       async share() {
         const url = urlFor(active.date);
-        url.hash = 'plan=' + encodeURIComponent(JSON.stringify([...packed(active.week),active.day,active.tab]));
+        const parts = [...packed(active.week),active.day,active.tab];
+        if (active.previous) { parts[0] = 2; parts.push(active.previous); }
+        url.hash = 'plan=' + encodeURIComponent(JSON.stringify(parts));
         let copied = false;
         try { await navigator.clipboard.writeText(url.href); copied = true; } catch { /* View also offers selectable URL. */ }
         return {url:url.href,copied};
@@ -123,7 +173,8 @@
         const cold = active.week.base === 'cold';
         url.hash = 'basket=' + encodeURIComponent(JSON.stringify({v:1,store:cold ? 'Магнит Семейный' : 'Пятёрочка',
           priceStore:'Пятёрочка',budget:2800,kcal:1500,protein:160,estimated:basket.lines.some(line => line.estimated),cold,
-          feesKop:basket.feesKop,
+          feesKop:basket.feesKop, weekStart:active.date, dishIds:[...new Set(active.week.slots.flat())],
+          ...(active.previous?.products.length && {recentFoods:active.previous.products.slice(0,3)}),
           portions:basket.lines.map(({id}) => {
             const [kcal,protein] = window.ReceiptWeekFood.products[id].nutrients;
             const grams = days.map(day => day.meals.reduce((sum,meal) => sum + (meal.grams[id] || 0), 0));
@@ -153,6 +204,17 @@
   }
   window.ReceiptWeekCatalog = {
     current:weekForCatalog,
+    afterBasket(previous) {
+      if (!validDate(previous.date)) return false;
+      const date = shiftDate(previous.date,7);
+      const checked = validDate(date) && checkedHistory(previous,date);
+      if (!checked) return false;
+      const url = urlFor(date);
+      url.hash = 'previous=' + encodeURIComponent(JSON.stringify(checked));
+      history.pushState(null,'',url);
+      route();
+      return true;
+    },
     open(tab = 'menu') {
       ensureWeek();
       active.tab = tabOrMenu(tab);
@@ -216,31 +278,56 @@
     const date = requested || lastDate;
     if (!requested) history.replaceState(null, '', urlFor(date));
     const local = saved(date);
+    let previous = local?.previous?.source === 'basket' ? local.previous : previousMenu(date) || local?.previous || null;
+    if (url.hash.startsWith('#previous=')) {
+      try {
+        if (url.hash.length > 100000) throw Error();
+        const incoming = checkedHistory(JSON.parse(decodeURIComponent(url.hash.slice(10))),date);
+        if (!incoming) throw Error();
+        if (!incoming.ids.length && incoming.source === 'basket' && local?.previous?.source === 'basket' &&
+            JSON.stringify([incoming.products,incoming.grams]) === JSON.stringify([local.previous.products,local.previous.grams])) {
+          incoming.ids = local.previous.ids;
+        }
+        previous = incoming;
+        if (local && JSON.stringify(previous) !== JSON.stringify(local.previous)) {
+          message('История добавлена к сохранённому меню. Новый подбор доступен в разделе «Прошлая неделя».');
+        }
+      } catch { message('Не удалось прочитать историю на эти даты.'); }
+      history.replaceState(null,'',urlFor(date));
+    }
     const varied = url.searchParams.get('variant') === 'varied' || date !== seedDate;
     let week = local?.week;
     if (!week) {
-      if (read('no-cook') === 'yes' && !url.searchParams.has('variant')) {
-        week = checked(model.create('cold'));
-        if (!week) message('Для этих цен неделя без готовки выходит за лимиты. Можно подобрать отдельные готовые блюда.');
-      }
-      week ||= model.create(varied ? 'varied' : 'original');
+      const cold = (previous ? previous.cold : read('no-cook') === 'yes') && !url.searchParams.has('variant');
+      const base = cold ? 'cold' : varied ? 'varied' : 'original';
+      week = previous ? model.nextWeek(base,previous.ids,previous.products) : model.create(base);
     }
-    active = local || {date,week,day:0,tab:'menu',imported:''};
+    active = {...(local || {date,week,day:0,tab:'menu',imported:''}),previous};
     if (url.hash.startsWith('#plan=')) {
       try {
-        const snapshot = unpack(url.hash);
-        const key = JSON.stringify(packed(snapshot.week));
-        if (!local || JSON.stringify(packed(local.week)) === key) {
+        const snapshot = unpack(url.hash,date);
+        const sharedWeek = packed(snapshot.week);
+        const key = JSON.stringify(snapshot.previous ? [sharedWeek,snapshot.previous] : sharedWeek);
+        const sameHistory = !local?.previous || !snapshot.previous || JSON.stringify(local.previous) === JSON.stringify(snapshot.previous);
+        if (!local || sameHistory && JSON.stringify(packed(local.week)) === JSON.stringify(sharedWeek)) {
           Object.assign(active, snapshot, {imported:key});
         } else if (local.imported !== key) {
           imports = {key,snapshot};
-          message('На этом устройстве уже сохранено другое меню на эти даты. Какую версию открыть?', [
+          message('На этом устройстве уже сохранена другая версия недели. Какую открыть?', [
             ['Открыть меню из ссылки', () => finishImport(true)],
             ['Оставить своё меню', () => finishImport(false)]
           ]);
         }
       } catch { message('Ссылка на меню повреждена. Открыта неделя, доступная на этом устройстве.'); }
       history.replaceState(null, '', urlFor(date));
+    }
+    if (!active.week) {
+      active = null;
+      host.replaceChildren();
+      message('При текущих ценах подобрать неделю в заданных пределах не удалось.', [
+        ['Открыть анкету', () => location.assign(location.pathname + '?quiz=1')]
+      ]);
+      return;
     }
     persist();
     if (saveFailed && notice.hidden) message('Браузер не сохраняет данные на этом устройстве. Сохрани ссылку на меню после изменений.');
@@ -253,7 +340,7 @@
   }
   window.addEventListener('popstate', route);
   window.addEventListener('hashchange', () => {
-    if (location.hash.startsWith('#plan=')) route();
+    if (location.hash.startsWith('#plan=') || location.hash.startsWith('#previous=')) route();
     else openColdWeek();
   });
   window.addEventListener('storage', event => {

@@ -65,7 +65,7 @@
       if (!form.reportValidity() || submit.disabled) return;
       submit.disabled = true;
       const items = Object.fromEntries([...fields].map(([id,input]) => [id,{name:catalog.get(id) || projected[id].name,grams:input.valueAsNumber}]));
-      try { await ledger.commit(state,opening,items,advance); dialog.close(); }
+      try { await ledger.commit(state,opening,items,advance,result); dialog.close(); }
       catch (e) { err.textContent = e.message; submit.disabled = false; }
     });
     document.body.append(dialog);

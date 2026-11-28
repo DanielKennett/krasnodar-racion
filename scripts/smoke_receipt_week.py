@@ -155,7 +155,13 @@ def check_receipt_week(browser, base):
         chooser = host.locator('[data-focus="week-date"]')
         chooser.fill("2026-12-05")
         chooser.dispatch_event("change")
-        assert saved(page, "2026-12-05")["week"]["base"] == "varied"
+        following = saved(page, "2026-12-05")
+        past = {dish for day in current["week"]["slots"] for dish in day}
+        assert set(following["previous"]["ids"]) == past
+        assert sum(dish in past for day in following["week"]["slots"] for dish in day) <= 2
+        check_limits(page, following["week"])
+        host.locator('[data-detail="previous-context"] > summary').click()
+        expect(host.locator('[data-detail="previous-context"]')).to_contain_text("Блюда прошлой недели")
         page.go_back()
         expect(host.locator('[data-focus="week-date"]')).to_have_value(DATE)
         assert saved(page)["week"] == current["week"]
@@ -163,9 +169,64 @@ def check_receipt_week(browser, base):
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         host.locator("a.rw-primary").click()
         check_cart(page, result)
+        check_basket_history(browser, base)
         page.goto(base + "racion/?week=" + DATE)
         expect(host).to_be_visible()
         assert saved(page)["week"] == current["week"]
         assert not errors, errors
     finally:
         page.close()
+
+
+def check_basket_history(browser, base):
+    page = browser.new_page(viewport={"width": 390, "height": 844})
+    second_device = browser.new_page()
+    try:
+        legacy = {"v": 1, "store": "Магнит Семейный", "cold": True, "budget": 2800, "protein": 160,
+                  "kcal": 1500, "items": [["Тунец Барс", 250, 17000]], "portions": [[120, 24, 100, 50, 0, 0, 50, 0, 50]]}
+        page.goto(base + "#basket=" + quote(json.dumps(legacy, ensure_ascii=False)))
+        cart = page.locator("#shared-cart")
+        cart.get_by_text("Использовать для следующей недели", exact=True).click()
+        cart.get_by_label("Дата начала недели этой корзины").fill("2026-12-26")
+        cart.get_by_role("button", name="Открыть следующую неделю").click()
+        date = "2027-01-02"
+        expect(page).to_have_url(base + "?week=" + date)
+        state = saved(page, date)
+        assert state["week"]["base"] == "cold"
+        assert state["previous"]["ids"] == [] and state["previous"]["grams"] == [250]
+        original_history = quote(json.dumps(state["previous"], ensure_ascii=False))
+        page.reload()
+        host = page.locator("#receipt-week")
+        host.locator('[data-detail="previous-context"] > summary').click()
+        expect(host.locator('[data-detail="previous-context"]')).to_contain_text("Тунец Барс — 250 г")
+        host.get_by_text("Уточнить блюда из прошлой корзины", exact=True).click()
+        host.get_by_label("Найти блюдо прошлой недели").fill("Тунец с горошком")
+        host.get_by_role("checkbox", name="Тунец с горошком и свежим огурцом").check()
+        host.get_by_role("button", name="Сохранить блюда в истории").click()
+        state = saved(page, date)
+        assert state["previous"]["ids"] == ["cold-week-tuna-peas"]
+        page.goto(base + "?week=" + date + "#previous=" + original_history)
+        expect(page).to_have_url(base + "?week=" + date)
+        assert saved(page, date)["previous"] == state["previous"]
+        page.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>window.copiedWeek=t}})")
+        host.locator('.rw-options > summary').click()
+        host.locator('[data-focus="share"]').click()
+        page.wait_for_function("window.copiedWeek")
+        second_device.goto(page.evaluate("window.copiedWeek"))
+        assert saved(second_device, date)["previous"] == state["previous"]
+        assert saved(second_device, date)["week"] == state["week"]
+        second_device.locator('[data-focus="tab-cart"]').click()
+        second_device.locator("#receipt-week a.rw-primary").click()
+        handoff = second_device.get_by_label("Запрос для Яндекс Еды").input_value()
+        assert "основные продукты прошлой недели — Тунец Барс" in handoff
+        host.locator('[data-focus="next-week"]').click()
+        next_state = saved(page, "2027-01-09")
+        assert next_state["previous"]["source"] == "menu"
+        assert set(next_state["previous"]["ids"]) == {id for day in state["week"]["slots"] for id in day}
+        check_limits(page, next_state["week"])
+        host.locator('[data-focus="swap-0"]').click()
+        choices = host.locator("dialog[open] select option")
+        assert choices.filter(has_text="было на прошлой неделе").count() > 0
+    finally:
+        page.close()
+        second_device.close()

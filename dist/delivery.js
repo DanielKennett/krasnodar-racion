@@ -117,6 +117,7 @@
           caps.length && 'На взрослого каждый день ' + caps.join(', ') + '.',
           state.cold && 'Только готовые продукты без готовки и нагрева.'].filter(Boolean).join(' '),
         'Проверь поиск по бренду, синонимам и другим фасовкам, открой найденные карточки. Недоступное или дорогое замени сама. Пересчитай 7 дней по этикеткам и съедобным граммам. Дополни корзину целыми упаковками или на вес, сохрани прочее.',
+        state.recentFoods?.length && 'При подборе замен учти основные продукты прошлой недели — ' + state.recentFoods.join(', ') + '. По возможности выбери другие.',
         family && 'Если неделя здесь не собирается в бюджет, проверь полный заказ в «Пятёрочке».',
         !lavka && (code ? 'Проверь промокод ' + code + (code.toUpperCase() === 'MGH200' ? ' (200 ₽ от 1 300 ₽)' : '') +
           ' и купоны в кассе.' : 'Проверь доступные купоны в кассе.') +
@@ -313,6 +314,34 @@
   const sharedCart = document.getElementById('shared-cart');
   let displayedBasketHash = '';
   const cartStores = ['Магнит','Магнит Семейный','Пятёрочка'];
+  function nextWeekFromCart(cart) {
+    const section = node('details','delivery-order');
+    section.append(node('summary','','Использовать для следующей недели'));
+    const label = node('label','rw-field','Дата начала недели этой корзины');
+    const date = node('input','delivery-select');
+    date.type = 'date';
+    date.min = '2000-01-01';
+    date.max = '2099-12-24';
+    date.required = true;
+    date.value = cart.weekStart || new URL(location.href).searchParams.get('week') || '';
+    label.append(date);
+    const form = node('form');
+    const go = node('button','secondary','Открыть следующую неделю');
+    go.type = 'submit';
+    const note = node('p','fine',cart.dishIds?.length ? 'Для подбора сохранятся блюда этой недели.' :
+      'В этой ссылке есть продукты и порции. Их можно учесть при выборе нового меню.');
+    form.append(label,note,go);
+    form.addEventListener('submit',event => {
+      event.preventDefault();
+      const previous = {date:date.value,source:'basket',cold:cart.cold === true,
+        ids:cart.dishIds || [],products:cart.items.map(row => row[0]),
+        grams:cart.portions.map(row => row.slice(2).reduce((sum,amount) => sum + amount,0))};
+      if (window.ReceiptWeekCatalog.afterBasket(previous)) sharedCart.close();
+      else note.textContent = 'Проверь дату и список продуктов.';
+    });
+    section.append(form);
+    return section;
+  }
   function weekPortions(cart) {
     const details = node('details','delivery-order');
     details.append(node('summary','','Порции и питание на 7 дней'));
@@ -395,11 +424,16 @@
       const checkout = cart.placeSlug && 'https://eda.yandex.ru/checkout?placeSlug=' + cart.placeSlug;
       if (checkout) content.append(openLink(checkout, 'Открыть корзину в Яндекс Еде'));
       content.append(list);
-      if (cart.portions) content.append(weekPortions(cart));
+      if (cart.portions) {
+        content.append(weekPortions(cart));
+        if (cart.kcal === 1500 && cart.protein === 160 && cart.budget === 2800) content.append(nextWeekFromCart(cart));
+      }
       content.append(panel);
       const settings = {stores:[cart.store], budget:cart.budget, hasLimit:true, kcalLimit:cart.kcal, cold:cart.cold,
         hasMacros:true, macroLimits:{protein:{min:cart.protein}}, deliveryAddress:cart.deliveryAddress,
-        existingCheckout: checkout};
+        existingCheckout: checkout,
+        recentFoods:Array.isArray(cart.recentFoods) ? cart.recentFoods.slice(0,3).filter(s =>
+          typeof s === 'string' && /^[\p{L}\p{N}][\p{L}\p{N} .,()%+«»/–—-]{0,109}$/u.test(s)) : []};
       const heading = cart.portions ? 'Товар — купить | ккал/белок на 100 г по меню | съедобные граммы по дням 1–7:' :
         'Купить на неделю. Распредели съедобные граммы по 7 дням:';
       yandexHandoff(panel, settings, null, null, heading + '\n' + lines.join('\n'), 'eda');

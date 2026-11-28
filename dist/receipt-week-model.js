@@ -36,6 +36,96 @@
     return {v:1, base, slots:food[base].map(day => day.slice()), adjustments:{}};
   }
 
+  // Receipts may name a different brand of the same staple. Compare edible
+  // grams across those brands, preserving the order of the previous basket.
+  function previousStaples(productNames) {
+    const groups = [
+      [/творог/i, ['curd','budgetCurd','leanCurd','partnerLeanCurd']],
+      [/тунец|тунца/i, ['naturalTunaCan','tunaCan']],
+      [/сельдь|сельди/i, ['herringCan']],
+      [/цыпл[её]нок|цыпл[её]нка|куриное филе|филе куриц/i, ['chicken','chickenRoll','readySausageChicken']],
+      [/иваси/i, ['iwashiCan']], [/горбуш/i, ['pinkSalmonCan']],
+      [/кильк/i, ['spratCan','budgetSpratCan']], [/ветчин/i, ['turkeyHam']]
+    ];
+    const weights = new Map();
+    (Array.isArray(productNames) ? productNames : []).forEach((name, index) => {
+      if (typeof name !== 'string') return;
+      const family = groups.find(([pattern]) => pattern.test(name));
+      const ids = family ? family[1] : Object.keys(products).filter(id =>
+        id !== 'salad' && id !== 'snickers' &&
+        [products[id].name, products[id].shortName].includes(name.trim()));
+      ids.forEach(id => { if (!weights.has(id)) weights.set(id, 1 / (index + 1)); });
+    });
+    return weights;
+  }
+
+  function nextWeek(base, previousIds = [], previousProductNames = []) {
+    if (!validBase(base)) return null;
+    const seen = new Set(previousIds || []);
+    const staples = previousStaples(previousProductNames);
+    const choices = [create(base)];
+    if (base === 'cold') {
+      choices.push(...food.coldRotations.map(menu => ({v:1, base:'cold', ...menu})));
+    } else {
+      choices.push(create(base === 'original' ? 'varied' : 'original'));
+    }
+    const candidates = choices.map(state => {
+      const week = evaluateNormalized(state);
+      const repeats = state.slots.flat().filter(id => seen.has(id)).length;
+      const sharedGrams = week.basket.lines.reduce((sum, line) => sum + line.grams * (staples.get(line.id) || 0), 0);
+      return {state, week, repeats, sharedGrams};
+    }).filter(choice => choice.week.ok);
+    candidates.sort((a, b) => a.repeats - b.repeats || a.sharedGrams - b.sharedGrams);
+    if (!candidates.length) return null;
+    const best = candidates[0];
+    return best.repeats ? avoidEditedRepeats(normalize(best.state), seen) : normalize(best.state);
+  }
+
+  function avoidEditedRepeats(state, seen) {
+    const used = new Set(state.slots.flat());
+    for (let day = 0; day < 7; day++) {
+      for (let slot = 0; slot < slots.length; slot++) {
+        const current = state.slots[day][slot];
+        if (!seen.has(current)) continue;
+        const options = [];
+        for (const [id, recipe] of Object.entries(recipes)) {
+          if (seen.has(id) || used.has(id) || recipe.slot !== slots[slot] || (state.base === 'cold' && !recipe.coldReady)) continue;
+          const candidate = normalize(state);
+          candidate.slots[day][slot] = id;
+          delete candidate.adjustments[day + '.' + slot];
+          const trial = evaluateNormalized(candidate);
+          if (['salad','snickers'].some(key => recipes[current].grams[key] && !trial.basket.lines.some(l => l.id === key))) continue;
+          const [kcal, protein] = trial.days[day].nutrients;
+          const gap = Math.max(0, kcal - dailyKcal) + 6 * Math.max(0, dailyProtein - protein) +
+            Math.max(0, trial.basket.totalKop - budgetKop) / 100;
+          options.push({id, candidate, gap});
+        }
+        options.sort((a, b) => a.gap - b.gap);
+        for (const option of options.slice(0, 6)) {
+          const replacement = !option.gap ? option.candidate : preview(state, day, slot, option.id).state;
+          if (!replacement) continue;
+          state = replacement;
+          used.delete(current);
+          used.add(option.id);
+          break;
+        }
+      }
+    }
+    return state;
+  }
+
+  function templateFor(state) {
+    const initial = {slots:food[state.base], adjustments:{}};
+    if (state.base !== 'cold') return initial;
+    let nearest = initial, mostMatches = -1;
+    for (const menu of [initial, ...food.coldRotations]) {
+      const matches = state.slots.reduce((sum, row, day) =>
+        sum + row.filter((id, slot) => id === menu.slots[day][slot]).length, 0);
+      if (matches > mostMatches) { nearest = menu; mostMatches = matches; }
+    }
+    return nearest;
+  }
+
   function normalize(raw) {
     if (!record(raw) || raw.v !== 1 || !validBase(raw.base) || !record(raw.adjustments) ||
         !Array.isArray(raw.slots) || raw.slots.length !== 7) return null;
@@ -151,14 +241,14 @@
   // Vary ingredients already cooked by a companion recipe. Keep their culinary role,
   // user-edited recipe choices, whole eggs and fixed receipt items intact.
   function variablesFor(state, week, day, selected, fitNewMeal) {
-    const vars = [];
+    const vars = [], template = templateFor(state);
     week.days[day].meals.forEach((meal, slot) => {
       const newMeal = slot === selected;
-      if (meal.published || slot === 3 || (newMeal ? !fitNewMeal : state.slots[day][slot] !== food[state.base][day][slot])) return;
+      if (meal.published || slot === 3 || (newMeal ? !fitNewMeal : state.slots[day][slot] !== template.slots[day][slot])) return;
       for (const [id, current] of Object.entries(meal.grams)) {
         const product = products[id];
         if (product.fixed || id === 'egg' || current < 10) continue;
-        const standard = recipes[meal.id].grams[id];
+        const standard = (!newMeal && template.adjustments[day + '.' + slot]?.[id]) || recipes[meal.id].grams[id];
         vars.push({slot, id, current, standard, kcal:product.nutrients[0] / 100,
           protein:product.nutrients[1] / 100,
           min:Math.ceil(standard * (newMeal ? 0.7 : 0.4)), max:Math.floor(Math.min(550, standard * (newMeal ? 1.3 : 1.65)))});
@@ -241,9 +331,16 @@
     candidate.slots[day][slot] = recipeId;
     delete candidate.adjustments[day + '.' + slot];
     const previousPortions = {...candidate.adjustments};
-    for (let i = 0; i < slots.length; i++) delete candidate.adjustments[day + '.' + i];
+    const template = templateFor(source);
+    for (let i = 0; i < slots.length; i++) {
+      const key = day + '.' + i;
+      delete candidate.adjustments[key];
+      if (template.slots[day][i] === candidate.slots[day][i] && template.adjustments[key]) {
+        candidate.adjustments[key] = {...template.adjustments[key]};
+      }
+    }
     const attempted = evaluateNormalized(candidate);
-    const backToPreset = candidate.slots[day].every((id, i) => food[candidate.base][day][i] === id);
+    const backToPreset = candidate.slots[day].every((id, i) => template.slots[day][i] === id);
     let week = attempted.ok ? attempted : !backToPreset && fitPortions(candidate, attempted, day, slot);
     if (!week && !backToPreset && Object.keys(previousPortions).some(key => key.startsWith(day + '.'))) {
       candidate = normalize({...candidate, adjustments:previousPortions});
@@ -268,5 +365,6 @@
     return {ok:true, reason:'', state:candidate, week, changes:changedMeals(before,week)};
   }
 
-  return {create, restore, evaluate, preview, dessertLunchDay};
+  const matchingProducts = name => [...previousStaples([name]).keys()];
+  return {create, nextWeek, matchingProducts, restore, evaluate, preview, dessertLunchDay};
 });

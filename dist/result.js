@@ -390,7 +390,16 @@
     if (state.weekStart) header.append(element('p','fine week-dates',PantryLedger.weekLabel(state.weekStart)));
     if (actions.notice) header.append(element('p','hint',actions.notice));
     const meals = result.days.flatMap(day => day.meals);
-    const unique = new Set(meals.map(meal => meal.id)).size;
+    const current = PantryLedger.dishIds(result), unique = current.length;
+    if (actions.previousDishIds?.length) {
+      const previous = new Set(actions.previousDishIds);
+      const repeated = current.filter(id => previous.has(id)).length;
+      header.append(element('p','week-custom','Блюд с прошлой недели — ' + repeated + ' из ' + current.length + '.'));
+      if (unique <= 4 && meals.length > unique) {
+        header.append(element('p','hint','При текущих настройках меню получилось однообразным. Всего приёмов пищи — ' +
+          meals.length + ', разных блюд — ' + unique + '.'));
+      }
+    }
     const noun = { one: 'блюдо', few: 'блюда', many: 'блюд', other: 'блюда' }[plural.select(unique)];
     const times = meals.map(meal => meal.minutes).filter(Number.isFinite);
     if (times.length) {

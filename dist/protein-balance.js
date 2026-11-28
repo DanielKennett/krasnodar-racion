@@ -90,7 +90,9 @@
         kcalLimit:week.kcalLimit,macroLimits:week.macroLimits,weekStart:state.weekStart,retailPricing:root.RetailShop.pricing(state)};
       if (state.savedWeekMenu?.result?.days) input.savedWeekMenu = {result:{days:state.savedWeekMenu.result.days}};
       if (state.weekRepairBackup?.base?.days) input.weekRepairBackup = {base:{days:state.weekRepairBackup.base.days}};
-      const inventory = root.PantryLedger?.amounts(root.PantryLedger.read(),state) || {};
+      const ledger = root.PantryLedger?.read();
+      const inventory = ledger ? root.PantryLedger.amounts(ledger,state) : {};
+      if (ledger) input.previousDishIds = root.PantryLedger.previousDishIds(ledger);
       const args = [week,input,di,data,inventory,root.RetailShop.extras(state)];
       async function run(action) {
         if (location.protocol !== 'file:' && typeof Worker === 'function') {

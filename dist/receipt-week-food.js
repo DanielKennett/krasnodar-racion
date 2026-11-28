@@ -120,5 +120,6 @@
     if (!source.portion) continue;
     recipes[source.id] = {...source, grams:source.portion, tool:source.tools.join(', ') || 'Без техники', published:true, coldReady:source.noCook === true};
   }
-  return {products, recipes, published, original:original.original, varied, cold:coldMenu.cold, feesKop:original.feesKop, checkedAt:original.checkedAt};
+  return {products, recipes, published, original:original.original, varied, cold:coldMenu.cold, coldRotations:coldMenu.coldRotations,
+    feesKop:original.feesKop, checkedAt:original.checkedAt};
 });

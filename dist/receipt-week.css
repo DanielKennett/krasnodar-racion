@@ -62,6 +62,7 @@
 .rw-meal-footer:has(details[open]) { grid-template-columns:1fr; }
 .rw-meal-footer > button { justify-self:end; }
 .rw-details p { margin:4px 0 8px; }
+.rw-past-choices { display:grid; gap:2px; margin:6px 0; }
 .rw-table { width:100%; border-collapse:collapse; font-size:14px; font-variant-numeric:tabular-nums; }
 .rw-table th,.rw-table td { border-bottom:1px solid var(--rw-line); padding:5px 3px; text-align:right; }
 .rw-table th:first-child { text-align:left; }

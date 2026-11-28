@@ -448,7 +448,8 @@
     return profiles.findIndex(p => p.treat === treatDays.has(index) && (!p.dayIndices || p.dayIndices.has(index)));
   }
 
-  function planWeek(profiles, treatDays, bounds, minimum, funds, likes, slotsCount, seed, storeItems, retail) {
+  const previousDishPenalty = 10000;
+  function planWeek(profiles, treatDays, bounds, minimum, funds, likes, slotsCount, seed, storeItems, retail, previousDishes) {
     const uses = new Map(), lastSeen = new Map(), schedule = [];
     let remainingMinimum = minimum.cost;
     for (let index = 0; index < weekdays.length; index++) {
@@ -462,7 +463,8 @@
       const recent = retail ? [] : schedule.slice(-3);
       [...recipes,...storeItems].forEach((item, sequence) => {
         const count = uses.get(item.id) || 0, gap = index - (lastSeen.get(item.id) ?? -10);
-        const base = (likes.has(item.id) ? 45 : 0) - count * 65 - Math.max(0, 4 - gap) * 13;
+        const base = (likes.has(item.id) ? 45 : 0) - count * 65 - Math.max(0, 4 - gap) * 13
+          - (previousDishes?.has(item.id) ? previousDishPenalty : 0);
         const scores = Array.from({ length: slotsCount }, (_, slot) => {
           let variety = 0;
           for (const day of recent) {
@@ -628,6 +630,7 @@
     const skuByFood = new Map(week.shopping.filter(r=>r.sku).map(r=>[r.id,r.sku]));
     const useVariants = week.macroLimits.protein.min !== null;
     const options = types.map(type => pool.filter(r => r.meals.includes(type) &&
+      (!input._avoidPrevious?.has(r.id) || (type !== 'snack' && week.treatDaysPerWeek && favorites.has(r.id))) &&
       (type !== 'snack' || !week.snackKinds.length || week.snackKinds.includes(r.snackKind)))
       .flatMap(r => useVariants && type !== 'snack' ? choicesFor(r) : [r]));
     const schedule = week.days.map(d => ({
@@ -681,7 +684,8 @@
         const nearby = new Set([schedule[i - 1], schedule[i + 1]].filter(Boolean).flatMap(d => d.picks.map(r => r.id)));
         const scoreById = id => {
           const n = counts.get(id) || 0;
-          return (n === 0 ? 700 : 0) - n * 60 - (nearby.has(id) ? 20 : 0) + (likes.has(id) ? 25 : 0);
+          return (n === 0 ? 700 : 0) - n * 60 - (nearby.has(id) ? 20 : 0) + (likes.has(id) ? 25 : 0)
+            - (input._preferNew?.has(id) ? previousDishPenalty : 0);
         };
         const scoreOf = picks => picks.reduce((s,r) => s + scoreById(r.id),0)
           - (picks.length - new Set(picks.map(r => r.id)).size) * repeatPenalty;
@@ -816,6 +820,7 @@
             const day=rotated[i], before=day.picks[slot], repeat=repeats(day.picks);
             if (uses.get(before.id)<=1) continue;
             const alternatives=options[slot].filter(m=>(!week.treatDaysPerWeek || !favorites.has(m.id)) &&
+              (!input._preferNew?.has(m.id) || input._preferNew.has(before.id)) &&
               !day.picks.some(other=>other.id===m.id) &&
               ((uses.get(m.id)||0) < uses.get(before.id)-1 || repeat));
             alternatives.sort((a,b)=>(uses.get(a.id)||0)-(uses.get(b.id)||0) ||
@@ -889,6 +894,18 @@
   }
 
   function buildMenu(input = {}) {
+    if (!Array.isArray(input?.previousDishIds) || !input.previousDishIds.length) return buildForConstraints(input);
+    const previous = new Set(input.previousDishIds);
+    const fresh = buildForConstraints({...input,_avoidPrevious:previous});
+    if (fresh.ok && fresh.retailQuote?.status !== 'partial') return fresh;
+    const fallback = buildForConstraints({...input,_preferNew:previous});
+    if (fallback.ok) return fresh.ok && fallback.retailQuote?.status !== 'confirmed' ? fresh : fallback;
+    // Budget heuristics can find a different whole-pack basket with the original scoring.
+    if (!fresh.ok && Array.isArray(input.retailProducts)) return buildForConstraints(input);
+    return fresh.ok ? fresh : fallback;
+  }
+
+  function buildForConstraints(input) {
     const treats = root.StoreTreats || (typeof require === 'function' && require('./store-treats.js'));
     const {items,problem} = input?.treatDaysPerWeek && input.storeTreatFavorites ? treats.prepare(input) : {items:[]};
     if (problem) return reject('treat',problem,{editStep:9});
@@ -924,14 +941,14 @@
     const meals=Array.isArray(input.meals)?input.meals:Object.keys(slots);
     if (!verified(quote) && !input._dishSlot && items.some(item=>item.storeTreatKind==='dish') &&
         meals.includes('lunch') && meals.includes('dinner')) {
-      const dinner=buildMenu({...input,_dishSlot:'dinner'});
+      const dinner=buildForConstraints({...input,_dishSlot:'dinner'});
       if (dinner.ok) return dinner;
     }
     if (!week.ok) {
       if (week.suggestion) {
         const {suggestion,...problem}=week;
-        if (input._checkingSuggestion) return problem;
-        const alternative=buildMenu({...input,macroLimits:suggestion.macroLimits,budget:suggestion.budget ?? input.budget,
+        if (input._checkingSuggestion || input._avoidPrevious) return problem;
+        const alternative=buildForConstraints({...input,macroLimits:suggestion.macroLimits,budget:suggestion.budget ?? input.budget,
           _checkingSuggestion:true});
         if (alternative.retailQuote?.status!=='confirmed') return problem;
       }
@@ -1102,7 +1119,8 @@
     }
     const storeItems = input._storeItems || [];
     const pins = input._pins || [];
-    const proteinSnacks = (input._proteinSnacks || []).filter(m => !retail || m.ingredients.every(p => retail.unitPrices.has(p.id)));
+    const proteinSnacks = (input._proteinSnacks || []).filter(m => !input._avoidPrevious?.has(m.id) &&
+      (!retail || m.ingredients.every(p => retail.unitPrices.has(p.id))));
     const favoriteMealIds = [...new Set(input.favoriteMealIds?.length || storeItems.length ? (input.favoriteMealIds || []) : (input.likes ?? []))];
     favoriteMealIds.push(...storeItems.map(p => p.id));
     const favorites = new Set(favoriteMealIds);
@@ -1136,8 +1154,9 @@
     const treatDays = new Set();
     for (let i = 0; i < treatDaysPerWeek; i++) treatDays.add(Math.floor((i + 0.5) * 7 / treatDaysPerWeek));
     const profiles = [];
-    const regularGroups = treatDaysPerWeek ? groups.map((list, slot) => types[slot] === 'snack' ? list :
-      list.filter(v => !favorites.has(v.item.id))) : groups;
+    const regularGroups = treatDaysPerWeek || input._avoidPrevious ? groups.map((list,slot) =>
+      list.filter(v => !input._avoidPrevious?.has(v.item.id) &&
+        (!treatDaysPerWeek || types[slot] === 'snack' || !favorites.has(v.item.id)))) : groups;
     if (treatDaysPerWeek < 7) {
       if (regularGroups.some(list => !list.length)) return reject('treat',
         'Для обычных дней нужны блюда вне списка любимых. Уберите часть блюд из любимых или разрешите больше вариантов меню.', { editStep: 9 });
@@ -1214,14 +1233,14 @@
       }
     }
     const minimum = witnessWeek(profiles, macroLimits);
-    if (!minimum) return retail ? {ok:false} : macroFailure(profiles, macroLimits, funds);
+    if (!minimum) return retail || input._avoidPrevious ? {ok:false} : macroFailure(profiles, macroLimits, funds);
     if (!retail && minimum.cost > funds) {
       const minBudget = Math.ceil(minimum.cost / 1000) / 100;
       return reject('budget', 'Для этих порций самый недорогой вариант в каталоге стоит около ' + Math.ceil(minBudget).toLocaleString('ru-RU') + ' ₽ на неделю. Проверьте бюджет или общие приёмы пищи.', { minBudget, editStep: 3 });
     }
     const schedule = planWeek(profiles, treatDays, numericBounds(macroLimits), minimum,
       Math.max(funds, minimum.cost), new Set(input.likes ?? []), types.length + 2 + (input._weekdayItems?.size ? 1 : 0), weekSeed(input.weekStart),
-      [...new Map([...storeItems,...(input._weekdayItems?.values() || []),...pins.map(p=>p.item),...proteinSnacks].map(item=>[item.id,item])).values()], retail);
+      [...new Map([...storeItems,...(input._weekdayItems?.values() || []),...pins.map(p=>p.item),...proteinSnacks].map(item=>[item.id,item])).values()], retail,input._preferNew);
     const makeWeek = days => assemble(days, types, sizes, kcalLimit, macroLimits, maxCookMinutes, input.stores ?? []);
     let week = makeWeek(schedule);
     if (retail && budget !== null) {

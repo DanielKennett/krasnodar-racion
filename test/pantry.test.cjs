@@ -46,3 +46,18 @@ test('explicit SKU and ordinary recipe can use the same package without oversell
   assert.equal(q.lines[0].grams,500);
   assert.equal(retail.quote([{id:'rice',grams:305},ready],[one]).totalKop,null);
 });
+
+test('advancing remembers the displayed dishes for one week, including the product that replaced a recipe', () => {
+  const saladProduct = {store:'magnit',id:'100'};
+  const displayed = {ok:true,days:[{meals:[{id:'ready:100',originalRecipeId:'soup',readyProduct:saladProduct},
+    {id:'weekday-dessert:100',readyProduct:saladProduct},{id:'omelette'},{id:'omelette'}]}]};
+  const next = pantry.transition(start,start,start.items,true,displayed);
+  assert.deepEqual(next.previousMenu, {week:start.week,dishIds:['sku/magnit/100','omelette']});
+  const reload = JSON.parse(JSON.stringify(next));
+  const edited = pantry.transition(reload,reload,{},false);
+  assert.deepEqual(pantry.previousDishIds(edited),next.previousMenu.dishIds);
+  assert.deepEqual(pantry.previousDishIds(start),[]);
+  assert.deepEqual(pantry.previousDishIds({...edited,week:'2026-12-07'}),[]);
+  const later = pantry.transition(edited,edited,{},true,{ok:true,days:[{meals:[{id:'soup'}]}]});
+  assert.deepEqual(pantry.previousDishIds(later),['soup']);
+});

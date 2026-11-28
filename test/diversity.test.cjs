@@ -58,3 +58,36 @@ test('pantry grams can cover a week of a recipe even when the branch lacks its i
   assert.equal(retail.withPantry(input.retailPantry).quote(result.shopping,[]).totalKop,0);
   assert.ok(result.days.every(d => d.meals[0].id === id));
 });
+
+const limitedMenu = (ids, options = {}) => buildMenu({
+  meals:['breakfast'], includeSnacks:true, equipment:['Плита'], budget:3000,
+  dislikes:recipes.filter(r=>!ids.includes(r.id)).map(r=>r.id), ...options
+});
+
+test('prior-week dishes leave every ordinary slot, including snacks, while a chosen treat stays scheduled', () => {
+  const ids = ['shakshuka','apple-oats','banana-oats','snack-apple-fan','snack-cookie-apple'];
+  const week = limitedMenu(ids,{previousDishIds:['shakshuka','banana-oats','snack-apple-fan'],
+    treatDaysPerWeek:1,favoriteMealIds:['shakshuka']});
+  assert.ok(week.ok);
+  assert.equal(week.days.filter(d=>d.isTreatDay).length,1);
+  for (const d of week.days) assert.deepEqual(d.meals.map(m=>m.id),
+    [d.isTreatDay ? 'shakshuka' : 'apple-oats','snack-cookie-apple']);
+});
+
+test('when one slot must repeat, other ordinary slots still use alternatives', () => {
+  const week = limitedMenu(['apple-oats','banana-oats','snack-apple-fan'],{
+    previousDishIds:['banana-oats','snack-apple-fan']});
+  assert.ok(week.ok);
+  for (const day of week.days) assert.deepEqual(day.meals.map(m=>m.id),['apple-oats','snack-apple-fan']);
+});
+
+test('previous dishes remain available when only their purchased packs can meet the budget and protein floor', () => {
+  const dish = 'savory-chicken-oats';
+  const options = {meals:['breakfast'],equipment:['Плита'],budget:0,retailProducts:[],kcalLimit:650,
+    macroLimits:{protein:{min:40}},retailPantry:{chicken:1435,oat:280,carrot:315},
+    previousDishIds:[dish],dislikes:recipes.filter(r=>r.id!==dish && r.id!=='apple-oats').map(r=>r.id)};
+  const week = buildMenu(options);
+  assert.ok(week.ok);
+  assert.equal(week.retailQuote.totalKop,0);
+  assert.ok(week.days.every(d=>d.meals[0].id===dish && d.macros.protein>=40 && d.kcal<=650));
+});

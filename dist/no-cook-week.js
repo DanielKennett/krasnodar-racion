@@ -220,5 +220,111 @@
     ['cold-week-sprat-curd', 'cold-week-tuna-peas', 'cold-week-sprat-beans', 'cold-week-apple-layers'],
     ['cold-week-apple-toast', 'cold-week-iwashi-carrots', 'cold-week-tuna-toast', 'cold-week-snickers-cup']
   ];
-  return {recipes, cold};
+  const coldRotation = {
+    slots:[
+      ['cold-breakfast-cheap-curd', 'cold-crab-sprat-lunch', 'cold-alt-fish-curd-iwashiCan', 'cold-alt-curd-bites'],
+      ['cold-banana-cup', 'cold-alt-sprat-curd', 'cold-alt-tomato-dip', 'cold-alt-turkey-soup'],
+      ['cold-alt-cucumber-soup', 'cold-herring-apple', 'cold-alt-two-fish-soup', 'cold-snack-budget-carrot'],
+      ['cold-alt-onion-toast', 'cold-alt-tomato-soup', 'cold-alt-fish-curd-naturalTunaCan', 'cold-snack-ham-rolls'],
+      ['cold-breakfast-ham-curd', 'cold-alt-bean-sprat-plate', 'cold-alt-fish-bean-iwashiCan', 'cold-alt-carrot-dip'],
+      ['cold-alt-sprat-filling', 'cold-lunch-ham-apple', 'cold-alt-sprat-toast', 'cold-alt-sweet-toast'],
+      ['cold-breakfast-herring', 'cold-alt-tuna-pea-spread', 'cold-alt-turkey-slaw', 'cold-alt-savory-ham']
+    ],
+    adjustments:{
+      '0.0':{budgetCurd:100},
+      '0.2':{iwashiCan:165},
+      '1.0':{curd:185},
+      '1.2':{budgetSpratCan:160},
+      '1.3':{partnerLeanCurd:235},
+      '2.0':{partnerLeanCurd:285},
+      '2.1':{herringCan:120},
+      '2.2':{budgetSpratCan:115},
+      '2.3':{budgetCurd:260},
+      '3.0':{partnerLeanCurd:110},
+      '3.2':{naturalTunaCan:320},
+      '3.3':{curd:140},
+      '4.2':{iwashiCan:180},
+      '5.0':{partnerLeanCurd:210},
+      '5.1':{turkeyHam:230},
+      '5.2':{budgetSpratCan:135},
+      '5.3':{partnerLeanCurd:330}
+    }
+  };
+
+  const coldLighterBasket = {
+    slots:[
+      ['cold-alt-onion-toast', 'cold-week-salmon-salad', 'cold-week-iwashi-bean-cream', 'cold-alt-carrot-dip'],
+      ['cold-week-carrot-curd', 'cold-week-iwashi-beans', 'cold-alt-fish-bean-iwashiCan', 'cold-alt-savory-ham'],
+      ['cold-week-apple-curd', 'cold-week-sprat-peas', 'cold-alt-fish-curd-naturalTunaCan', 'cold-week-ham-sandwich'],
+      ['cold-week-apple-toast', 'cold-week-iwashi-carrots', 'cold-week-salmon-pate', 'cold-week-snickers-cup'],
+      ['cold-week-sprat-toast', 'cold-week-tuna-crab', 'cold-alt-two-fish-soup', 'cold-alt-curd-bites'],
+      ['cold-alt-cucumber-soup', 'cold-crab-sprat-lunch', 'cold-week-fish-plate', 'cold-week-turkey-cones'],
+      ['cold-breakfast-herring', 'cold-alt-sprat-curd', 'cold-alt-fish-curd-iwashiCan', 'cold-week-apple-cubes']
+    ],
+    adjustments:{
+      '0.0':{partnerLeanCurd:85},
+      '0.1':{onion:25, bread:65},
+      '0.2':{iwashiCan:325},
+      '0.3':{partnerLeanCurd:65},
+      '1.0':{partnerLeanCurd:80, apple:15, carrot:15},
+      '1.1':{iwashiCan:330, whiteBeanCan:55},
+      '1.2':{iwashiCan:275, whiteBeanCan:30},
+      '1.3':{partnerLeanCurd:65, turkeyHam:60, bread:10},
+      '2.0':{partnerLeanCurd:85, apple:35},
+      '2.1':{budgetSpratCan:330, economyPeaCan:395},
+      '2.2':{naturalTunaCan:235},
+      '2.3':{partnerLeanCurd:65, bread:35, turkeyHam:255},
+      '3.0':{partnerLeanCurd:70, apple:15},
+      '3.1':{iwashiCan:330, whiteBeanCan:85, carrot:55},
+      '3.2':{bread:20},
+      '3.3':{partnerLeanCurd:80},
+      '4.0':{bread:20},
+      '4.1':{naturalTunaCan:320, bread:15, carrot:25},
+      '4.2':{iwashiCan:105, budgetSpratCan:85, bread:15},
+      '4.3':{partnerLeanCurd:95},
+      '5.0':{cucumber:10},
+      '5.2':{iwashiCan:235, budgetSpratCan:60, bread:15, cucumber:20},
+      '5.3':{partnerLeanCurd:125, turkeyHam:85},
+      '6.0':{bread:25, herringCan:245, curd:165},
+      '6.1':{budgetSpratCan:85, partnerLeanCurd:150},
+      '6.2':{iwashiCan:115, partnerLeanCurd:75},
+      '6.3':{partnerLeanCurd:100, apple:20}
+    }
+  };
+
+  const coldLighterRotation = {
+    slots:[
+      ['cold-banana-cup', 'cold-week-tuna-peas', 'cold-week-sprat-beans', 'cold-alt-turkey-soup'],
+      ['cold-alt-sprat-filling', 'cold-alt-bean-sprat-plate', 'cold-salmon-bean-pate', 'cold-week-apple-layers'],
+      ['cold-breakfast-cheap-curd', 'cold-crab-salad-pack', 'cold-week-tuna-toast', 'cold-snack-budget-carrot'],
+      ['cold-week-sprat-curd', 'cold-alt-tuna-pea-spread', 'cold-alt-turkey-slaw', 'cold-week-snickers-cream'],
+      ['cold-week-apple-boats', 'cold-lunch-salmon-bread', 'cold-alt-tomato-dip', 'cold-week-curd-dip'],
+      ['cold-breakfast-ham-curd', 'cold-alt-tomato-soup', 'cold-week-sprat-cucumber', 'cold-alt-sweet-toast'],
+      ['cold-week-vegetable-curd', 'cold-lunch-ham-apple', 'cold-alt-sprat-toast', 'cold-snack-ham-rolls']
+    ],
+    adjustments:{
+      '0.0':{curd:100, banana:65},
+      '0.1':{naturalTunaCan:125, economyPeaCan:80},
+      '0.2':{budgetSpratCan:330},
+      '0.3':{partnerLeanCurd:325},
+      '1.1':{partnerLeanCurd:135},
+      '1.2':{whiteBeanCan:110, bread:15},
+      '1.3':{partnerLeanCurd:100},
+      '2.2':{naturalTunaCan:330, partnerLeanCurd:30, bread:55},
+      '2.3':{budgetCurd:290},
+      '3.1':{naturalTunaCan:100, economyPeaCan:120},
+      '3.2':{turkeyHam:75, partnerLeanCurd:140},
+      '3.3':{partnerLeanCurd:330},
+      '4.2':{budgetSpratCan:235},
+      '5.0':{curd:300, turkeyHam:105},
+      '5.1':{budgetSpratCan:125},
+      '5.2':{bread:15},
+      '5.3':{partnerLeanCurd:330},
+      '6.0':{partnerLeanCurd:310},
+      '6.1':{turkeyHam:380, apple:30},
+      '6.2':{budgetSpratCan:180},
+      '6.3':{turkeyHam:125, curd:100}
+    }
+  };
+  return {recipes, cold, coldRotations:[coldRotation, coldLighterBasket, coldLighterRotation]};
 });

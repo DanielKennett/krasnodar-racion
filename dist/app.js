@@ -121,6 +121,8 @@ function render() {
       treatExtraKcal: state.hasLimit && state.treatDaysPerWeek ? state.treatExtraKcal : 0,
       weekStart:state.weekStart,
     };
+    const previousDishIds = ledger ? PantryLedger.previousDishIds(ledger) : [];
+    if (previousDishIds.length) input.previousDishIds = previousDishIds;
     const retailer = window.RetailShop?.current(state);
     if (retailer && !matchesBranch(resultCatalog,retailer)) {
       const token = ++pendingCatalog;
@@ -287,6 +289,7 @@ function render() {
       });
     }
     renderResult(screen, displayed, state, {
+      previousDishIds,
       notice:menuNotice,
       saladTargets,
       showSalads(container) {

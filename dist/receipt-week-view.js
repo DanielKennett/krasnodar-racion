@@ -134,11 +134,18 @@
       ? 'Расчёт по корзине и публичным витринам. Цена и наличие в Яндекс Еде зависят от адреса доставки.'
       : 'Цены из исходной корзины.';
   }
-  function presetDialog(host, c, current, base) {
-    const candidate = model().create(base), preview = model().evaluate(candidate);
+  function presetDialog(host, c, current, base, useHistory = false) {
+    const candidate = useHistory || (base === 'cold' && c.previous)
+      ? model().nextWeek(base,c.previous.ids,c.previous.products) : model().create(base);
+    const preview = model().evaluate(candidate);
     const varied = base === 'varied';
     const cold = base === 'cold';
-    const {body, dialog} = makeDialog(host, cold ? 'Неделя без готовки' : varied ? 'Разнообразить неделю' : 'Вернуть исходное меню', cold ? 'cold-mode' : 'preset');
+    const {body, dialog} = makeDialog(host, useHistory ? 'Подбор с учётом прошлой недели' : cold ? 'Неделя без готовки' : varied ? 'Разнообразить неделю' : 'Вернуть исходное меню', useHistory ? 'history-replan' : cold ? 'cold-mode' : 'preset');
+    if (!preview.basket) {
+      body.append(el('p','rw-message','Для этих условий подобрать новое меню не удалось.'));
+      dialog.showModal();
+      return;
+    }
     body.append(el('p', '', 'Выбранный вариант заменит меню на все семь дней.'), priceComparison(current.basket.totalKop, preview.basket.totalKop),
       el('p', 'rw-footnote', priceOrigin(preview.basket)));
     const list = el('div', 'rw-preview-days');
@@ -149,7 +156,8 @@
       list.append(row);
     });
     body.append(el('h3', '', cold ? 'Что открыть и подать' : 'Что приготовить'), list, el('h3', '', 'КБЖУ по дням'), weekTable(preview.days, c.date));
-    const confirm = button(base === 'original' ? 'Вернуть меню из корзины' : 'Применить на семь дней', 'rw-primary', () => {
+    if (useHistory && c.previous.ids.length) body.append(el('p','rw-footnote',overlapText(candidate,c.previous)));
+    const confirm = button(base === 'original' && !useHistory ? 'Вернуть меню из корзины' : 'Применить на семь дней', 'rw-primary', () => {
       dialog.close();
       c.setWeek(candidate);
     });
@@ -166,6 +174,88 @@
       }),button('Оставить текущую неделю','rw-link',() => dialog.close()));
     }
     dialog.showModal();
+  }
+  function overlapText(week, previous) {
+    const meals = week.slots.flat();
+    const repeats = meals.filter(id => previous.ids.includes(id)).length;
+    if (previous.source === 'basket') return 'Совпадений с отмеченными блюдами прошлой корзины — ' + repeats + ' из ' + meals.length + '.';
+    return repeats ? 'Приёмов пищи с блюдом прошлой недели — ' + repeats + ' из ' + meals.length + '.' :
+      'Все ' + meals.length + ' приёмов пищи — без повторов блюд прошлой недели.';
+  }
+  function editBasketDishes(c) {
+    const editor = el('details','rw-details',el('summary','','Уточнить блюда из прошлой корзины'));
+    const search = el('input');
+    search.type = 'search';
+    const choices = el('div','rw-past-choices');
+    const selected = new Set(c.previous.ids);
+    const normalize = s => s.toLocaleLowerCase('ru').replaceAll('ё','е');
+    const recipes = Object.entries(food().recipes).sort((a,b) => a[1].name.localeCompare(b[1].name,'ru'));
+    function show() {
+      const query = normalize(search.value.trim());
+      const matches = recipes.filter(([,r]) => normalize(r.name).includes(query));
+      if (!query) matches.sort(([a],[b]) => selected.has(b) - selected.has(a));
+      choices.replaceChildren(...matches.slice(0,12).map(([id,r]) => {
+        const check = el('input');
+        check.type = 'checkbox'; check.checked = selected.has(id);
+        check.addEventListener('change',() => {
+          if (!check.checked) selected.delete(id);
+          else if (selected.size < 28) selected.add(id);
+          else { check.checked = false; note.textContent = 'В неделе уже отмечено 28 разных блюд.'; }
+        });
+        return el('label','catalog-check',check,el('span','',r.name));
+      }));
+      note.textContent = matches.length > 12 ? 'Показано 12 из ' + matches.length + '. Чтобы найти другое блюдо, введи его название.' :
+        matches.length ? '' : 'Таких блюд в каталоге нет.';
+    }
+    const note = el('p','rw-footnote');
+    search.addEventListener('input',show);
+    editor.append(el('label','rw-field','Найти блюдо прошлой недели',search),choices,note,
+      button('Сохранить блюда в истории','rw-link',() => c.setPreviousDishes([...selected])));
+    show();
+    return editor;
+  }
+  function previousWeek(host,c,current) {
+    const previous = c.previous;
+    const record = details('Прошлая неделя · ' + range(previous.date),'previous-context');
+    const slots = c.week.slots.flat();
+    record.append(el('p','','В новом меню ' + slots.length + ' приёмов пищи · разных блюд — ' + new Set(slots).size + '.'));
+    if (previous.ids.length) {
+      const repeats = [...new Set(c.week.slots.flat().filter(id => previous.ids.includes(id)))];
+      record.append(el('p','',overlapText(c.week,previous)),
+        el('p','rw-muted','Блюда прошлой недели · ' + previous.ids.map(id => food().recipes[id].name).join(', ')));
+      if (repeats.length) record.append(el('p','rw-muted','Повторяются · ' + repeats.map(id => food().recipes[id].name).join(', ')));
+    } else {
+      record.append(el('p','rw-muted','В этой корзине известны только продукты. Отметь блюда, которые ты ел, чтобы учесть их при новом подборе.'));
+    }
+    if (previous.products.length) {
+      const products = previous.products.map((name,i) => previous.grams ? name + ' — ' + weight(previous.grams[i]) : name);
+      if (previous.grams) {
+        const groups = new Map();
+        const names = {curd:'Творог',naturalTunaCan:'Тунец',herringCan:'Сельдь',chicken:'Курица',iwashiCan:'Иваси',
+          pinkSalmonCan:'Горбуша',spratCan:'Килька',turkeyHam:'Ветчина из индейки'};
+        previous.products.forEach((name,i) => {
+          const ids = model().matchingProducts(name);
+          if (!ids.length) return;
+          const key = ids.join('/');
+          if (!groups.has(key)) groups.set(key,{ids,before:0,label:names[ids[0]] || food().products[ids[0]].shortName || name});
+          groups.get(key).before += previous.grams[i];
+        });
+        const compared = [...groups.values()].sort((a,b) => b.before - a.before).slice(0,4);
+        if (compared.length) {
+          const list = el('ul','rw-ingredients');
+          for (const group of compared) {
+            const after = current.basket.lines.filter(line => group.ids.includes(line.id)).reduce((sum,line) => sum + line.grams,0);
+            list.append(el('li','',group.label + ' · ' + weight(group.before) + ' → ' + weight(after)));
+          }
+          record.append(el('p','','Вес продуктов по меню — прошлая и новая неделя'),list);
+        }
+      }
+      record.append(el('p','rw-muted',(previous.grams ? 'По порциям на всю прошлую неделю · ' : 'Продукты прошлой недели · ') + products.join(', ')));
+    }
+    if (previous.source === 'basket') record.append(editBasketDishes(c));
+    record.append(button('Подобрать меню с учётом истории','rw-link',
+      () => presetDialog(host,c,current,c.week.base,true),'history-replan'));
+    return record;
   }
   function alteredPortions(changes) {
     const list = el('ul', 'rw-changes');
@@ -192,10 +282,12 @@
     const {body, dialog} = makeDialog(host, slot === 3 ? 'Заменить перекус' : 'Заменить блюдо', 'swap-' + slot);
     const select = el('select'), original = new Set(food().original.flat());
     const candidateIds = [food().varied[c.day][slot], ...Object.keys(food().recipes).sort((a, b) => original.has(a) - original.has(b))];
-    for (const id of new Set(candidateIds)) {
+    const earlier = new Set(c.previous?.ids || []);
+    for (const id of [...new Set(candidateIds)].sort((a,b) => earlier.has(a) - earlier.has(b))) {
       const recipe = food().recipes[id];
       if (id === meal.id || recipe.slot !== food().recipes[meal.id].slot || (c.week.base === 'cold' && !recipe.coldReady)) continue;
-      const option = el('option', '', recipe.name + (recipe.published ? ' · ' + recipe.author : ''));
+      const option = el('option', '', recipe.name + (recipe.published ? ' · ' + recipe.author : '') +
+        (earlier.has(id) ? ' · было на прошлой неделе' : ''));
       option.value = id;
       select.append(option);
     }
@@ -466,7 +558,9 @@
       ? link('Готовые продукты',new URL('#cold',location.href).href,'rw-link')
       : button('Без готовки','rw-link',() => presetDialog(host,c,current,'cold'),'cold-mode');
     const options = el('details','rw-options',el('summary','','Настроить неделю'),el('div','rw-options-content',preset,published,share));
-    return el('div', 'rw-summary', el('div', 'rw-hero', info, total), el('div', 'rw-actions', cold,options), shareNote);
+    const box = el('div', 'rw-summary', el('div', 'rw-hero', info, total), el('div', 'rw-actions', cold,options), shareNote);
+    if (c.previous) box.append(previousWeek(host,c,current));
+    return box;
   }
   function mount(host, c, requestedId) {
     const open = new Set(Array.from(host.querySelectorAll('details[open][data-detail]'), node => node.dataset.detail));
