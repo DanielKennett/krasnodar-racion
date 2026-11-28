@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Рацион Кубани — корзина через Алису",
+  "version": "1.0.0",
+  "description": "Передаёт недельные покупки из планировщика в новую задачу «Действуй!» по нажатию кнопки.",
+  "permissions": ["storage"],
+  "background": {"service_worker": "transfer.js"},
+  "content_scripts": [
+    {
+      "matches": ["https://danielkennett.github.io/krasnodar-racion/*"],
+      "js": ["planner.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://alice.yandex.ru/*"],
+      "include_globs": ["https://alice.yandex.ru/", "https://alice.yandex.ru/?*"],
+      "js": ["alice.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

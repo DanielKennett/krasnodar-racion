@@ -14,6 +14,7 @@
   const selectedServices = new WeakMap();
   const formatter = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
   const magnitInEda = 'https://eda.yandex.ru/retail/magnit_celevaya';
+  const aliceTasks = 'https://alice.yandex.ru/?space=agentic&suggest_set=delegate';
 
   function node(tag, className, text) {
     const el = document.createElement(tag);
@@ -91,14 +92,22 @@
     const lavka = key === 'lavka';
     const service = lavka ? 'Яндекс Лавке' : 'Яндекс Еде';
     const shop = state.stores?.[0] || '';
+    const reference = window.RetailShop?.stores?.[shop];
+    const branchName = reference && reference.branch === String(data?.branch) ? reference.label : shop;
+    const family = !lavka && branchName === 'Магнит Семейный';
     const address = data?.address || 'Краснодар';
     const lines = basket ? window.RetailBasket.exportText(data,basket) : list;
+    const protein = Number(String(state.macroLimits?.protein?.min || '').replace(',', '.'));
     const request = [
       lavka ? 'Собери корзину в Яндекс Лавке в Краснодаре.' : 'Собери предварительную корзину через «Магазины в Яндекс Еде».',
-      'Магазин для сравнения — ' + [shop,address].filter(Boolean).join(', ') + '.',
+      'Выбранный магазин — ' + [branchName,address].filter(Boolean).join(', ') + '. Используй сохранённый адрес доставки.',
+      family ? 'Сначала проверь полную неделю в «Магните Семейном», включая выбранный готовый салат. Учитывай, что у обычного «Магнита» отдельная витрина. Если весь список недоступен или превышает бюджет, собери полный вариант в «Пятёрочке».' : '',
       state.budget > 0 ? 'Мой бюджет на продукты на неделю — ' + formatter.format(state.budget) + ' ₽.' : '',
-      'Проверь по моему адресу наличие и цены в '+service+'. Сохрани фасовки и количества. Предложи согласовать замены и превышение бюджета.',
-      'Покажи ссылку на собранную корзину для оформления, сумму товаров после скидок, доставку и сборы отдельно. Заказ я оформлю сам.',
+      state.hasLimit && state.kcalLimit > 0 ? 'Лимит на день — ' + formatter.format(state.kcalLimit) + ' ккал.' : '',
+      state.hasMacros && protein > 0 ? 'Белок в день — от ' + formatter.format(protein) + ' г.' : '',
+      'Проверь по моему адресу наличие и цены в '+service+'. Учти товары, которые уже в корзине. Добавь только недостающее количество. Оставь прочие товары на месте.',
+      'Сохрани фасовки и количества. Если потребуется замена, покажи её цену, вес и КБЖУ. Согласуй со мной замены и превышение бюджета.',
+      'Проверь фактическое содержимое корзины. Покажи ссылку для оформления, стоимость всех товаров после скидок и итог с доставкой и сборами. По возможности уложи и итог в бюджет. Заказ я оформлю сам.',
       '',lines
     ].join('\n');
     if (basket?.lines.length) {
@@ -107,16 +116,21 @@
         {style:'currency',currency:'RUB'});
       panel.append(node('p','delivery-estimate',(shop || 'Магазин') + (partial ? ' · по известным ценам ' : ' · ') + sum));
     }
-    const chat = lavka ? services.lavka.url : 'https://alice.yandex.ru/';
+    const chat = lavka ? services.lavka.url : aliceTasks;
     const direct = new URL(chat);
-    direct.searchParams.set('alice_deeplink',JSON.stringify({text:request}));
+    if (lavka) direct.searchParams.set('alice_deeplink',JSON.stringify({text:request}));
     const fitsLink = direct.href.length < 32000;
     const note = lavka ? 'Кнопка передаст список агенту Яндекс Лавки. Он подберёт товары по адресу доставки и предложит корзину для проверки.' :
-      'Кнопка отправит список и цены в чат с Алисой. Для сборки корзины нужен доступ к «Магазинам в Яндекс Еде» и режиму «Действуй!» с опцией «Алиса Плюс». Итог и доставку проверь при оформлении.';
-    panel.append(node('p','note',fitsLink ? note : 'Список слишком длинный для передачи по ссылке. Скопируй его целиком и отправь в чат выбранного сервиса.'));
+      'Вставь скопированное задание в «Действуй!» и отправь. Плагин «Магазины» проверит текущую корзину и добавит недостающие товары. Для этого нужен доступ к режиму с «Алисой Плюс».';
+    const hint = node('p','note',fitsLink ? note : 'Список слишком длинный для передачи по ссылке. Скопируй его целиком и отправь в чат выбранного сервиса.');
+    if (!lavka) {
+      hint.classList.add('alice-manual');
+      panel.append(node('p','note alice-auto','Алиса сверит корзину и цены по адресу доставки. Ссылку на готовую корзину и запросы разрешений покажет Яндекс.'));
+    }
+    panel.append(hint);
     const actions = node('div','delivery-actions');
     const launch = openLink(fitsLink ? direct.href : chat,
-      fitsLink ? (lavka ? 'Передать заказ в Лавку' : 'Передать заказ Алисе') : 'Открыть Алису');
+      fitsLink ? (lavka ? 'Передать заказ в Лавку' : 'Скопировать и открыть «Действуй!»') : 'Открыть Алису');
     launch.className='delivery-open primary';
     launch.target='_self';
     const details=node('details','delivery-order');
@@ -126,15 +140,33 @@
     const status=node('p','delivery-status fine'); status.setAttribute('role','status');
     const copy=node('button','secondary','Скопировать заказ');
     copy.type='button';
-    copy.addEventListener('click',async ()=>{
+    async function copyRequest() {
       try {
         await navigator.clipboard.writeText(request);
         status.textContent='Заказ скопирован.';
+        return true;
       } catch {
         details.open=true; field.focus(); field.select();
         status.textContent='Браузер выделил заказ для копирования.';
+        return false;
       }
-    });
+    }
+    copy.addEventListener('click',copyRequest);
+    if (!lavka) {
+      launch.dataset.aliceTask = '';
+      launch.replaceChildren(node('span','alice-manual','Скопировать и открыть «Действуй!»'),
+        node('span','alice-auto','Собрать корзину в Алисе'));
+      field.dataset.aliceOrder = '';
+      const openTask = openLink(aliceTasks,'Открыть «Действуй!» после копирования');
+      openTask.target = '_self';
+      openTask.hidden = true;
+      launch.addEventListener('click',async event => {
+        event.preventDefault();
+        if (await copyRequest()) window.location.assign(aliceTasks);
+        else openTask.hidden = false;
+      });
+      details.append(openTask);
+    }
     if (fitsLink) details.append(copy);
     else {details.open=true; actions.append(copy);}
     actions.append(launch);

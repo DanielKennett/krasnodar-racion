@@ -31,6 +31,7 @@ def check_yandex_handoff(browser, base):
             const area=document.createElement('section'); area.id='checkout-test'; document.body.append(area);
             DeliveryHandoff.render(area,[{id:'rice',name:'Рис',grams:601},{id:'egg',name:'Купленные яйца',grams:120}],
                 {stores:['Магнит'],retailBranch:'992369',resultBought:['egg'],budget:2800,
+                 hasLimit:true,kcalLimit:1500,hasMacros:true,macroLimits:{protein:{min:'160'}},
                  retailExtras:{'magnit/992369':{treat:1}}});
         }""")
         area = page.locator("#checkout-test")
@@ -38,7 +39,7 @@ def check_yandex_handoff(browser, base):
         request = area.get_by_label("Запрос для Яндекс Еды")
         expect(request).to_be_attached()
         text = request.input_value().replace("\u00a0", " ").replace("\u202f", " ")
-        for term in ("Рис фасованный", "2 уп.", "Батончик тестовый", "210,00", "40,00", "2 800", "Московская, 142"):
+        for term in ("Рис фасованный", "2 уп.", "Батончик тестовый", "210,00", "40,00", "2 800", "Московская, 142", "Магнит Семейный", "Пятёрочке"):
             assert term in text, (term, text)
         assert "Купленные яйца" not in text
         storefront = area.get_by_role("link", name="Открыть Магнит в Яндекс Еде")
@@ -61,16 +62,25 @@ def check_yandex_handoff(browser, base):
         lavka_params=parse_qs(urlsplit(lavka.get_attribute("href")).query)
         assert lavka_params.get("alice_apps") and "Батончик тестовый" in json.loads(lavka_params["alice_deeplink"][0])["text"]
         area.locator("select").select_option("eda")
-        launch = area.get_by_role("link", name="Передать заказ Алисе")
+        launch = area.get_by_role("link", name="Скопировать и открыть «Действуй!»")
         expect(launch).to_be_visible()
+        assert "160 г" in text and "1 500 ккал" in text
         page.evaluate("""Object.defineProperty(navigator,'clipboard',
-            {value:{writeText:async()=>{throw new Error('Permission denied');}}})""")
+            {configurable:true,value:{writeText:async()=>{throw new Error('Permission denied');}}})""")
         page.route("https://alice.yandex.ru/**", lambda route: route.fulfill(body="Alice"))
         launch.click()
+        expect(request).to_be_visible()
+        assert page.url == base
+        page.evaluate("""Object.defineProperty(navigator,'clipboard',
+            {value:{writeText:async text=>sessionStorage.setItem('copied-order',text)}})""")
+        launch.click()
+        page.wait_for_url("https://alice.yandex.ru/**")
         url = urlsplit(page.url)
-        assert url.hostname == "alice.yandex.ru"
-        prompt = json.loads(parse_qs(url.query)["alice_deeplink"][0])["text"]
-        assert prompt.replace("\u00a0", " ").replace("\u202f", " ") == text
+        assert url.hostname == "alice.yandex.ru" and parse_qs(url.query).get("space") == ["agentic"]
+        assert "alice_deeplink" not in parse_qs(url.query)
+        page.go_back()
+        copied = page.evaluate("sessionStorage.getItem('copied-order')")
+        assert copied.replace("\u00a0", " ").replace("\u202f", " ") == text
         page.close()
 
 
