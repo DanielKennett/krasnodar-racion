@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="planner-layout.css" />
     <script defer src="stores.js"></script>
     <script defer src="recipe-library.js"></script>
+    <script defer src="kitchen-recipes.js"></script>
     <script defer src="pantry-recipes.js"></script>
     <script defer src="menu.js"></script>
     <script defer src="food-photos.js"></script>
@@ -56,6 +57,12 @@
   </head>
   <body>
     <div class="shell" id="app">
+      <aside id="edge-check" aria-labelledby="edge-check-title" tabindex="-1">
+        <h2 id="edge-check-title">Подключение к Алисе</h2>
+        <p class="alice-auto">Расширение подключено в этой вкладке. В разделе «Покупки» нажми «Собрать корзину в Алисе».</p>
+        <p class="alice-manual">Эта вкладка не видит расширение. Открой ссылку в Edge, проверь переключатель «Рацион Кубани — корзина через Алису» в расширениях и обнови страницу.</p>
+        <a href="#">К планировщику</a>
+      </aside>
       <header>
         <div class="topline">
           <button id="back" type="button" aria-label="Назад" hidden>
@@ -99,7 +106,7 @@
               <option value="">Любой</option><option value="breakfast">Завтрак</option><option value="lunch">Обед</option><option value="dinner">Ужин</option><option value="snack">Перекус</option>
             </select></label>
             <label><span id="catalog-time-label">Время до подачи</span><select id="catalog-time" aria-labelledby="catalog-time-label">
-              <option value="">Любое</option><option value="15">До 15 мин</option><option value="30">До 30 мин</option><option value="45">До 45 мин</option><option value="60">До 1 часа</option><option value="long">Больше часа</option>
+              <option value="">Любое</option><option value="5">До 5 мин</option><option value="10">До 10 мин</option><option value="15">До 15 мин</option><option value="20">До 20 мин</option><option value="30">До 30 мин</option><option value="45">До 45 мин</option><option value="60">До 1 часа</option><option value="long">Больше часа</option>
             </select></label>
             <label><span id="catalog-diet-label">Тип питания</span><select id="catalog-diet" aria-labelledby="catalog-diet-label">
               <option value="">Любой</option><option value="fish">Пескетарианский</option><option value="vegetarian">Вегетарианский</option><option value="vegan">Веганский</option>

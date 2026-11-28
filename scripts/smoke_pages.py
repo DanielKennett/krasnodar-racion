@@ -86,7 +86,15 @@ def check_yandex_handoff(browser, base):
 
 def check_cooking_tools(browser, base):
     page = browser.new_page(viewport={"width":390,"height":844})
-    page.goto(base)
+    page.goto(base + "#edge-check")
+    expect(page.get_by_text("Эта вкладка не видит расширение.", exact=False)).to_be_visible()
+    page.goto(base + "#recipes")
+    expect(page.get_by_role("dialog", name="Каталог рецептов")).to_be_visible()
+    page.get_by_label("Время до подачи").select_option("10")
+    expect(page.locator(".catalog-card").first).to_be_visible()
+    page.get_by_label("Время до подачи").select_option("")
+    page.get_by_role("button",name="Закрыть каталог").click()
+    expect(page).to_have_url(base)
     page.evaluate("""()=>{Object.assign(state,{step:8,equipment:['Духовка'],grillPrepDays:2});render()}""")
     expect(page.get_by_role("radio",name="На 2 дня")).to_be_checked()
     page.get_by_role("button",name="Сковорода на плите",exact=True).click()

@@ -177,7 +177,8 @@
     }
   }
 
-  opener.addEventListener('click', () => {
+  function openCatalog() {
+    if (dialog.open) return;
     if (!catalog) {
       catalog = prepareCatalog();
       const categories = [...new Set(catalog.flatMap(entry => [...entry.categories]).filter(Boolean))];
@@ -193,9 +194,18 @@
     syncExclusions();
     filterCatalog();
     dialog.showModal();
-  });
+  }
+  opener.addEventListener('click', openCatalog);
+  function openLinkedCatalog() {
+    if (location.hash === '#recipes') openCatalog();
+  }
+  window.addEventListener('DOMContentLoaded', openLinkedCatalog, {once:true});
+  window.addEventListener('hashchange', openLinkedCatalog);
   close.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => opener.focus({ preventScroll: true }));
+  dialog.addEventListener('close', () => {
+    if (location.hash === '#recipes') history.replaceState(history.state, '', location.pathname + location.search);
+    opener.focus({ preventScroll: true });
+  });
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const bounds = dialog.getBoundingClientRect();

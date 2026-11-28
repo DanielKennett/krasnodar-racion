@@ -3,6 +3,9 @@
 
   const recipes = new Map();
   const planner = root.MenuPlanner || (typeof require === 'function' && require('./menu.js'));
+  for (const recipe of planner.recipes) {
+    if (recipe.grillBatch) recipes.set(recipe.id, [recipe.grillBatch]);
+  }
   const mealLabels = {breakfast:'Завтрак',lunch:'Обед',dinner:'Ужин',snack:'Перекус'};
 
   // Each entry describes a separable cooking operation. The actual grams come

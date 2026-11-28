@@ -198,11 +198,16 @@
     { banana: 150, oat: 65, seeds: 15 }, 'Измельчите семечки и хлопья в блендере. Добавьте банан и питьевую воду, взбейте до желаемой густоты.');
 
   const library = commonJS ? require('./recipe-library.js') : root.KubanRecipeLibrary;
+  const kitchen = commonJS ? require('./kitchen-recipes.js') : root.KubanKitchenRecipes;
   for (const item of recipes) Object.assign(item, library.baseDetails[item.id]);
-  for (const item of [...library.extraRecipes, ...pantryLibrary.extraRecipes]) {
+  function addCard(item) {
     recipe(item.id, item.name, item.meals, item.equipment, item.quantities, item.method, item.minutes);
-    Object.assign(recipes[recipes.length - 1], { category: item.category, minimalPrep: item.minimalPrep, snackKind: item.snackKind });
+    const card = recipes[recipes.length - 1];
+    Object.assign(card, { category: item.category, minimalPrep: item.minimalPrep, snackKind: item.snackKind });
+    if (item.grillBatch) card.grillBatch = item.grillBatch;
   }
+  for (const item of [...library.extraRecipes, ...pantryLibrary.extraRecipes]) addCard(item);
+  for (const item of kitchen.combinations(recipes)) addCard(item);
   const skilletMeals = new Set(['shakshuka','herb-omelette','pepper-egg-curd','oat-curd-pancake',
     'bean-egg-bread','chicken-egg-fold','turkey-egg-tomato','fish-egg-scramble','quick-chicken-eggy-bread',
     'chicken-apple-compote','skillet-chicken-flatbread','chicken-flatbread-turnover']);
@@ -336,6 +341,17 @@
     return { ok: true, limits };
   }
 
+  // For a high protein minimum most light dishes cannot fill the remaining
+  // slot. Each 10 g band retains the original cost or preference ordering.
+  function proteinThresholds(list) {
+    const bands = [list];
+    for (const entry of list) {
+      for (let band = 1; band <= Math.floor(entry.p / 100); band++) {
+        (bands[band] ||= []).push(entry);
+      }
+    }
+    return bands;
+  }
   function compilePattern(groups, favoriteSlot = -1) {
     const ordered = groups.map((list, slot) => ({ slot, list: [...list].sort((a, b) => a.cost - b.cost) }))
       .sort((a, b) => a.list.length - b.list.length);
@@ -352,7 +368,7 @@
         minC: next.minC + Math.min(...c), maxC: next.maxC + Math.max(...c)
       };
     }
-    return { ordered, tail, favoriteSlot };
+    return { ordered, tail, favoriteSlot, proteinBands: ordered.map(g => proteinThresholds(g.list)) };
   }
 
   function numericBounds(limits) {
@@ -370,6 +386,7 @@
       const groups = scoring ? ordered.map(({ slot, list }) => list.map(v => ({
         ...v, score: scoring.scoreByID.get(v.item.id)[slot] - (v.item.portionNote ? 5 : 0)
       })).sort((a, b) => b.score - a.score || a.cost - b.cost)) : ordered.map(g => g.list);
+      const bands = scoring && minP ? groups.map(proteinThresholds) : pattern.proteinBands;
       const n = groups.length, picked = new Array(n), used = new Array(n);
       const top = new Array(n + 1).fill(0);
       if (scoring) for (let i = n - 1; i >= 0; i--) top[i] = top[i + 1] + groups[i][0].score;
@@ -388,7 +405,14 @@
           winner = { picks: picked.slice(), kcal, macros: { protein: p / 10, fat: f / 10, carbs: c / 10 }, cost, favoriteSlot, cap: profile.cap };
           return;
         }
-        for (const v of groups[depth]) {
+        const next = tail[depth + 1];
+        const level = Math.floor((minP - p - next.maxP) / 100);
+        const options = level > 0 ? (bands[depth][level] || []) : groups[depth];
+        for (const v of options) {
+          // Lists are ordered by the objective at this depth. Once even the
+          // optimistic suffix cannot improve the winner, later entries cannot.
+          if (!scoring && cost + v.cost + tail[depth + 1].cost >= bestCost) break;
+          if (scoring && score + v.score + top[depth + 1] < bestScore) break;
           let repeated = false;
           if (distinct || scoring) for (let i = 0; i < depth; i++) if (used[i] === v.item.id) { repeated = true; break; }
           if (distinct && repeated) continue;
@@ -424,7 +448,7 @@
     return profiles.findIndex(p => p.treat === treatDays.has(index) && (!p.dayIndices || p.dayIndices.has(index)));
   }
 
-  function planWeek(profiles, treatDays, bounds, minimum, funds, likes, slotsCount, seed, storeItems = []) {
+  function planWeek(profiles, treatDays, bounds, minimum, funds, likes, slotsCount, seed, storeItems, retail) {
     const uses = new Map(), lastSeen = new Map(), schedule = [];
     let remainingMinimum = minimum.cost;
     for (let index = 0; index < weekdays.length; index++) {
@@ -432,11 +456,23 @@
       const profile = profiles[profileIndex], cheapest = minimum.witnesses[profileIndex];
       remainingMinimum -= cheapest.cost;
       const scoreByID = new Map();
+      // With hundreds of dishes, a different ID can still be the same kind of
+      // lunch every day. Rotate the food group and hot/cold preparation by slot.
+      // Retail weeks rotate after whole-pack pricing in varyRetailWeek.
+      const recent = retail ? [] : schedule.slice(-3);
       [...recipes,...storeItems].forEach((item, sequence) => {
         const count = uses.get(item.id) || 0, gap = index - (lastSeen.get(item.id) ?? -10);
         const base = (likes.has(item.id) ? 45 : 0) - count * 65 - Math.max(0, 4 - gap) * 13;
-        const scores = Array.from({ length: slotsCount }, (_, slot) =>
-          base + (sequence * (17 + slot * 6 + seed % 13) + (index + seed % 7) * (sequence + 7)) % 31);
+        const scores = Array.from({ length: slotsCount }, (_, slot) => {
+          let variety = 0;
+          for (const day of recent) {
+            const previous = day.picks[slot];
+            if (!previous) continue;
+            if (previous.diet === item.diet) variety -= 5;
+            if (Boolean(previous.equipment?.length) === Boolean(item.equipment?.length)) variety -= 3;
+          }
+          return base + variety + (sequence * (17 + slot * 6 + seed % 13) + (index + seed % 7) * (sequence + 7)) % 31;
+        });
         scoreByID.set(item.id, scores);
       });
       const ideal = cheapest.cost + (funds - remainingMinimum - cheapest.cost) / (weekdays.length - index);
@@ -1185,7 +1221,7 @@
     }
     const schedule = planWeek(profiles, treatDays, numericBounds(macroLimits), minimum,
       Math.max(funds, minimum.cost), new Set(input.likes ?? []), types.length + 2 + (input._weekdayItems?.size ? 1 : 0), weekSeed(input.weekStart),
-      [...new Map([...storeItems,...(input._weekdayItems?.values() || []),...pins.map(p=>p.item),...proteinSnacks].map(item=>[item.id,item])).values()]);
+      [...new Map([...storeItems,...(input._weekdayItems?.values() || []),...pins.map(p=>p.item),...proteinSnacks].map(item=>[item.id,item])).values()], retail);
     const makeWeek = days => assemble(days, types, sizes, kcalLimit, macroLimits, maxCookMinutes, input.stores ?? []);
     let week = makeWeek(schedule);
     if (retail && budget !== null) {
