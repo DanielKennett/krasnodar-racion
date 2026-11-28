@@ -323,7 +323,7 @@
       const verified = !cart.cold && !cart.mixedPrices && !cart.replace?.length &&
         matchesCheckout(cart.weekStart,cart.store,cart.items);
       if (verified) {
-        panel.append(checkoutLink(),node('p','note','Собрано в Пятёрочке · 2 772,20 ₽ с доставкой и сбором. Проверено 28 ноября. Открывай под тем же Яндекс ID.'));
+        panel.append(checkoutLink(),node('p','note','Пятёрочка · при проверке 28 ноября получилось 2 772,20–2 782,20 ₽ с доставкой и сбором. Открывай под тем же Яндекс ID.'));
       } else {
         panel.append(node('p','note','Эти товары можно добавить в Яндекс Еде по карточкам.'));
         if (cart.weekStart === verifiedWeek)

@@ -100,7 +100,7 @@
   function unpack(hash,date) {
     if (hash.length > 100000) throw Error();
     const data = JSON.parse(decodeURIComponent(hash.slice(6)));
-    if (!Array.isArray(data) || !(data.length === 6 && data[0] === 1 || data.length === 7 && data[0] === 2) ||
+    if (!Array.isArray(data) || !(data.length === 6 && data[0] === 1 || data.length === 7 && data[0] === 2 || data.length === 8 && data[0] === 3) ||
         !['original','varied','cold'].includes(data[1]) || !Array.isArray(data[2]) || data[2].length > 28) throw Error();
     const week = model.create(data[1]);
     for (const pair of data[2]) {
@@ -109,10 +109,11 @@
       week.slots[Math.floor(pair[0]/4)][pair[0]%4] = pair[1];
     }
     week.adjustments = data[3];
+    if (data[0] === 3) week.feesKop = data[7];
     const validated = checked(week);
     if (!validated) throw Error();
-    const previous = data[0] === 2 ? checkedHistory(data[6],date) : null;
-    if (data[0] === 2 && !previous) throw Error();
+    const previous = data[0] >= 2 ? checkedHistory(data[6],date) : null;
+    if ((data[0] === 2 || data[0] === 3 && data[6] !== null) && !previous) throw Error();
     return {week:validated,day:dayOrFirst(data[4]),tab:tabOrMenu(data[5]),...(previous && {previous})};
   }
   function render(requestedId) {
@@ -161,7 +162,8 @@
       async share() {
         const url = urlFor(active.date);
         const parts = [...packed(active.week),active.day,active.tab];
-        if (active.previous) { parts[0] = 2; parts.push(active.previous); }
+        if (active.week.feesKop !== undefined) { parts[0] = 3; parts.push(active.previous || null,active.week.feesKop); }
+        else if (active.previous) { parts[0] = 2; parts.push(active.previous); }
         url.hash = 'plan=' + encodeURIComponent(JSON.stringify(parts));
         let copied = false;
         try { await navigator.clipboard.writeText(url.href); copied = true; } catch { /* View also offers selectable URL. */ }
@@ -308,11 +310,12 @@
     const fromCheckout = date === window.DeliveryHandoff.verifiedWeek && url.searchParams.get('basket') === '5ka' && !url.hash;
     if (fromCheckout || url.hash.startsWith('#plan=')) {
       try {
-        const snapshot = fromCheckout ? {week:model.create('original'),day:0,tab:'menu'} : unpack(url.hash,date);
+        const snapshot = fromCheckout ? {week:{...model.create('original'),feesKop:12800},day:0,tab:'menu'} : unpack(url.hash,date);
         const sharedWeek = packed(snapshot.week);
-        const key = JSON.stringify(snapshot.previous ? [sharedWeek,snapshot.previous] : sharedWeek);
+        const key = JSON.stringify(snapshot.week.feesKop !== undefined ? [sharedWeek,snapshot.previous || null,snapshot.week.feesKop] :
+          snapshot.previous ? [sharedWeek,snapshot.previous] : sharedWeek);
         const sameHistory = !local?.previous || !snapshot.previous || JSON.stringify(local.previous) === JSON.stringify(snapshot.previous);
-        if (!local || sameHistory && JSON.stringify(packed(local.week)) === JSON.stringify(sharedWeek)) {
+        if (!local || sameHistory && local.week.feesKop === snapshot.week.feesKop && JSON.stringify(packed(local.week)) === JSON.stringify(sharedWeek)) {
           Object.assign(active, snapshot, {imported:key});
         } else if (fromCheckout || local.imported !== key) {
           imports = {key,snapshot};

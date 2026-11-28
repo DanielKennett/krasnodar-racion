@@ -130,6 +130,10 @@
     if (!record(raw) || raw.v !== 1 || !validBase(raw.base) || !record(raw.adjustments) ||
         !Array.isArray(raw.slots) || raw.slots.length !== 7) return null;
     const state = {v:1, base:raw.base, slots:[], adjustments:{}};
+    if (raw.feesKop !== undefined) {
+      if (!Number.isSafeInteger(raw.feesKop) || raw.feesKop < 0 || raw.feesKop > budgetKop) return null;
+      state.feesKop = raw.feesKop;
+    }
     for (let day = 0; day < 7; day++) {
       const ids = raw.slots[day];
       if (!Array.isArray(ids) || ids.length !== slots.length) return null;
@@ -170,7 +174,7 @@
     for (const [id, amount] of Object.entries(grams)) totals[id] = exact((totals[id] || 0) + amount);
   }
 
-  function makeBasket(totals) {
+  function makeBasket(totals, feesKop = food.feesKop) {
     const lines = [];
     for (const [id, p] of Object.entries(products)) {
       const grams = totals[id];
@@ -180,7 +184,7 @@
         edibleLeftGrams:exact(boughtGrams * p.yieldRate - grams), costKop:price(id, grams), estimated:!!p.estimated});
     }
     const subtotalKop = lines.reduce((sum, line) => sum + line.costKop, 0);
-    return {lines, subtotalKop, feesKop:food.feesKop, totalKop:subtotalKop + food.feesKop};
+    return {lines, subtotalKop, feesKop, totalKop:subtotalKop + feesKop};
   }
 
   const decimal = n => n.toLocaleString('ru-RU', {maximumFractionDigits:3});
@@ -209,7 +213,7 @@
       }
       days.push({meals, nutrients});
     });
-    const basket = makeBasket(totals);
+    const basket = makeBasket(totals,state.feesKop);
     if (basket.totalKop > budgetKop) reasons.push('Корзина со сборами стоит ' + decimal(basket.totalKop / 100) +
       ' ₽. До лимита 2 800 ₽ нужно убрать ' + decimal((basket.totalKop - budgetKop) / 100) + ' ₽.');
     return {ok:!reasons.length, reason:reasons.join(' '), days, basket, prep};

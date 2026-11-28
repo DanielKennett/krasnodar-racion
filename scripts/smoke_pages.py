@@ -66,7 +66,13 @@ def check_yandex_handoff(browser, base):
         expect(direct).to_have_attribute("href","https://eda.yandex.ru/checkout?placeSlug=pyatyorochka_wzrvb")
         page.locator('[data-focus="tab-cart"]').click()
         expect(direct).to_be_visible()
-        expect(page.locator(".rw-delivery")).to_contain_text("2 772,20 ₽")
+        expect(page.locator(".rw-delivery")).to_contain_text("2 772,20–2 782,20 ₽")
+        expect(page.locator('[data-focus="budget"]')).to_contain_text("2 782,20")
+        assert page.evaluate("""() => {
+            const state = JSON.parse(localStorage.getItem('kuban-receipt-week-v1:2026-12-05')).week;
+            const result = ReceiptWeekModel.evaluate(state);
+            return state.feesKop === 12800 && result.ok && result.basket.totalKop === 278220;
+        }""")
         assert page.evaluate("""() => {
             const rows = ReceiptWeekModel.evaluate(ReceiptWeekModel.create('original')).basket.lines.map(l => [l.name,l.boughtGrams]);
             const matches = DeliveryHandoff.matchesCheckout;

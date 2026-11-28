@@ -28,6 +28,20 @@ test('a similar lunch can be found in the cold rotation without shrinking anothe
   assert.ok(viable);
 });
 
+test('the assembled week retains its checkout fees when saved and balanced', () => {
+  const state = {...model().create('original'),feesKop:12800};
+  const result = model().evaluate(state);
+  assert.equal(result.basket.totalKop,278220);
+  assert.deepEqual(model().restore(state),state);
+  const ids = Object.keys(food().recipes).filter(id=>id !== state.slots[0][1] && food().recipes[id].slot === 'lunch');
+  const next = ids.map(id=>model().preview(state,0,1,id,{matchPortion:true})).find(trial=>trial.ok);
+  assert.ok(next);
+  assert.equal(next.state.feesKop,12800);
+  assert.equal(next.week.basket.feesKop,12800);
+  checkLimits(next.week);
+  assert.equal(model().evaluate({...state,feesKop:16000}).ok,false);
+});
+
 test('the two-pack offer applies to the cart only after a second chocolate bar is required', () => {
   const state = model().create('varied');
   const chocolate = week => week.basket.lines.find(line => line.id === 'chocolate');
