@@ -253,5 +253,5 @@
     }
     actions.onQuote?.(basket);
   }
-  window.RetailBasket = {render,exportText,estimatedTotal,budgetText,pendingStock};
+  window.RetailBasket = {render,exportText,units,estimatedTotal,budgetText,pendingStock};
 })();

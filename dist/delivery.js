@@ -13,6 +13,7 @@
   };
   const selectedServices = new WeakMap();
   const formatter = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
+  const magnitInEda = 'https://eda.yandex.ru/retail/magnit_celevaya';
 
   function node(tag, className, text) {
     const el = document.createElement(tag);
@@ -62,6 +63,30 @@
       }
     });
   }
+  function magnitSearch(basket) {
+    const details = node('details', 'delivery-order');
+    details.append(node('summary', '', 'Найти товары в Яндекс Еде'),
+      node('p', 'fine', 'Выбери товар, чтобы проверить цену и наличие по адресу доставки. Здесь указаны цены выбранного «Магнита».'));
+    const items = node('ul', 'delivery-products');
+    function add(name, quantity) {
+      const url = new URL(magnitInEda);
+      url.searchParams.set('query', name);
+      const link = openLink(url.href, name);
+      link.className = 'retail-link';
+      const row = node('li');
+      row.append(link, node('span', 'fine', quantity));
+      items.append(row);
+    }
+    for (const line of basket.lines) {
+      const total = (line.sumKop / 100).toLocaleString('ru-RU', {style:'currency',currency:'RUB'});
+      add(line.product.name, window.RetailBasket.units(line) + ' = ' + total);
+    }
+    for (const row of basket.missing.filter(row => !row.unavailable)) {
+      add(row.name, [row.grams ? formatter.format(row.grams) + ' г' : '', 'Цена требует проверки'].filter(Boolean).join(' · '));
+    }
+    details.append(items);
+    return details;
+  }
   function yandexHandoff(panel, state, data, basket, list, key) {
     const lavka = key === 'lavka';
     const service = lavka ? 'Яндекс Лавке' : 'Яндекс Еде';
@@ -80,7 +105,7 @@
       const partial = basket.totalKop == null || window.RetailBasket.pendingStock(basket);
       const sum = ((basket.totalKop ?? basket.subtotalKop)/100).toLocaleString('ru-RU',
         {style:'currency',currency:'RUB'});
-      panel.append(node('p','delivery-estimate',(partial ? 'По известным ценам ' : 'По ценам ') + (shop || 'магазина') + ' · ' + sum));
+      panel.append(node('p','delivery-estimate',(shop || 'Магазин') + (partial ? ' · по известным ценам ' : ' · ') + sum));
     }
     const chat = lavka ? services.lavka.url : 'https://alice.yandex.ru/';
     const direct = new URL(chat);
@@ -113,8 +138,11 @@
     if (fitsLink) details.append(copy);
     else {details.open=true; actions.append(copy);}
     actions.append(launch);
-    if (!lavka) actions.append(openLink(services.eda.url,'Открыть каталог Яндекс Еды'));
+    const magnit = !lavka && data?.store === 'magnit';
+    if (!lavka) actions.append(magnit ? openLink(magnitInEda,'Открыть Магнит в Яндекс Еде') :
+      openLink(services.eda.url,'Открыть каталог Яндекс Еды'));
     panel.append(actions,status,details);
+    if (magnit && basket) panel.append(magnitSearch(basket));
   }
   function handoff(panel, shopping, key, state, data, basket) {
     const service = services[key];

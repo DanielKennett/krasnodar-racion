@@ -109,6 +109,9 @@ summary:focus-visible, #recipe-catalog :focus-visible, .time-choice input:focus-
 .delivery-estimate { margin: 6px 0; font-weight: 650; }
 .delivery-order { margin-top: 10px; }
 .delivery-order summary { color: var(--accent); cursor: pointer; font-size: 14px; }
+.delivery-products { list-style: none; margin: 0; padding: 0; }
+.delivery-products li { display: grid; gap: 3px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.delivery-products a { color: var(--accent); width: fit-content; max-width: 100%; }
 #actions {
   position: static; transform: none; width: 100%; padding: 20px 0 0;
   background: transparent;
