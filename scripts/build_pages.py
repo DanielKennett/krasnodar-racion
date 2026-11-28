@@ -1,8 +1,10 @@
 """Build self-contained GitHub Pages files from the frontend and public store data."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import sys
 
@@ -32,6 +34,13 @@ def build(target):
             shutil.copyfile(src, dst)
 
     html = (frontend / "index.html").read_text(encoding="utf-8")
+    # A returning phone may still cache the previous JavaScript and styles after a deployment.
+    def version_asset(match):
+        attribute, asset = match.groups()
+        digest = hashlib.sha256((target / asset).read_bytes()).hexdigest()[:12]
+        return f'{attribute}="{asset}?v={digest}"'
+
+    html = re.sub(r'\b(src|href)="([\w./-]+\.(?:js|css))"', version_asset, html)
     html = html.replace("<html ", '<html data-hosting="static" ', 1)
     if 'data-hosting="static"' not in html or "<head>" not in html:
         raise ValueError("Missing HTML document root or head.")
