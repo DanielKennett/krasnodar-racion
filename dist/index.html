@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#fbf7f0" />
+    <meta
+      name="description"
+      content="Собери недельное меню для Краснодара с учётом бюджета, калорий и БЖУ и перенеси продукты в доставку."
+    />
+    <title>Рацион Кубани — меню на неделю</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="assets/fonts.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="recipe-browser.css" />
+    <link rel="stylesheet" href="ready-food.css" />
+    <link rel="stylesheet" href="stock-watch.css" />
+    <script defer src="stores.js"></script>
+    <script defer src="recipe-library.js"></script>
+    <script defer src="pantry-recipes.js"></script>
+    <script defer src="menu.js"></script>
+    <script defer src="food-photos.js"></script>
+    <script defer src="quiz-state.js"></script>
+    <script defer src="retail-shop.js"></script>
+    <script defer src="pantry-ledger.js"></script>
+    <script defer src="pantry-view.js"></script>
+    <script defer src="stock-watch.js"></script>
+    <script defer src="meal-swap.js"></script>
+    <script defer src="store-treats.js"></script>
+    <script defer src="protein-repair.js"></script>
+    <script defer src="protein-balance.js"></script>
+    <script defer src="recipe-browser.js"></script>
+    <script defer src="ready-food.js"></script>
+    <script defer src="household.js"></script>
+    <script defer src="preferences.js"></script>
+    <script defer src="indulgences.js"></script>
+    <script defer src="vkusvill-products.js"></script>
+    <script defer src="vkusvill-cart.js"></script>
+    <script defer src="delivery.js"></script>
+    <script defer src="retail-basket.js"></script>
+    <script defer src="result.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="shell" id="app">
+      <header>
+        <div class="topline">
+          <button id="back" type="button" aria-label="Назад" hidden>
+            <span class="chevron"></span>
+          </button>
+          <div class="brand">Рацион Кубани</div>
+        </div>
+        <nav class="food-navigation" aria-label="Каталоги еды">
+          <button class="catalog-entry" id="open-catalog" type="button" aria-haspopup="dialog" aria-controls="recipe-catalog">
+            Каталог рецептов
+          </button>
+          <button class="catalog-entry" type="button" data-open-ready aria-haspopup="dialog" aria-controls="ready-food">Готовая еда</button>
+        </nav>
+        <div id="progress"></div>
+      </header>
+      <main id="screen"></main>
+      <footer id="actions" hidden></footer>
+    </div>
+    <dialog id="recipe-catalog" aria-labelledby="catalog-title">
+      <header class="catalog-heading">
+        <h2 id="catalog-title" tabindex="-1" autofocus>Каталог рецептов</h2>
+        <button type="button" class="catalog-close" aria-label="Закрыть каталог">×</button>
+      </header>
+      <div class="catalog-scroll">
+        <button type="button" class="ready-catalog-link" data-open-ready aria-haspopup="dialog" aria-controls="ready-food">Готовая еда из магазина →</button>
+        <div class="catalog-controls" role="search" aria-label="Поиск и фильтры рецептов">
+          <label class="catalog-search">
+            <span>Поиск по названию или продукту</span>
+            <input type="search" id="catalog-query" placeholder="Например, курица или свёкла" autocomplete="off" />
+          </label>
+          <div class="catalog-selects">
+            <label><span id="catalog-meal-label">Приём пищи</span><select id="catalog-meal" aria-labelledby="catalog-meal-label">
+              <option value="">Любой</option><option value="breakfast">Завтрак</option><option value="lunch">Обед</option><option value="dinner">Ужин</option><option value="snack">Перекус</option>
+            </select></label>
+            <label><span id="catalog-time-label">Время до подачи</span><select id="catalog-time" aria-labelledby="catalog-time-label">
+              <option value="">Любое</option><option value="15">До 15 мин</option><option value="30">До 30 мин</option><option value="45">До 45 мин</option><option value="60">До 1 часа</option><option value="long">Больше часа</option>
+            </select></label>
+            <label><span id="catalog-diet-label">Тип питания</span><select id="catalog-diet" aria-labelledby="catalog-diet-label">
+              <option value="">Любой</option><option value="fish">Пескетарианский</option><option value="vegetarian">Вегетарианский</option><option value="vegan">Веганский</option>
+            </select></label>
+            <label><span id="catalog-category-label">Категория</span><select id="catalog-category" aria-labelledby="catalog-category-label">
+              <option value="">Все категории</option>
+            </select></label>
+          </div>
+          <div class="catalog-checks">
+            <label class="catalog-grill"><input type="checkbox" id="catalog-grill" />Для электрогриля</label>
+            <label class="catalog-check"><input type="checkbox" id="catalog-minimal" />Минимум готовки</label>
+            <div class="catalog-exclusions" hidden>
+              <label class="catalog-check"><input type="checkbox" id="catalog-exclusions" aria-describedby="catalog-exclusion-names" />Учесть мои исключения</label>
+              <span id="catalog-exclusion-names"></span>
+            </div>
+          </div>
+        </div>
+        <div class="catalog-results-head">
+          <p id="catalog-count" role="status" aria-live="polite" aria-atomic="true"></p>
+          <button type="button" id="catalog-reset" hidden>Сбросить фильтры</button>
+        </div>
+        <div id="catalog-list"></div>
+        <button type="button" class="secondary catalog-more" id="catalog-more" hidden>Показать ещё</button>
+        <a class="credit" href="assets/food/credits.html" target="_blank" rel="noopener">Авторы фотографий</a>
+      </div>
+    </dialog>
+    <dialog id="ready-food" aria-labelledby="ready-title">
+      <header class="catalog-heading">
+        <h2 id="ready-title" tabindex="-1" autofocus>Готовая еда</h2>
+        <button class="catalog-close" type="button" data-ready-close aria-label="Закрыть готовую еду">×</button>
+      </header>
+      <div class="ready-scroll">
+        <p class="ready-branch" id="ready-branch"></p>
+        <div id="ready-tools" hidden>
+          <label class="field-label" for="ready-query">Найти готовое блюдо</label>
+          <input id="ready-query" class="text-field" type="search" placeholder="Например, салат крабовый с огурцом" autocomplete="off">
+          <div class="ready-filters">
+            <button type="button" class="ready-example">Крабовый с огурцом</button>
+            <label><input type="checkbox" id="ready-favorites"> Только избранное</label>
+          </div>
+        </div>
+        <div id="ready-origin"></div>
+        <p id="ready-status" role="status" aria-live="polite"></p>
+        <div id="ready-list"></div>
+        <div id="ready-links"></div>
+      </div>
+    </dialog>
+    <noscript>Для подбора меню включи JavaScript в браузере.</noscript>
+  </body>
+</html>

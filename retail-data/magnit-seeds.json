@@ -1,0 +1,420 @@
+[
+  {
+    "ingredientId": "carrot",
+    "path": "/product/9072651201-morkov"
+  },
+  {
+    "ingredientId": "spratsTomato",
+    "path": "/product/1000237197-kilka_obzharennaya_znak_kachestva_v_tomatnom_souse_240g"
+  },
+  {
+    "ingredientId": "tomato",
+    "path": "/product/3412070012-tomaty"
+  },
+  {
+    "ingredientId": "pepper",
+    "path": "/product/1444282020-perets_krasnyy"
+  },
+  {
+    "ingredientId": "cucumber",
+    "path": "/product/1000227406-ogurtsy_korotkoplodnye_teplichnye_450g"
+  },
+  {
+    "ingredientId": "potato",
+    "path": "/product/9072651210-kartofel_1kg"
+  },
+  {
+    "ingredientId": "cabbage",
+    "path": "/product/9072651205-kapusta_belokochannaya_1kg"
+  },
+  {
+    "ingredientId": "onion",
+    "path": "/product/9072651204-luk_repchatyy"
+  },
+  {
+    "ingredientId": "carrot",
+    "path": "/product/1445100176-morkov_mytaya_fasovannaya_1upak"
+  },
+  {
+    "ingredientId": "beet",
+    "path": "/product/3412070011-svekla"
+  },
+  {
+    "ingredientId": "zucchini",
+    "path": "/product/3412080003-kabachki"
+  },
+  {
+    "ingredientId": "eggplant",
+    "path": "/product/3412100008-baklazhany"
+  },
+  {
+    "ingredientId": "pumpkin",
+    "path": "/product/9072651208-tykva_batternat_1kg"
+  },
+  {
+    "ingredientId": "dill",
+    "path": "/product/3412080023-ukrop_50g"
+  },
+  {
+    "ingredientId": "parsley",
+    "path": "/product/1000198549-petrushka-m-svezhest-100g"
+  },
+  {
+    "ingredientId": "garlic",
+    "path": "/product/3062160105-chesnok_3sht"
+  },
+  {
+    "ingredientId": "greenBean",
+    "path": "/product/9009072909-fasol_zelenaya_4_sezona_400g"
+  },
+  {
+    "ingredientId": "apple",
+    "path": "/product/2400023187-yabloki_gala"
+  },
+  {
+    "ingredientId": "pear",
+    "path": "/product/3414400029-grushi_konferentsiya"
+  },
+  {
+    "ingredientId": "banana",
+    "path": "/product/9072651501-banany"
+  },
+  {
+    "ingredientId": "lemon",
+    "path": "/product/9072651504-limony"
+  },
+  {
+    "ingredientId": "raisin",
+    "path": "/product/3385770002-dary_prirody_izyum_vinograd_sush_150g"
+  },
+  {
+    "ingredientId": "oat",
+    "path": "/product/1000146531-tsar_khlopya_ovsyanye_gerkules_400g_briket_soyuzpishcheprom_20"
+  },
+  {
+    "ingredientId": "buckwheat",
+    "path": "/product/3152910002-krupa_grechnevaya_1_sort_fasovannaya_800g"
+  },
+  {
+    "ingredientId": "rice",
+    "path": "/product/1000303412-magnit_ris_shlifovanyy_kruglozernyy_1sort_900g_p_up_6"
+  },
+  {
+    "ingredientId": "millet",
+    "path": "/product/3139480009-krupa_psheno_1s_fas_800g_6"
+  },
+  {
+    "ingredientId": "bulgur",
+    "path": "/product/1000252272-krupa_mistral_krupa_pshenichnaya_bulgur_11605_krupa_pshenichnaya_bulgur_500g_polietilenovaya_upakovk"
+  },
+  {
+    "ingredientId": "bread",
+    "path": "/product/1391400234-baton_nareznoy_narez_0_38kg_p_up_ayutinskiy_khleb"
+  },
+  {
+    "ingredientId": "pasta",
+    "path": "/product/1000175566-makarony_barilla_spirali_girandole_450g"
+  },
+  {
+    "ingredientId": "lentil",
+    "path": "/product/1342500003-chechevitsa_krasnaya_mistral_kolotaya_persidskaya_450g"
+  },
+  {
+    "ingredientId": "splitpea",
+    "path": "/product/3139480010-krupa_gorokh_fas_800g_6"
+  },
+  {
+    "ingredientId": "bean",
+    "path": "/product/1000189503-fasol_krasnaya_semeynye_sekrety_400g",
+    "unknownYield": true,
+    "measureNote": "Масса съедобной части без заливки не подтверждена для этой упаковки."
+  },
+  {
+    "ingredientId": "chickpea",
+    "path": "/product/8000013399-green_ribbon_nut_400g_zh_b_s_kl",
+    "unknownYield": true,
+    "measureNote": "Масса съедобной части без заливки не подтверждена для этой упаковки."
+  },
+  {
+    "ingredientId": "milk",
+    "path": "/product/1820810414-korovka_iz_korenovki_moloko_past_0_9l_f_p_kmkk_12"
+  },
+  {
+    "ingredientId": "curd",
+    "path": "/product/1899911997-tvorog_kubanskiy_molochnik_5_180g"
+  },
+  {
+    "path": "/product/1000509084-belovezhskie_syry_syr_belaya_feta_40_250g_pl_kon",
+    "category": "Сыры"
+  },
+  {
+    "ingredientId": "cheese",
+    "path": "/product/1000251488-syr_adygeyskiy_45_300g_t_up_adygeyskiy_mk_4"
+  },
+  {
+    "ingredientId": "egg",
+    "path": "/product/1000246228-leto_yaytsa_kurinoe_kategoriya_pervaya_10_0_65_kg_kartonnaya_upakovka_ooo_belyanka_16",
+    "unknownYield": true,
+    "measureNote": "Масса съедобной части без скорлупы не подтверждена для этой упаковки."
+  },
+  {
+    "ingredientId": "chicken",
+    "path": "/product/1000329800-tm_petelinka_file_maloe_450g_plastikovyy_konteyner_zao_mosselprom_5"
+  },
+  {
+    "ingredientId": "turkey",
+    "path": "/product/1000261026-indilayt_file_grudki_indeyki_okhl500g_lotok_penzamolinvest_4"
+  },
+  {
+    "ingredientId": "beef",
+    "path": "/product/1000301762-steyk_miratorg_black_angus_tender_mramornaya_govyadina_260g"
+  },
+  {
+    "ingredientId": "pollock",
+    "path": "/product/1000200904-file_mintaya_s_m_400g_v_u_6"
+  },
+  {
+    "ingredientId": "oil",
+    "path": "/product/2400010295-maslo_podsolnechnoe_sloboda_rafinirovannoe_1l",
+    "edibleGrams": 920,
+    "measureNote": "Масса нетто бутылки 1 л по испытаниям Роскачества.",
+    "measureSource": "https://rskrf.ru/goods/maslo-podsolnechnoe-rafinirovannoe-dezodorirovannoe-vysshiy-sort-sloboda-vymorozhennoe/"
+  },
+  {
+    "ingredientId": "seeds",
+    "path": "/product/1000233680-krutoy_oker_semechki_yadra_podsoln_zhar50g_pl_st_sistema_27"
+  },
+  {
+    "ingredientId": "walnut",
+    "path": "/product/1000484953-orekh_gretskiy_ochishchennyy_v"
+  },
+  {
+    "ingredientId": "olives",
+    "path": "/product/1000293448-olivki_zelenye_moya_tsena_bez_kosti_280g",
+    "unknownYield": true,
+    "measureNote": "Масса съедобной части без заливки не подтверждена для этой упаковки."
+  },
+  {
+    "ingredientId": "honey",
+    "path": "/product/1000562586-ivanova_paseka_myed_gornyy_250g_st_ban"
+  },
+  {
+    "ingredientId": "tunaTin",
+    "path": "/product/1000279455-file_tuntsa_maguro_naturalnoe_170g",
+    "edibleGrams": 95,
+    "measureNote": "Масса рыбы без жидкости по этикетке производителя.",
+    "measureSource": "https://maguro-tuna.ru/production/file-kusochki-zheltoperogo-tuntsa-naturalnye/"
+  },
+  {
+    "ingredientId": "cookedBeet",
+    "path": "/product/1000164859-svekla_otvarnaya_solomkoy_500g"
+  },
+  {
+    "ingredientId": "cookedPotato",
+    "path": "/product/1000164855-kartofel_otvarnoy_v_vakuume_500g"
+  },
+  {
+    "ingredientId": "flatbread",
+    "path": "/product/1000048834-lavash_armyanskiy_tonkiy_300g_p_up_lavina"
+  },
+  {
+    "path": "/product/1000389164-ot_ilinoy_syrniki_po_domashnemu_260g",
+    "category": "Замороженные блюда"
+  },
+  {
+    "ingredientId": "oatcookie",
+    "path": "/product/1600000297-pechene_posidelkino_ovsyanoe_klassicheskoe_320g",
+    "brand": "Посиделкино",
+    "snackKind": "cookies",
+    "category": "Сладости"
+  },
+  {
+    "ingredientId": "iceCream",
+    "path": "/product/1000048703-korovka_iz_korenovki_mor_plomb_vaf_st_kr_bryul_100g_kormk_30",
+    "brand": "Коровка из Кореновки",
+    "snackKind": "icecream",
+    "category": "Сладости"
+  },
+  {
+    "ingredientId": "saltChips",
+    "path": "/product/1000202167-chipsy_lorenz_naturals_klassicheskie_s_solyu_100g",
+    "brand": "Naturals",
+    "snackKind": "salty",
+    "category": "Снеки"
+  },
+  {
+    "ingredientId": "salmon",
+    "path": "/product/1000421281-polar_file_gorbushi_portsionnoe_zam_400g"
+  },
+  {
+    "ingredientId": "hummusReady",
+    "path": "/product/1000553871-casa_kubana_khumus_klassicheskiy_90g_st_ban"
+  },
+  {
+    "ingredientId": "chocolate",
+    "path": "/product/1559800002-shokolad_lindt_excellence_gorkiy_85_100g",
+    "brand": "Lindt",
+    "snackKind": "chocolate",
+    "category": "Сладости"
+  },
+  {
+    "ingredientId": "readyPilaf",
+    "path": "/product/1000550604-plov_s_kuritsey_ms_kulinariya"
+  },
+  {
+    "ingredientId": "readyChicken",
+    "path": "/product/8000058414-remit_file_kurinoe_s_provanskimi_travami_v_u"
+  },
+  {
+    "path": "/product/8000144367-zozhno_neslozhno_zalivnoe_iz_kuritsy_i_indeyki_300g",
+    "category": "Готовая еда"
+  },
+  {
+    "path": "/product/1000460365-lyulya_kebab_s_kartofelnym_pyure_0_3kg_kont_safonov",
+    "category": "Готовая еда"
+  },
+  {
+    "path": "/product/1000573618-vkusnye_traditsii_kuritsa_s_lapshoy_0_3kg_pl_kon_safonov",
+    "category": "Готовая еда"
+  },
+  {
+    "path": "/product/8000078767-prosushi_onigiri_s_krabovymi_palochkami_i_sous_spaysi_100g",
+    "category": "Готовая еда"
+  },
+  {
+    "path": "/product/8000102283-m_kukhnya_onigiri_s_krevetkoy_i_vasabi_100g_lotok_optprodukt",
+    "category": "Готовая еда"
+  },
+  {
+    "path": "/product/8000108211-maguro_file_tuntsa_s_kuskusom_i_bobami_230g",
+    "category": "Готовая еда"
+  },
+  {
+    "path": "/product/8000132885-cook_chart_oladushek_kur_bulg_ovoshch_210g_pl_kon_yunion_fud_yug_",
+    "category": "Готовая еда"
+  },
+  {
+    "path": "/product/1000428859-vkusnye_traditsii_sendvich_s_vetchinoy_0_13kg_p_k_ip_safonov",
+    "category": "Готовая еда"
+  },
+  {
+    "path": "/product/8000073063-m_kukhnya_sendvich_s_tuntsom_konser_145g_yunion_fud_yug",
+    "category": "Готовая еда"
+  },
+  {
+    "path": "/product/2199910011-glavsup_gorokhovyy_s_kopchen_0_25g_k_up_kafe_in_kafe_int_12",
+    "category": "Готовая еда"
+  },
+  {
+    "path": "/product/1000297798-baklazhany_po_koreyski_200g_plastikovaya_banka_6",
+    "category": "Готовая еда"
+  },
+  {
+    "path": "/product/1000486065-kimchi_200g_pl_ban",
+    "category": "Готовая еда"
+  },
+  {
+    "path": "/product/1000310526-salat_salat_krabovyy_s_ogurtsom_ms_1kg_v_ne_upakovan_sp_gm",
+    "category": "Готовая еда"
+  },
+  {
+    "ingredientId": "chicken",
+    "path": "/product/1000233462-file_tsb_okhl_lotok_1_kg_v_lotok_ooo_soyuzptitseprom_5"
+  },
+  {
+    "ingredientId": "chicken",
+    "path": "/product/1921259012-file-grudki-petelinka-bez-kozhi"
+  },
+  {
+    "ingredientId": "readySyrniki",
+    "path": "/product/8000074445-molochnaya_legenda_syrniki_zharenye_220g_lotok"
+  },
+  {
+    "ingredientId": "readyPilaf",
+    "path": "/product/8000080201-m_kukhnya_plov_s_kuritsey_500g_pl_kon_yunion_fud_yug"
+  },
+  {
+    "ingredientId": "feta",
+    "path": "/product/1000313498-fetaksa_syr_rassolnyy_45_200g_plastikovaya_vanna_khokhland_russland_ooo_9",
+    "edibleGrams": 200,
+    "measureNote": "В упаковке 250 г с рассолом, сыра 200 г по маркировке Фетакса.",
+    "measureSource": "https://images-foodtech.magnit.ru/aLdh336pWVYryH9VeFoHLNBOk-ORp7jw0oGejGzaaRA/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/705/7054b7e19eda5c3d8f61aaf0138a9df0/e05324c4529ddfb9f095b8f1adb81174.jpeg@webp"
+  },
+  {
+    "ingredientId": "pollock",
+    "path": "/product/1000076535-file_mintaya_zamorozhennoe"
+  },
+  {
+    "ingredientId": "pollock",
+    "path": "/product/1000239562-mintay_file_b_kozh_s_m_600g_poli_up_6"
+  },
+  {
+    "ingredientId": "pollock",
+    "path": "/product/1000574325-borealis_mintay_file_blochnoe_s_m_300g_v_u"
+  },
+  {
+    "ingredientId": "oat",
+    "path": "/product/3284010204-moya_tsena_krupa_gerkules_fas_400g_6"
+  },
+  {
+    "ingredientId": "curd",
+    "path": "/product/1000306424-savushkin_tvorog_rassypchatyy_zhirnyy_rassypchatyy_5_700_g_stabilo_beg_6"
+  },
+  {
+    "ingredientId": "bean",
+    "path": "/product/3060830554-bonduelle_fasol_krasnaya_425ml_bondyuel_12",
+    "edibleGrams": 240,
+    "measureNote": "Банка 400 г, 240 г фасоли без заливки по маркировке Бондюэль.",
+    "measureSource": "https://vkusvill.ru/goods/fasol-bondyuel-krasnaya-400-g-40581/"
+  },
+  {
+    "ingredientId": "lentil",
+    "path": "/product/1000567452-premiere_of_taste_chechevitsa_krasnaya_kolot_0_45kg_p_up"
+  },
+  {
+    "ingredientId": "pasta",
+    "path": "/product/1000299642-gusto_di_roma_fusilli_spirali_iz_tvyerdykh_sortov_450_g"
+  },
+  {
+    "path": "/product/1000085322-shokoladnyy_batonchik_snickers_50_5g",
+    "category": "Сладости",
+    "brand": "Snickers",
+    "snackKind": "chocolate"
+  },
+  {
+    "path": "/product/1000378229-snickers_shokoladnyy_batonchik_10227820_80g_floupak_rossiya_mars_32_128",
+    "category": "Сладости",
+    "brand": "Snickers",
+    "snackKind": "chocolate"
+  },
+  {
+    "path": "/product/1635300020-shokoladnyy_batonchik_twix_ekstra_82g",
+    "category": "Сладости",
+    "brand": "Twix",
+    "snackKind": "chocolate"
+  },
+  {
+    "path": "/product/3071090601-batonchik_mars_50g",
+    "category": "Сладости",
+    "brand": "Mars",
+    "snackKind": "chocolate"
+  },
+  {
+    "path": "/product/1635300004-batonchik_bounty_55g",
+    "category": "Сладости",
+    "brand": "Bounty",
+    "snackKind": "chocolate"
+  },
+  {
+    "path": "/product/3113530008-batonchik_milkyway_26g",
+    "category": "Сладости",
+    "brand": "Milky Way",
+    "snackKind": "chocolate"
+  },
+  {
+    "path": "/product/3071600001-batonchik_kinder_bueno_43g",
+    "category": "Сладости",
+    "brand": "Kinder",
+    "snackKind": "chocolate"
+  }
+]

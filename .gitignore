@@ -1,0 +1,7 @@
+.serena/
+__pycache__/
+*.py[cod]
+*.sqlite*
+.env*
+_site/
+retail-data/five-[A-Za-z0-9][A-Za-z0-9][A-Za-z0-9][A-Za-z0-9].json

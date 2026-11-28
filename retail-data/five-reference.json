@@ -1,0 +1,265 @@
+{
+  "referenceCheckedAt": "2026-11-28",
+  "branches": [
+    {
+      "id": "E427",
+      "label": "Пятёрочка · Московская, 122",
+      "address": "Краснодар, ул. Московская, 122",
+      "sourceUrl": "https://5ka.ru/media/documents/sunlightrules.pdf",
+      "operationNote": "Точка указана в перечне партнёра по выдаче заказов. Наличие товара и доставку проверяют по адресу в «Пятёрочке».",
+      "operationSourceUrl": "https://tk-kit.ru/clients/ekit-pvz"
+    },
+    {
+      "id": "34QE",
+      "label": "Пятёрочка · Московская, 130",
+      "address": "Краснодар, ул. Московская, 130",
+      "sourceUrl": "https://omsk.tk-kit.ru/clients/ekit-pvz"
+    },
+    {
+      "id": "J374",
+      "label": "Пятёрочка · Московская, 133",
+      "address": "Краснодар, ул. Московская, 133",
+      "sourceUrl": "https://5ka.ru/media/documents/sunlightrules.pdf",
+      "operationNote": "Адрес есть в перечне X5. В Яндекс Картах точка на Московской, 133 к1 отмечена закрытой. Проверьте магазин при выборе адреса в «Пятёрочке».",
+      "operationSourceUrl": "https://yandex.ru/maps/org/pyatyorochka/124963265176/"
+    },
+    {
+      "id": "Q098",
+      "label": "Пятёрочка · Российская, 65",
+      "address": "Краснодар, ул. Российская, 65",
+      "sourceUrl": "https://5ka.ru/media/documents/sunlight.pdf"
+    },
+    {
+      "id": "Q355",
+      "label": "Пятёрочка · Гаражная, 83",
+      "address": "Краснодар, ул. Гаражная, 83",
+      "sourceUrl": "https://5ka.ru/media/documents/sunlight.pdf"
+    },
+    {
+      "id": "Q379",
+      "label": "Пятёрочка · Казбекская, 1",
+      "address": "Краснодар, ул. Казбекская, 1",
+      "sourceUrl": "https://5ka.ru/media/documents/sunlight.pdf"
+    }
+  ],
+  "productHints": [
+    {
+      "id": "4191429",
+      "name": "Плов с курицей «Пятёрочка Кафе», 250 г",
+      "ingredientId": "readyPilaf",
+      "unit": "pack",
+      "gramsPerPack": 250,
+      "url": "https://5ka.ru/product/plov-s-kuritsey-pyatyorochka-kafe-250g--4191429/",
+      "category": "Готовая еда",
+      "kcal": 175,
+      "macros": {
+        "protein": 6.8,
+        "fat": 7.1,
+        "carbs": 20.7
+      }
+    },
+    {
+      "id": "4343537",
+      "name": "Сырники классические «Пятёрочка Кафе», 220 г",
+      "ingredientId": "readySyrniki",
+      "unit": "pack",
+      "gramsPerPack": 220,
+      "url": "https://5ka.ru/product/syrniki-klassicheskie-pyatyorochka-kafe-220g--4343537/",
+      "category": "Готовая еда",
+      "kcal": 242,
+      "macros": {"protein": 7.5, "fat": 16, "carbs": 17}
+    },
+    {
+      "id": "4469684",
+      "name": "Гречка по-купечески с курицей «Пятёрочка Кафе», 300 г",
+      "unit": "pack",
+      "gramsPerPack": 300,
+      "url": "https://5ka.ru/product/grechka-po-kupecheski-iz-myasa-kur-s-garnirom-okhl--4469684/",
+      "category": "Готовая еда",
+      "kcal": 200,
+      "macros": {"protein": 7.5, "fat": 10, "carbs": 20}
+    },
+    {
+      "id": "4471529",
+      "name": "Рассольник с курицей «Пятёрочка Кафе», 250 г",
+      "unit": "pack",
+      "gramsPerPack": 250,
+      "url": "https://5ka.ru/product/sup-rassolnik-s-kuritsey-pyatyorochka-kafe-250g--4471529/",
+      "category": "Готовая еда",
+      "kcal": 40,
+      "macros": {"protein": 2.5, "fat": 1.5, "carbs": 3.5}
+    },
+    {
+      "id": "4292794",
+      "name": "Суп куриный с домашней лапшой «Пятёрочка Кафе», 250 г",
+      "unit": "pack",
+      "gramsPerPack": 250,
+      "url": "https://5ka.ru/product/sup-kurinyy-s-domashney-lapshoy-pyatyorochka-kafe--4292794/",
+      "category": "Готовая еда",
+      "kcal": 90,
+      "macros": {"protein": 4, "fat": 5.5, "carbs": 6.5}
+    },
+    {
+      "id": "4452801",
+      "name": "Минтай жареный под маринадом «Пятёрочка Кафе», 250 г",
+      "unit": "pack",
+      "gramsPerPack": 250,
+      "url": "https://5ka.ru/product/mintay-zharenyy-pod-marinadom-pyatyorochka-kafe-25--4452801/",
+      "category": "Готовая еда",
+      "kcal": 135,
+      "macros": {"protein": 6.9, "fat": 5.8, "carbs": 13.9}
+    },
+    {
+      "id": "3628683",
+      "name": "Минтай Fish House, замороженное филе без кожи, 600 г",
+      "ingredientId": "pollock",
+      "unit": "pack",
+      "gramsPerPack": 600,
+      "url": "https://5ka.ru/product/mintay-fish-house-file-bez-kozhi-zamorozhennoe-600--3628683/",
+      "category": "Рыба",
+      "kcal": 74.8,
+      "macros": {"protein": 16.1, "fat": 2, "carbs": 0}
+    },
+    {
+      "id": "197",
+      "name": "Лук репчатый на вес",
+      "ingredientId": "onion",
+      "unit": "kg",
+      "url": "https://5ka.ru/product/luk-repchatyy--197/",
+      "category": "Овощи",
+      "kcal": 40,
+      "macros": {"protein": 1.1, "fat": 0.1, "carbs": 9}
+    },
+    {
+      "id": "198",
+      "name": "Капуста белокочанная на вес",
+      "ingredientId": "cabbage",
+      "unit": "kg",
+      "url": "https://5ka.ru/product/kapusta-belokochannaya--198/",
+      "category": "Овощи"
+    },
+    {
+      "id": "59403",
+      "name": "Картофель Leor варёный очищенный, 500 г",
+      "ingredientId": "cookedPotato",
+      "unit": "pack",
+      "gramsPerPack": 500,
+      "url": "https://5ka.ru/product/kartofel-leor-varenyy-ochishchennyy-500g--59403/",
+      "category": "Овощи"
+    },
+    {
+      "id": "2160069",
+      "name": "Филе грудки «Первая Свежесть», охлаждённое",
+      "ingredientId": "chicken",
+      "unit": "kg",
+      "url": "https://5ka.ru/product/file-grudki-pervaya-svezhest-kurinoe-okhlazhdennoe--2160069/",
+      "category": "Птица"
+    },
+    {
+      "id": "3628270",
+      "name": "Чечевица красная Агро-Альянс, 450 г",
+      "ingredientId": "lentil",
+      "unit": "pack",
+      "gramsPerPack": 450,
+      "url": "https://5ka.ru/product/chechevitsa-agro-alyans-krasnaya-450g--3628270/",
+      "category": "Крупы и бобовые"
+    },
+    {
+      "id": "3231277",
+      "name": "Рис круглозернистый шлифованный, 900 г",
+      "ingredientId": "rice",
+      "unit": "pack",
+      "gramsPerPack": 900,
+      "url": "https://5ka.ru/product/ris-kruglozernistyy-shlifovannyy-900g--3231277/",
+      "category": "Крупы и бобовые"
+    },
+    {
+      "id": "3231481",
+      "name": "Гречка ядрица, 900 г",
+      "ingredientId": "buckwheat",
+      "unit": "pack",
+      "gramsPerPack": 900,
+      "url": "https://5ka.ru/product/grechka-yadritsa-900g--3231481/",
+      "category": "Крупы и бобовые"
+    },
+    {
+      "id": "3398823",
+      "name": "Батончик Snickers с арахисом, карамелью и нугой, 50,5 г",
+      "brand": "Snickers",
+      "category": "Сладости",
+      "snackKind": "chocolate",
+      "unit": "pack",
+      "gramsPerPack": 50.5,
+      "kcal": 495,
+      "macros": {"protein": 7.6, "fat": 25.1, "carbs": 59},
+      "ingredientsText": "Арахис, молочный шоколад с какао-маслом и какао тёртым, молоком, лактозой, сывороткой, молочным жиром, соевым лецитином и ванилином. Используются сироп глюкозы из кукурузы и пшеницы, сахар, пальмовое масло, сухое обезжиренное молоко, яичный белок, соль и ванилин. Содержит глютен. Возможны следы миндаля и фундука.",
+      "url": "https://5ka.ru/product/batonchik-snickers-shokoladnyy-s-karamelyu-arakhis--3398823/"
+    },
+    {
+      "id": "4133363",
+      "name": "Батончик Snickers Super с арахисом, карамелью и нугой, 80 г",
+      "brand": "Snickers",
+      "category": "Сладости",
+      "snackKind": "chocolate",
+      "unit": "pack",
+      "gramsPerPack": 80,
+      "kcal": 499,
+      "macros": {"protein": 8, "fat": 25.4, "carbs": 58.8},
+      "ingredientsText": "Молочный шоколад содержит сахар, какао-масло, какао тёртое, лактозу, цельное сухое молоко, лецитин сои и экстракт ванили. Также в составе арахис, глюкозный сироп из кукурузы и пшеницы, рисовая мука, рафинированное пальмовое масло, сахар, глицерин, сухое обезжиренное молоко, декстроза, соль и ванильный экстракт.",
+      "url": "https://5ka.ru/product/batonchik-snickers-super-shokoladnyy-s-karamelyu-a--4133363/"
+    },
+    {
+      "id": "23772",
+      "name": "Овсяные хлопья «Русский Продукт» быстрого приготовления, 420 г",
+      "ingredientId": "oat",
+      "unit": "pack",
+      "gramsPerPack": 420,
+      "url": "https://5ka.ru/product/khlopya-russkiy-produkt-gerkules-bystrogo-prigotov--23772/",
+      "category": "Крупы и бобовые"
+    },
+    {
+      "id": "4121613",
+      "name": "Творог Простоквашино 5%, 200 г",
+      "ingredientId": "curd",
+      "unit": "pack",
+      "gramsPerPack": 200,
+      "url": "https://5ka.ru/product/tvorog-prostokvashino-5-bzmzh-200g--4121613/",
+      "category": "Молочные продукты"
+    },
+    {
+      "id": "88570",
+      "name": "Свёкла на вес",
+      "ingredientId": "beet",
+      "unit": "kg",
+      "url": "https://5ka.ru/product/svekla--88570/",
+      "category": "Овощи"
+    },
+    {
+      "id": "3489399",
+      "name": "Картофель мытый, 1,5 кг",
+      "ingredientId": "potato",
+      "unit": "pack",
+      "gramsPerPack": 1500,
+      "url": "https://5ka.ru/product/kartofel-mytyy-1-5kg--3489399/",
+      "category": "Овощи"
+    },
+    {
+      "id": "14374",
+      "name": "Морковь мытая, упаковка 1 кг",
+      "ingredientId": "carrot",
+      "unit": "pack",
+      "gramsPerPack": 1000,
+      "url": "https://5ka.ru/product/morkov-mytaya-upakovka-1kg--14374/",
+      "category": "Овощи"
+    },
+    {
+      "id": "2250692",
+      "name": "Огурцы короткоплодные, 450 г",
+      "ingredientId": "cucumber",
+      "unit": "pack",
+      "gramsPerPack": 450,
+      "url": "https://5ka.ru/product/ogurtsy-korotkoplodnye-450g--2250692/",
+      "category": "Овощи"
+    }
+  ]
+}
