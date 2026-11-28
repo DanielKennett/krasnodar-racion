@@ -3,15 +3,17 @@
   const shop = root.RetailShop || (typeof require === 'function' && require('./retail-shop'));
   const swap = root.MealSwap || (typeof require === 'function' && require('./meal-swap'));
   const treats = root.StoreTreats || (typeof require === 'function' && require('./store-treats'));
-  const categories = {chocolate:'Шоколад и батончики',cookies:'Печенье',icecream:'Мороженое',salty:'Солёные снеки',other:'Другие'};
+  const categories = {chocolate:'Шоколад и батончики',cookies:'Печенье и вафли',icecream:'Мороженое',
+    gummies:'Мармелад',pastila:'Зефир и пастила',dairy:'Пудинги и творожки',salty:'Солёные снеки',other:'Другие'};
   const number = n => n.toLocaleString('ru-RU',{maximumFractionDigits:2});
-  const portionSizes = {chocolate:55,cookies:30,icecream:100,salty:25,other:40};
+  const portionSizes = {chocolate:55,cookies:30,icecream:100,gummies:20,pastila:25,dairy:100,salty:25,other:40};
   function category(product) {
     if (Object.hasOwn(categories,product.snackKind)) return product.snackKind;
     return product.category === 'Снеки' || product.category === 'snacks' ? 'salty' : 'other';
   }
   function portion(product) {
-    const target=portionSizes[category(product)];
+    const target=Number.isFinite(product.suggestedGrams) && product.suggestedGrams > 0
+      ? product.suggestedGrams : portionSizes[category(product)];
     return Math.min(product.gramsPerPack || target,target);
   }
   function options(catalog,state,pantry={},extras={},previous) {

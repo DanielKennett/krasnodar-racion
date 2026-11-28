@@ -161,7 +161,7 @@ def parse_product(html, branch, seed):
         if isinstance(image, str) and image.startswith("https://images-foodtech.magnit.ru/"):
             result["imageUrl"] = image
             break
-    for key in ("category", "ingredientId", "brand", "snackKind"):
+    for key in ("category", "ingredientId", "brand", "snackKind", "suggestedGrams"):
         if key in seed:
             result[key] = seed[key]
     weighted = _unpack(nodes, detail["weighted"]) or {}

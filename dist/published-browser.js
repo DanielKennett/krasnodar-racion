@@ -134,6 +134,8 @@
     summary.append(window.FoodIcons.element(p,'catalog-thumb food-category-icon'),heading, arrow);
     const body = node('div', 'catalog-recipe-body pub-body');
     if (p.servingNote) body.append(node('p', 'pub-method', p.servingNote));
+    if (p.suggestedGrams) body.append(node('p','pub-macros','Порция ' + grams(p.suggestedGrams) + ' · ' +
+      nutrition(p.nutrients.map(value => value * p.suggestedGrams / 100))));
     body.append(node('p', 'pub-detail', 'На 100 г · ' + nutrition(p.nutrients)));
     if (!p.weighed && p.unitGrams !== 100) {
       const pack = p.nutrients.map(value => value * p.unitGrams * p.yieldRate / 100);
@@ -141,7 +143,7 @@
     }
     const priceSource = [p.source, p.sourceDate].filter(Boolean).join(' · ');
     if (priceSource) body.append(node('p', 'pub-detail', priceSource));
-    if (p.sourceUrl) body.append(link(p.sourceUrl, 'Источник цены'));
+    if (p.sourceUrl) body.append(link(p.sourceUrl, p.nutritionUrl === p.sourceUrl ? 'Карточка с ценой и КБЖУ' : 'Источник цены'));
     if (p.nutritionUrl && p.nutritionUrl !== p.sourceUrl) body.append(link(p.nutritionUrl, 'Источник КБЖУ'));
     if (p.drainedSourceUrl) body.append(link(p.drainedSourceUrl, 'Масса без заливки'));
     if (p.nutritionSource) body.append(node('p', 'pub-detail', p.nutritionSource));
@@ -310,6 +312,7 @@
       const title = node('h3', 'pub-section-title', 'Готовые продукты «Пятёрочки»');
       const categories = Array.from(new Set(products.map(([, p]) => p.category).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'ru'));
       const category = select('pub-category', [['', 'Все категории'], ...categories.map(name => [name, name])]);
+      if (new URLSearchParams(location.search).get('shelf') === 'sweets') category.value = 'Сладости';
       category.setAttribute('aria-label', 'Категория готовых продуктов');
       const head = node('div', 'pub-section-head');
       head.append(title, category);

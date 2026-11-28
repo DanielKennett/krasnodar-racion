@@ -211,7 +211,23 @@
     return result.ok ? result : null;
   }
 
-  function preview(raw, day, slot, recipeId) {
+  function dessertLunchDay(state) {
+    return state.base === 'cold' ? state.slots.findIndex((row, day) =>
+      row[1] === 'cold-week-sausages-crab' && row[1] === food.cold[day][1] && !state.adjustments[day + '.1']) : -1;
+  }
+
+  function changedMeals(before, after) {
+    const changes = [];
+    after.days.forEach((d, day) => d.meals.forEach((meal, slot) => {
+      const previous = before.days[day].meals[slot];
+      if (previous.id !== meal.id || Object.keys(meal.grams).some(id => meal.grams[id] !== previous.grams[id])) {
+        changes.push({day, slot, before:previous, after:meal});
+      }
+    }));
+    return changes;
+  }
+
+  function preview(raw, day, slot, recipeId, {changeLunch = false} = {}) {
     const source = normalize(raw);
     const fail = (reason, week = null) => ({ok:false, reason, state:null, week, changes:[]});
     if (!source || !Number.isInteger(day) || day < 0 || day > 6 ||
@@ -238,16 +254,19 @@
       const prior = evaluateNormalized(candidate);
       week = fitPortions(candidate, prior, day, slot, true);
     }
-    if (!week) return fail('С этой заменой не удалось подобрать порции остальных блюд. ' + attempted.reason, attempted);
-    const changes = [];
-    week.days[day].meals.forEach((meal, i) => {
-      const previous = before.days[day].meals[i];
-      if (previous.id !== meal.id || Object.keys(meal.grams).some(id => meal.grams[id] !== previous.grams[id])) {
-        changes.push({day, slot:i, before:previous, after:meal});
+    if (!week && changeLunch && source.base === 'cold' && recipes[recipeId].sweetSku) {
+      const lunchDay = dessertLunchDay(source);
+      if (lunchDay !== -1) {
+        const lunch = preview(source, lunchDay, 1, 'cold-crab-sprat-lunch');
+        if (lunch.ok) {
+          const dessert = preview(lunch.state, day, slot, recipeId);
+          if (dessert.ok) return {...dessert, changes:changedMeals(before,dessert.week)};
+        }
       }
-    });
-    return {ok:true, reason:'', state:candidate, week, changes};
+    }
+    if (!week) return fail('С этой заменой не удалось подобрать порции остальных блюд. ' + attempted.reason, attempted);
+    return {ok:true, reason:'', state:candidate, week, changes:changedMeals(before,week)};
   }
 
-  return {create, restore, evaluate, preview};
+  return {create, restore, evaluate, preview, dessertLunchDay};
 });

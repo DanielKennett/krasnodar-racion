@@ -203,8 +203,10 @@
     status.setAttribute('role', 'status');
     const cache = new Map();
     const options = Array.from(select.options);
+    const changeLunch = el('input');
+    changeLunch.type = 'checkbox';
     function preview(id) {
-      if (!cache.has(id)) cache.set(id, model().preview(c.week, c.day, slot, id));
+      if (!cache.has(id)) cache.set(id, model().preview(c.week, c.day, slot, id, {changeLunch:changeLunch.checked}));
       return cache.get(id);
     }
     let result;
@@ -213,7 +215,13 @@
       dialog.close();
       c.setWeek(result.state);
     });
-    body.append(el('p', 'rw-muted', labels[slot] + ' · ' + meal.name), el('label', 'rw-field', 'Новое блюдо', select), status, changes, apply);
+    body.append(el('p', 'rw-muted', labels[slot] + ' · ' + meal.name), el('label', 'rw-field', 'Новое блюдо', select));
+    if (c.week.base === 'cold' && slot === 3) {
+      const lunchDay = model().dessertLunchDay(c.week);
+      if (lunchDay !== -1) body.append(el('label','catalog-check',changeLunch, el('span','',
+        'Если сладкое не помещается в лимиты, предложить другой обед на день ' + (lunchDay + 1) + ' — крабовый салат с килькой и творогом.')));
+    }
+    body.append(status, changes, apply);
     function update() {
       result = select.value ? preview(select.value) : null;
       apply.disabled = !result?.ok;
@@ -225,6 +233,11 @@
       if (!result.ok) changes.append(el('p', 'rw-message', result.reason));
       if (!result.week) return;
       const next = result.week.days[c.day], replacement = next.meals[slot];
+      if (replacement.sweetSku) {
+        const product = food().products[replacement.id];
+        changes.append(el('p','rw-footnote','Перекус · ' + nutritionLine(replacement.nutrients) +
+          ' · упаковка ' + weight(product.unitGrams) + ' ≈ ' + money(product.priceKop)));
+      }
       if (replacement.published) {
         changes.append(sourceLine(replacement));
         if (replacement.note) changes.append(el('p','rw-footnote',replacement.note));
@@ -237,13 +250,13 @@
       if (others.childElementCount) changes.append(el('h3', '', 'Изменятся и другие порции'), others);
     }
     // Evaluate in short batches so a phone can paint the dialog and respond to input.
-    let scanned = 0, manuallySelected = !!requestedId;
+    let scanned = 0, timer, manuallySelected = !!requestedId;
     if (requestedId) select.value = requestedId;
     function classify() {
       if (!dialog.open) return;
       const start = performance.now();
       while (scanned < options.length && performance.now() - start < 15) preview(options[scanned++].value);
-      if (scanned < options.length) { setTimeout(classify, 0); return; }
+      if (scanned < options.length) { timer = setTimeout(classify, 0); return; }
       const fits = el('optgroup'), exceeds = el('optgroup');
       fits.label = 'В пределах КБЖУ и бюджета';
       exceeds.label = 'Выходят за пределы';
@@ -255,9 +268,16 @@
       update();
     }
     select.addEventListener('change', () => { manuallySelected = true; update(); });
+    changeLunch.addEventListener('change', () => {
+      clearTimeout(timer);
+      cache.clear();
+      scanned = 0;
+      update();
+      classify();
+    });
     apply.disabled = true;
     dialog.showModal();
-    setTimeout(classify, 0);
+    timer = setTimeout(classify, 0);
   }
   function menuView(host, c, current) {
     const day = current.days[c.day], section = el('section', 'rw-menu'), strip = el('nav', 'rw-days');

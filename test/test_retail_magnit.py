@@ -48,8 +48,9 @@ class MagnitCatalogTest(unittest.TestCase):
     def test_public_old_price_excludes_rewards_and_keeps_fractional_pack(self):
         promo = dict(isPromotion=True, oldPrice=22000, endDate="1970-01-01T00:00:00Z")
         p = magnit.parse_product(product_page(weighted=False, promo=promo, weight="0.0505",
-                    badges=[{"text":"+15% с Магнит Пэй"}]), M, SALAD)
+                    badges=[{"text":"+15% с Магнит Пэй"}]), M, dict(SALAD, suggestedGrams=25))
         self.assertEqual(p["gramsPerPack"], 50.5)
+        self.assertEqual(p["suggestedGrams"], 25)
         self.assertEqual(p["promotion"],dict(kind="public", regularPriceKop=22000, salePriceKop=17997))
         q = magnit.parse_product(product_page(weighted=False, promo=promo,
                     badges=[{"text":"Цена по карте"}]), M, SALAD)

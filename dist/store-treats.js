@@ -3,7 +3,9 @@
   const retail = () => root.RetailShop || (typeof require === 'function' && require('./retail-shop.js'));
   const labels = () => root.MealSwap || (typeof require === 'function' && require('./meal-swap.js'));
   const readyCategories = ['ready','Готовая еда','Готовые блюда'];
-  const brands = {snickers:'сникерс',twix:'твикс',mars:'марс',bounty:'баунти','milky way':'милки вэй',kinder:'киндер'};
+  const brands = {snickers:'сникерс',twix:'твикс',mars:'марс',bounty:'баунти','milky way':'милки вэй',kinder:'киндер',
+    oreo:'орео','alpen gold':'альпен голд','ritter sport':'риттер спорт','choco pie':'чоко пай',
+    'fruit-tella':'фруттелла',babyfox:'бейбифокс',mamba:'мамба'};
   const normalize = value => String(value || '').toLowerCase().replaceAll('ё','е').trim();
   function kind(p) {
     if (readyCategories.includes(p?.category) || p?.storeTreatKind === 'dish') return 'dish';
@@ -35,12 +37,14 @@
   function snapshot(p, source) {
     const record = labels().snapshot(p,source);
     return record && {...record,stockPacks:p.stockPacks,category:p.category,storeTreatKind:kind(p),brand:p.brand || '',
-      snackKind:typeof p.snackKind === 'string' ? p.snackKind : '',imageUrl:typeof p.imageUrl === 'string' ? p.imageUrl : '',aliases:
+      snackKind:typeof p.snackKind === 'string' ? p.snackKind : '',suggestedGrams:p.suggestedGrams,
+      imageUrl:typeof p.imageUrl === 'string' ? p.imageUrl : '',aliases:
       Array.isArray(p.aliases) ? p.aliases.filter(x => typeof x === 'string') : [],promotion:p.promotion || null};
   }
   function products(catalog) {
     const rows = new Map();
-    for (const p of catalog?.productHints || []) if (kind(p)) rows.set(String(p.id),{...p,available:null,priceKop:null,chainOnly:true});
+    const sweets = catalog?.store === 'five' ? root.FiveSweets || (typeof require === 'function' && require('./five-sweets')) || [] : [];
+    for (const p of [...sweets, ...(catalog?.productHints || [])]) if (kind(p)) rows.set(String(p.id),{...p,available:null,priceKop:null,chainOnly:true});
     for (const p of catalog?.products || []) {
       const item = {...rows.get(String(p.id)),...p,chainOnly:false};
       if (kind(item)) rows.set(String(p.id),item);

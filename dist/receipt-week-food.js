@@ -4,12 +4,12 @@
     module.exports = factory(require('./receipt-week-original'), require('./receipt-week-recipes'),
       require('./receipt-week-portions'), require('./receipt-week-alternatives'),
       [...require('./published-breakfast'), ...require('./published-mains'), ...require('./published-sweets')],
-      require('./no-cook-products'), require('./no-cook-week'));
+      require('./no-cook-products'), require('./no-cook-week'), require('./five-sweets'));
   } else {
     root.ReceiptWeekFood = factory(root.ReceiptWeekOriginal, root.ReceiptWeekRecipes, root.ReceiptWeekPortions, root.ReceiptWeekAlternatives,
-      [...root.PublishedBreakfast, ...root.PublishedMains, ...root.PublishedSweets], root.NoCookProducts, root.NoCookWeek);
+      [...root.PublishedBreakfast, ...root.PublishedMains, ...root.PublishedSweets], root.NoCookProducts, root.NoCookWeek, root.FiveSweets);
   }
-})(globalThis, function (original, instructions, portions, alternatives, published, readyProducts, coldMenu) {
+})(globalThis, function (original, instructions, portions, alternatives, published, readyProducts, coldMenu, sweets) {
   'use strict';
   function catalogProduct(name, shortName, grams, priceKop, nutrients, slug) {
     const url = 'https://5ka.ru/product/' + slug + '/';
@@ -90,6 +90,19 @@
     'Мелко нарежь батончик. Разомни творог до гладкости с ложкой воды и посыпь кусочками сникерса.');
   recipe('chocolate-segments','Дольки молочного шоколада','snack',{chocolate:20},1,'Без готовки',
     'Отломи несколько долек, взвесь порцию и убери плитку в обёртку.');
+  for (const sweet of sweets) {
+    const id = 'sweet-' + sweet.id, portion = sweet.suggestedGrams;
+    const {protein, fat, carbs} = sweet.macros;
+    const method = portion === sweet.gramsPerPack ? 'Одна порция — вся упаковка.' :
+      'Отмерьте ' + portion + ' г из упаковки ' + sweet.gramsPerPack + ' г. Остаток храните по указаниям на этикетке.';
+    products[id] = {name:sweet.name, shortName:sweet.name, category:'Сладости', readyToEat:true, estimated:true,
+      unitGrams:sweet.gramsPerPack, suggestedGrams:portion, yieldRate:1, priceKop:sweet.referencePackKop,
+      nutrients:[sweet.kcal, protein, fat, carbs], sourceDate:sweet.nutritionCheckedAt, servingNote:method,
+      source:'Справочная цена упаковки на публичной витрине «Пятёрочки». Цена и наличие зависят от адреса.',
+      nutritionSource:'КБЖУ на 100 г по карточке продукта «Пятёрочки»', sourceUrl:sweet.url, nutritionUrl:sweet.url};
+    recipes[id] = {name:sweet.name, slot:'snack', grams:{[id]:portion}, minutes:1, tool:'Без готовки',
+      method, coldReady:true, sweetSku:sweet.id};
+  }
   for (const id of ['candy-vanilla','cream-vanilla','half-snickers','snickers-curd','chocolate-segments']) {
     recipes[id].coldReady = true;
   }

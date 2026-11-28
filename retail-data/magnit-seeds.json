@@ -584,5 +584,179 @@
   {
     "path": "/product/1000558411-russkoe_more_salat_iz_morsk_kap_vitamin_s_ovoshch_450g_pl_ban",
     "category": "Готовая еда"
+  },
+  {
+    "path": "/product/1000324050-babyfox_zhevatelnyy_marmelad_begemoty_30g",
+    "category": "Сладости",
+    "snackKind": "gummies",
+    "suggestedGrams": 15
+  },
+  {
+    "path": "/product/1659800003-fruit_tella_marmelad_zhev_zmei_xxl_70g_van_melle_30",
+    "category": "Сладости",
+    "snackKind": "gummies",
+    "suggestedGrams": 20
+  },
+  {
+    "path": "/product/8000038016-juuums_marmelad_spagetti_kisl_vkus_klubnika_70g_fl_p_salbro",
+    "category": "Сладости",
+    "snackKind": "gummies",
+    "suggestedGrams": 20
+  },
+  {
+    "path": "/product/1000204926-marmelad_zhevatelnyy_mamba_frumeladki_frukty_i_yogurt_72g",
+    "category": "Сладости",
+    "snackKind": "gummies",
+    "suggestedGrams": 20
+  },
+  {
+    "path": "/product/1000094320-sharmel_zefir_v_shokolade_75g_kartonnaya_upakovka_udarnitsa_oao_25",
+    "category": "Сладости",
+    "snackKind": "pastila",
+    "suggestedGrams": 25
+  },
+  {
+    "path": "/product/8000107468-fruit_it_kids_lenta_fruktovaya_yabl_mal_15g_fl_p_permskaya_kf_",
+    "category": "Сладости",
+    "snackKind": "pastila",
+    "suggestedGrams": 15
+  },
+  {
+    "path": "/product/1000238637-puding_molochnyy_grand_dessert_belyy_shokolad_s_klubnichnym_mussom_6_200g",
+    "category": "Сладости",
+    "snackKind": "dairy",
+    "suggestedGrams": 90
+  },
+  {
+    "path": "/product/1000072534-puding_ermigurt_karamelnyy_3_100g",
+    "category": "Сладости",
+    "snackKind": "dairy",
+    "suggestedGrams": 100
+  },
+  {
+    "path": "/product/1000352800-high_protein_puding_molochnyy_220002_puding_molochnyy_high_protein_so_vkusom_shokolada_1_5_puding_20",
+    "category": "Сладости",
+    "snackKind": "dairy",
+    "suggestedGrams": 100
+  },
+  {
+    "path": "/product/1000047329-desert_chudo_tvorozhenyy_persik_i_grusha_4_2_100g",
+    "category": "Сладости",
+    "snackKind": "dairy",
+    "suggestedGrams": 100
+  },
+  {
+    "path": "/product/1000045560-morozhenoe_korovka_iz_korenovki_plombir_shokoladnyy_v_stakanchike_100g",
+    "category": "Сладости",
+    "snackKind": "icecream",
+    "suggestedGrams": 50
+  },
+  {
+    "path": "/product/8000107635-korovka_iz_korenovki_morozh_plomb_malin_stak_15_80g_fnm_",
+    "category": "Сладости",
+    "snackKind": "icecream",
+    "suggestedGrams": 40
+  },
+  {
+    "path": "/product/1000172855-zolotoy_standart_morozhennoe_plombir_chernika_vafelnyy_stakanchik_89g_floupak_yunilever_rus_24",
+    "category": "Сладости",
+    "snackKind": "icecream",
+    "suggestedGrams": 45
+  },
+  {
+    "path": "/product/1000070202-shokolad_alpen_gold_molochnyy_85g",
+    "category": "Сладости",
+    "snackKind": "chocolate",
+    "suggestedGrams": 20
+  },
+  {
+    "path": "/product/8000107413-alenka_shokolad_molochnyy_40g",
+    "category": "Сладости",
+    "snackKind": "chocolate",
+    "suggestedGrams": 20
+  },
+  {
+    "path": "/product/1699900781-shokolad_babaevskiy_elitnyy_75_kakao_100g",
+    "category": "Сладости",
+    "snackKind": "chocolate",
+    "suggestedGrams": 15
+  },
+  {
+    "path": "/product/3070940311-shokolad_kinder_molochnyy_100g",
+    "category": "Сладости",
+    "snackKind": "chocolate",
+    "suggestedGrams": 25
+  },
+  {
+    "path": "/product/1000159243-ritter_sport_shok_mol_klub_yogur_nach_100g_fl_p_ritter_12",
+    "category": "Сладости",
+    "snackKind": "chocolate",
+    "suggestedGrams": 20
+  },
+  {
+    "path": "/product/1611300054-pirozhnoe_medvezhonok_barni_molochnaya_nachinka_150g",
+    "category": "Сладости",
+    "snackKind": "cookies",
+    "suggestedGrams": 30
+  },
+  {
+    "path": "/product/1000188516-pechene_oreo_vanil_38g",
+    "category": "Сладости",
+    "snackKind": "cookies",
+    "suggestedGrams": 19
+  },
+  {
+    "path": "/product/1623699998-choco_pie_pechene_v_shok_glazuri_168g_lotte_16",
+    "category": "Сладости",
+    "snackKind": "cookies",
+    "suggestedGrams": 28
+  },
+  {
+    "path": "/product/1000168063-pechene_lyubyatovo_sdobnoe_limon_i_myata_250g",
+    "category": "Сладости",
+    "snackKind": "cookies",
+    "suggestedGrams": 25
+  },
+  {
+    "path": "/product/1000358859-yashkino_pryanik_yap906_s_vishnevoy_nachinkoy_350g_polietilenovaya_upakovka_ooo_kdv_yashkino_8",
+    "category": "Сладости",
+    "snackKind": "cookies",
+    "suggestedGrams": 25
+  },
+  {
+    "path": "/product/1000084598-ruletiki_yashkino_vafelnye_sgushchennoe_moloko_160g",
+    "category": "Сладости",
+    "snackKind": "cookies",
+    "suggestedGrams": 20
+  },
+  {
+    "path": "/product/1000277150-vafli_kolomenskoe_slivochnye_traditsionnye_220g",
+    "category": "Сладости",
+    "snackKind": "cookies",
+    "suggestedGrams": 25
+  },
+  {
+    "path": "/product/3071860033-puding_chudo_shokolad_125g",
+    "category": "Сладости",
+    "snackKind": "dairy",
+    "suggestedGrams": 100
+  },
+  {
+    "path": "/product/1000390610-eco_botanica_zefir_smuzi_abrikos_mango_280g",
+    "category": "Сладости",
+    "snackKind": "pastila",
+    "suggestedGrams": 30
+  },
+  {
+    "path": "/product/1000227603-zefir_eco_botanica_brusnika_250g",
+    "category": "Сладости",
+    "snackKind": "pastila",
+    "suggestedGrams": 30
+  },
+  {
+    "path": "/product/8000156613-bon_pari_morozhenoe_fruktovyy_led_klubnichka_67g_froneri_",
+    "category": "Сладости",
+    "snackKind": "icecream",
+    "suggestedGrams": 67
   }
 ]
