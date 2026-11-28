@@ -221,6 +221,7 @@
   }
   function preview(state, raw, di, mi, product, grams, catalog, pantry = homeAmounts(state)) {
     const base = raw?.ok && raw.days[di]?.meals[mi];
+    if (base?.isWeekdayDessert) return {error:'Чтобы заменить закреплённую сладость, открой «Изменить десерт» в меню этого дня.'};
     if (base?.isTreatMeal || base?.isProteinSnack) return {error:'Этот приём уже закреплён. Измени настройки читмила или отмени добор.'};
     if (!base || !activeScope(state) || !sameScope(product,current(state))) return {error:'Выбери действующую неделю и филиал.'};
     product = stockProduct(product,catalog,state);

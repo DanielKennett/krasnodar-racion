@@ -79,6 +79,7 @@ function budgetHint() {
 }
 function render() {
   const i = state.step;
+  updateWeekSummary(state);
   back.hidden = i === 0 && !state.resultEditBackup;
   footer.hidden = true;
   document.getElementById("app").classList.remove("has-footer");
@@ -144,13 +145,17 @@ function render() {
     }
     window.MealSwap?.bind(state,cachedResult.ok ? cachedResult : null);
     const week = cachedResult.ok && window.MealSwap ? MealSwap.apply(cachedResult,state) : cachedResult;
-    const stockProblem = retailer && week.ok && week.shopping.filter(r=>r.sku).map(r=>{
+    const scheduledDesserts = week.ok ? week.days.flatMap((d,day)=>d.meals.filter(m=>m.isWeekdayDessert)
+      .map(m=>({day,product:m.readyProduct,grams:m.portionGrams,reviewed:m.reviewed}))) : [];
+    const dessertIssue = scheduledDesserts.length && StoreTreats.prepareWeekdays({...input,weekdayDesserts:scheduledDesserts,
+      retailProducts:resultCatalog.products,retailPantry:pantry}).problem;
+    const stockProblem = dessertIssue || retailer && week.ok && week.shopping.filter(r=>r.sku).map(r=>{
       const current = resultCatalog.products.find(p=>String(p.id)===String(r.sku));
       return RetailShop.stockIssue(current || r.readyProduct,r.grams,pantry);
     }).find(Boolean);
     const shortages = retailer && week.ok ? RetailShop.quote(week.shopping,resultCatalog.products,RetailShop.extras(state),[],
-      pantry,RetailShop.pricing(state)).missing.filter(r=>r.unavailable) : [];
-    if (shortages.length && !stockProblem && !MealSwap.pins(cachedResult,state).length) {
+      pantry,RetailShop.pricing(state)).missing.filter(r=>r.unavailable || scheduledDesserts.some(s=>s.product.id===r.sku)) : [];
+    if (shortages.length && !stockProblem && !scheduledDesserts.length && !MealSwap.pins(cachedResult,state).length) {
       const token = JSON.stringify([key,resultCatalog.checkedAt,pantry,shortages.map(r=>r.id)]);
       if (stockRetryToken !== token) {
         stockRetryToken = token;
@@ -161,7 +166,8 @@ function render() {
       }
     }
     const displayed = stockProblem || shortages.length ? {ok:false,status:stockProblem ? 'treat' : 'filters',
-      stockBlocked:true,editStep:stockProblem ? 9 : 0,message:shortages.length ? 'Чтобы собрать эту неделю, нужна замена. В магазине закончились продукты — ' +
+      dessertDays:scheduledDesserts.map(s=>({day:s.day,label:week.days[s.day].day})),
+      stockBlocked:true,editStep:stockProblem ? 9 : 0,message:shortages.length ? 'Чтобы собрать эту неделю, нужна замена. Не удалось подтвердить наличие или цену — ' +
         shortages.map(r=>r.name).join(', ') + '.' : stockProblem + ' Выбери доступный товар или уточни запас дома.'} : week;
     function applyReplan(next,day) {
       if (cachedKey !== key || state.savedWeekMenu?.key !== key || state.step !== steps.length) return false;
@@ -243,6 +249,30 @@ function render() {
         return false;
       },
       edit: editResult,
+      dessert(day,trigger) {
+        const original=cachedResult, catalog=resultCatalog;
+        const profile={...input,retailPricing:RetailShop.pricing(state),savedWeekMenu:{result:{days:original.days}}};
+        WeekdayDessertView.open(week,{...state,...profile},day,catalog,trigger,next=>{
+          if (cachedResult!==original || key!==cachedKey || catalog!==resultCatalog || state.step!==steps.length) return false;
+          if (!next.local) return applyReplan(next,day);
+          const base=WeekdayDessert.apply(original,day,next.changes,next.dessert);
+          const staged={...state};
+          const withoutRepairs={...state,proteinRepairs:{}};
+          ProteinBalance.rebindChanges(MealSwap.apply(original,withoutRepairs),MealSwap.apply(base,withoutRepairs),staged,day);
+          const projected=MealSwap.apply(base,staged);
+          const q=RetailShop.quote(projected.shopping,catalog.products,RetailShop.extras(state),[],
+            PantryLedger.amounts(PantryLedger.read(),state),RetailShop.pricing(state));
+          if (q.totalKop!==next.totalKop || projected.days.some(d=>!ProteinRepair.withinLimits(d,week.macroLimits,week.kcalLimit))) return false;
+          const baseQuote=RetailShop.quote(base.shopping,catalog.products,RetailShop.extras(state),[],
+            PantryLedger.amounts(PantryLedger.read(),state),RetailShop.pricing(state));
+          base.retailQuote={status:baseQuote.totalKop===null?'partial':'confirmed',totalKop:baseQuote.totalKop,subtotalKop:baseQuote.subtotalKop};
+          if (base.storeTreatQuote || next.dessert) base.storeTreatQuote=StoreTreats.quoteSummary(baseQuote,[],state.budget);
+          state.proteinRepairs=staged.proteinRepairs;
+          cachedResult=base; state.resultTab='menu'; state.resultDay=day;
+          menuNotice=next.dessert?'Десерт добавлен в меню.':'Десерт убран из меню.';
+          render(); return true;
+        });
+      },
       swap(day,slot,trigger) { window.MealSwap?.open(state,cachedResult,day,slot,trigger); },
       restore:restoreMeal,
       repair(day,trigger) {
@@ -289,6 +319,7 @@ function editResult(step, singleStep = false) {
     state.resultEditBackup = structuredClone(Object.fromEntries(
       Object.keys(defaults).filter(key => key !== "step").map(key => [key, state[key]])
     ));
+    if (step === 8) state.resultEditBackup.grillPrepDays = state.grillPrepDays ?? null;
   }
   go(step);
 }
@@ -408,6 +439,10 @@ screen.addEventListener("change", (event) => {
   }
   if (event.target.id === "minimal-cooking") {
     state.minimalCooking = event.target.checked;
+    rerender("#minimal-cooking");
+  }
+  if (event.target.name === "grill-prep-kitchen") {
+    state.grillPrepDays = Number(event.target.value);
     save();
   }
   if (event.target.name === "cook-time") {

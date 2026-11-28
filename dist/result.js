@@ -144,31 +144,6 @@
     return card;
   }
 
-  function showGrillPrep(panel, meals) {
-    const batches = new Map();
-    for (const meal of meals) {
-      if (!meal.equipment?.includes('Электрогриль') || meal.readyProduct) continue;
-      if (!batches.has(meal.id)) batches.set(meal.id, []);
-      batches.get(meal.id).push(meal);
-    }
-    for (const batch of batches.values()) {
-      if (batch.length < 2) continue;
-      const prep = element('details','batch-prep');
-      const times = batch.map(m => mealNames[m.type].toLowerCase()).join(' и ');
-      prep.append(element('summary','','Подготовить вместе на ' + times),
-        element('strong','',batch[0].name),
-        element('p','fine','Общее количество продуктов ниже. В карточках указаны порции для каждого приёма пищи. На гриле разложи продукты в один слой, при необходимости готовь в несколько заходов.'));
-      const grams = new Map();
-      for (const meal of batch) for (const part of meal.ingredients) {
-        grams.set(part.name,(grams.get(part.name) || 0) + Math.round(part.grams * 100));
-      }
-      const list = element('ul');
-      for (const [name, hundredths] of grams) list.append(element('li','',name + ' — ' + weight(hundredths / 100)));
-      prep.append(list);
-      panel.append(prep);
-    }
-  }
-
   function renderDays(panel, result, state, actions) {
     const navigation = element('div', 'days');
     navigation.setAttribute('role', 'group');
@@ -184,6 +159,8 @@
       const head = element('div', 'day-head');
       const branch = window.RetailShop?.current(state);
       head.append(element('h2', '', day.day));
+      if (branch && actions.dessert) head.append(button(day.meals.some(m=>m.isWeekdayDessert) ? 'Изменить десерт' : 'Десерт на этот день',
+        'result-edit-link',event=>actions.dessert(index,event.currentTarget)));
       if (!branch) head.append(element('span', 'fine', '≈ ' + rubles(day.cost)));
       details.replaceChildren(head, element('p', 'note', kcalText(day, result.kcalLimit)));
       const rows = macroRows(day.macros, result.macroLimits);
@@ -212,11 +189,10 @@
           button('Отменить добор','result-edit-link',() => actions.undoRepair(index)));
         details.append(info);
       }
-      if (state.minimalCooking && state.equipment.includes('Электрогриль')) showGrillPrep(details, day.meals);
       day.meals.forEach((meal,slot) => {
         const group = element('div','day-meal');
         group.append(recipeCard(meal,state.equipment,branch));
-        if (branch && window.MealSwap && !meal.isTreatMeal && !meal.isProteinSnack) {
+        if (branch && window.MealSwap && !meal.isTreatMeal && !meal.isProteinSnack && !meal.isWeekdayDessert) {
           const replace = button(meal.isReadySwap ? 'Изменить порцию или блюдо' : 'Заменить готовым блюдом',
             'result-edit-link',e => actions.swap(index,slot,e.currentTarget));
           replace.setAttribute('aria-label',replace.textContent + ' · ' + mealNames[meal.type]);
@@ -313,7 +289,7 @@
         lines.push(meal.method);
       }
     }
-    lines.push('', 'ПОКУПКИ НА НЕДЕЛЮ');
+    lines.push(...(window.GrillPrep?.exportLines(result.days,state) || []), '', 'ПОКУПКИ НА НЕДЕЛЮ');
     const bought = new Set(state.resultBought);
     for (const item of result.shopping) {
       const have = Math.min(inventory[item.id] || 0,item.grams);
@@ -362,6 +338,8 @@
     }
     const controls = element('div', 'result-actions');
     if (result.stockBlocked && actions.recalculate) controls.append(button('Подобрать из доступных продуктов','primary',actions.recalculate));
+    for (const {day,label} of result.dessertDays || []) controls.append(button('Изменить десерт · '+label,'secondary',
+      event=>actions.dessert(day,event.currentTarget)));
     const labels = ['Изменить магазины', 'Изменить состав семьи', 'Изменить приёмы пищи', 'Изменить бюджет',
       'Изменить калории и БЖУ', 'Изменить тип питания', 'Изменить оценки блюд', 'Проверить исключения', 'Изменить время и технику',
       'Настроить читмилы и перекусы'];
@@ -404,7 +382,7 @@
       state.resultShoppingKey = signature;
       actions.markChanged();
     }
-    const header = addHeading(container, 'Твоё меню на неделю');
+    const header = addHeading(container, 'Моя неделя');
     if (state.weekStart) header.append(element('p','fine week-dates',PantryLedger.weekLabel(state.weekStart)));
     if (actions.notice) header.append(element('p','hint',actions.notice));
     const meals = result.days.flatMap(day => day.meals);
@@ -434,6 +412,16 @@
     if (result.includeSnacks) header.append(element('p', 'week-custom', 'Ежедневный перекус включён в калории и БЖУ.'));
     header.append(button('Настроить читмилы и перекусы', 'result-edit-link', () => actions.edit(9)));
     const metrics = element('div', 'metrics');
+    if (result.macroLimits?.protein?.min > 0) {
+      const protein = metric('Цель по белку в день', 'от ' + number.format(result.macroLimits.protein.min) + ' г');
+      protein.classList.add('nutrition-goal');
+      metrics.append(protein);
+    }
+    if (result.kcalLimit > 0) {
+      const energy = metric('Лимит ккал в день', number.format(result.kcalLimit));
+      energy.classList.add('nutrition-goal');
+      metrics.append(energy);
+    }
     const branch = window.RetailShop?.current(state);
     const basket = element('section','retail-basket panel');
     if (branch) {
@@ -469,6 +457,7 @@
     nav.setAttribute('aria-label', 'Разделы результата');
     const panel = element('div');
     const sections = [['menu', 'Меню'], ['shopping', 'Покупки']];
+    if (state.equipment.includes('Электрогриль')) sections.splice(1, 0, ['prep', 'Заготовки']);
     const controls = [];
     function showSection(tab) {
       for (const [control, key] of controls) {
@@ -477,6 +466,7 @@
       }
       panel.replaceChildren();
       if (tab === 'shopping') renderShopping(panel, result, state, actions, refreshDelivery);
+      else if (tab === 'prep') GrillPrep.render(panel, result.days, state, actions.markChanged);
       else renderDays(panel, result, state, actions);
     }
     for (const [key, title] of sections) {
@@ -501,6 +491,6 @@
     window.currentRetailRefresh = () => { if (basket.isConnected) refreshDelivery(); };
     if (branch) window.addEventListener('retail-shopping-change',window.currentRetailRefresh);
     refreshDelivery();
-    showSection(state.resultTab === 'shopping' ? 'shopping' : 'menu');
+    showSection(sections.some(([key]) => key === state.resultTab) ? state.resultTab : 'menu');
   };
 }());

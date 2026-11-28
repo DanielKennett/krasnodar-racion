@@ -45,7 +45,7 @@
     const favorites = new Set(week.treatDaysPerWeek ? week.favoriteMealIds : []);
     const slots = [];
     for (const [slot,m] of week.days[day].meals.entries()) {
-      if (m.type==='snack' || m.readyProduct || m.isTreatMeal || m.isProteinRepair || m.isProteinAdjustment) continue;
+      if (m.type==='snack' || m.readyProduct || m.isReadySwap || m.isTreatMeal || m.isProteinRepair || m.isProteinAdjustment) continue;
       const options = planner.mealChoices(state,m.type,m.servings).filter(other=>!favorites.has(other.id) &&
         (other.id!==m.id || other.portionNote!==m.portionNote) && other.ingredients.every(i=>stocked.has(i.id)));
       options.sort((a,b)=>Number(b.id===m.id)-Number(a.id===m.id) || (b.macros.protein/b.kcal)-(a.macros.protein/a.kcal));

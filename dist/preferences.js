@@ -65,18 +65,21 @@ function validCookTime() {
 }
 function kitchen() {
   nextButton("Далее", validCookTime());
-  const choices = [null, 15, 30, 45, 60].map(minutes => {
+  const preset = state.minimalCooking ? 15 : state.maxCookMinutes;
+  const choices = (state.minimalCooking ? [15] : [null, 15, 30, 45, 60]).map(minutes => {
     const label = minutes ? `До ${minutes} мин` : "Без лимита";
-    const checked = !state.customCookTime && state.maxCookMinutes === minutes ? "checked" : "";
+    const checked = !state.customCookTime && preset === minutes ? "checked" : "";
     return `<label class="time-choice"><input type="radio" name="cook-time" value="${minutes || 0}" ${checked}><span>${label}</span></label>`;
   });
   return heading("Как будем готовить?") +
-    `<fieldset class="time-filter"><legend>Сколько времени есть на одно блюдо?</legend>
+    `<label class="panel toggle-line minimal-cooking"><span><strong>Готовить минимально</strong><small class="fine">До 15 минут от начала до подачи. Готовая еда, быстрые закуски и блюда для одного прибора.</small></span><input type="checkbox" id="minimal-cooking" class="switch" ${state.minimalCooking ? "checked" : ""}></label>
+    <fieldset class="time-filter"><legend>Сколько времени есть на одно блюдо?</legend>
     <p class="fine">От подготовки до подачи, включая разогрев и ожидание.</p>
     <div class="time-choices">${choices.join("")}<label class="time-choice"><input type="radio" name="cook-time" value="custom" ${state.customCookTime ? "checked" : ""}><span>Своё время</span></label></div>
     ${state.customCookTime ? `<label class="field-label" for="cook-minutes">Минут на одно блюдо</label><input id="cook-minutes" class="text-field" type="number" min="1" max="1440" inputmode="numeric" placeholder="Например, 20" value="${Number(state.maxCookMinutes) || ""}" aria-describedby="cook-time-error"><p id="cook-time-error" class="error" aria-live="polite"></p>` : ""}</fieldset>
-    <label class="panel toggle-line minimal-cooking"><span><strong>Готовить минимально</strong><small class="fine">До 15 минут от начала до подачи. Готовые блюда, быстрые закуски и простые рецепты для одного прибора.</small></span><input type="checkbox" id="minimal-cooking" class="switch" ${state.minimalCooking ? "checked" : ""}></label>
-    <h2 class="section-title kitchen-title">Техника на кухне</h2>` +
+    ` +
+    (state.equipment.includes('Электрогриль') ? GrillPrep.controls(state,'grill-prep-kitchen') : '') +
+    '<h2 class="section-title kitchen-title">Техника на кухне</h2>' +
     tiles(equipmentTiles, "equipment", "equipment");
 }
 function vote(positive) {

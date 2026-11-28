@@ -125,6 +125,8 @@
       if (kind(p) !== 'dessert') return {problem:'Выбери сладость из каталога филиала.'};
       const {problem} = assess(p,input,grams,reviewed,false);
       if (problem) return {problem:p.name + '. ' + problem};
+      if (!(pantry(input)['ready:'+p.id]>=grams) && !retail().usable(p))
+        return {problem:p.name + '. В филиале нет подтверждённой цены порции.'};
       dates.set(day,{...portionItem(p,grams),id:'weekday-dessert:'+p.id,isWeekdayDessert:true,reviewed});
     }
     return {dates};

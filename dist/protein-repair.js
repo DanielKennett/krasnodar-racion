@@ -216,12 +216,16 @@
 
   function replaceDayMeals(week,day,meals) {
     const days = week.days.slice();
-    days[day] = {...days[day],meals,...nutrition(meals),cost:totalCost(meals)};
+    days[day] = withMeals(days[day],meals);
     return withDays(week,days);
+  }
+  function withMeals(day,meals) {
+    return {...day,meals,...nutrition(meals),cost:totalCost(meals)};
   }
 
   const mealKey = meal => JSON.stringify([meal.id,meal.type,meal.servings,meal.kcal,...keys.map(k=>meal.macros[k]),
     meal.ingredients.map(p=>[p.id,p.grams])]);
+  const dessertKey = day => JSON.stringify(day.meals.filter(m=>m.isWeekdayDessert).map(mealKey));
 
   function replan(week,state,di,catalog,pantry = {},extras = {},requestedDesserts) {
     const scope = retail.current(state);
@@ -277,10 +281,30 @@
         if (raw.ok && originalsMatch(raw.days)) originals=raw.days;
       }
       if (!originals) return failure('Не удалось восстановить проверенное исходное меню для отмены замены.');
-      baseWeek = withDays(solved,solved.days.map((d,i)=>manualDays.has(i)?originals[i]:d));
+      const restoredDays=originals.map((d,i)=>{
+        if (!manualDays.has(i) || dessertKey(d)===dessertKey(solved.days[i])) return d;
+        const meals=[...d.meals.filter(m=>!m.isWeekdayDessert),...solved.days[i].meals.filter(m=>m.isWeekdayDessert)];
+        return withMeals(d,meals);
+      });
+      baseWeek = withDays(solved,solved.days.map((d,i)=>manualDays.has(i)?restoredDays[i]:d));
       let basePrice=checkedPrice(baseWeek);
-      if (!basePrice) {
-        baseWeek=withDays(solved,originals);
+      if (!basePrice && (weekdayDesserts.length || week.days.some(d=>d.meals.some(m=>m.isWeekdayDessert)))) {
+        // Keep the scheduled dessert in the underlying week, including after a lunch is restored.
+        const movable=solved.days.map((d,i)=>!manualDays.has(i) &&
+          dessertKey(d)===dessertKey(originals[i]) ? i : -1).filter(i=>i>=0);
+        const masks=Array.from({length:(1<<movable.length)-1},(_,i)=>i+1);
+        const count=mask=>mask.toString(2).replaceAll('0','').length;
+        masks.sort((a,b)=>count(a)-count(b));
+        for (const mask of masks) {
+          const days=baseWeek.days.slice();
+          movable.forEach((day,i)=>{if (mask & (1<<i)) days[day]=originals[day];});
+          const candidate=withDays(solved,days);
+          const price=checkedPrice(candidate);
+          if (price) {baseWeek=candidate; basePrice=price; break;}
+        }
+      }
+      if (!basePrice && restoredDays.every((d,i)=>dessertKey(d)===dessertKey(solved.days[i]))) {
+        baseWeek=withDays(solved,restoredDays);
         basePrice=checkedPrice(baseWeek);
       }
       if (!basePrice) return failure('После отмены замены исходная неделя нарушает ограничения или бюджет.');

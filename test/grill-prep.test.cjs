@@ -63,3 +63,27 @@ test('a ready replacement, a dessert from the store and a cold meal require no g
   assert.equal(session.batches.length,1);
   assert.equal(session.batches[0].ingredients[0].grams,result.days[1].meals[0].ingredients[0].grams);
 });
+test('a saved ready swap on a generated week removes just its grill allocation and restoring returns it', () => {
+  const swaps = require('../dist/meal-swap.js');
+  const catalog = require('../retail-data/magnit-992369.json');
+  const product = swaps.snapshot(catalog.products.find(p => p.id === '1000310526'),catalog);
+  const state = {...family,stores:['Магнит'],retailBranch:'992369',weekStart:'2026-11-23',
+    exclusions:[],diet:'all',budget:60000,retailPantry:{['ready:'+product.id]:300},minimalCooking:true,
+    includeSnacks:true,snackKinds:['cookies'],maxCookMinutes:15,grillPrepDays:3};
+  const raw = planner.buildMenu(state);
+  assert.ok(raw.ok,raw.message);
+  const schedule = prep.sessions(raw.days,3,state);
+  const index = schedule[0].days.findIndex(d=>d.meals.some(m=>m.status==='prepped' && m.label==='Обед'));
+  assert.ok(index>=0);
+  const slot = raw.days[index].meals.findIndex(m=>m.type==='lunch');
+  assert.ok(swaps.commit(state,raw,index,slot,product,150));
+  const replaced = swaps.apply(raw,state);
+  const after = prep.sessions(replaced.days,3,state);
+  assert.equal(after[0].days[index].meals[slot].status,'ready');
+  assert.equal(after[0].days[index].meals[slot].toServe[0].grams,150);
+  assert.deepEqual(after.slice(1),schedule.slice(1));
+  assert.ok(after[0].batches.every(b=>b.uses.every(u=>u.day!==raw.days[index].day || u.label!=='Обед')));
+  assert.ok(prep.exportLines(replaced.days,state).some(line=>line.includes('Из магазина — отмерь 150 г')));
+  assert.ok(swaps.restore(state,raw,index,slot));
+  assert.deepEqual(prep.sessions(swaps.apply(raw,state).days,3,state),schedule);
+});

@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#fbf7f0" />
+    <meta name="theme-color" content="#f9faf7" />
     <meta
       name="description"
       content="Собери недельное меню для Краснодара с учётом бюджета, калорий и БЖУ и перенеси продукты в доставку."
@@ -18,6 +18,8 @@
     <link rel="stylesheet" href="recipe-browser.css" />
     <link rel="stylesheet" href="ready-food.css" />
     <link rel="stylesheet" href="stock-watch.css" />
+    <link rel="stylesheet" href="grill-prep.css" />
+    <link rel="stylesheet" href="planner-layout.css" />
     <script defer src="stores.js"></script>
     <script defer src="recipe-library.js"></script>
     <script defer src="pantry-recipes.js"></script>
@@ -32,6 +34,8 @@
     <script defer src="store-treats.js"></script>
     <script defer src="protein-repair.js"></script>
     <script defer src="protein-balance.js"></script>
+    <script defer src="weekday-dessert.js"></script>
+    <script defer src="weekday-dessert-view.js"></script>
     <script defer src="recipe-browser.js"></script>
     <script defer src="ready-food.js"></script>
     <script defer src="household.js"></script>
@@ -41,6 +45,8 @@
     <script defer src="vkusvill-cart.js"></script>
     <script defer src="delivery.js"></script>
     <script defer src="retail-basket.js"></script>
+    <script defer src="grill-prep.js"></script>
+    <script defer src="week-summary.js"></script>
     <script defer src="result.js"></script>
     <script defer src="app.js"></script>
   </head>
@@ -54,15 +60,23 @@
           <div class="brand">Рацион Кубани</div>
         </div>
         <nav class="food-navigation" aria-label="Каталоги еды">
-          <button class="catalog-entry" id="open-catalog" type="button" aria-haspopup="dialog" aria-controls="recipe-catalog">
-            Каталог рецептов
+          <button class="catalog-entry" id="open-catalog" type="button" aria-label="Каталог рецептов" aria-haspopup="dialog" aria-controls="recipe-catalog">
+            Рецепты
           </button>
           <button class="catalog-entry" type="button" data-open-ready aria-haspopup="dialog" aria-controls="ready-food">Готовая еда</button>
         </nav>
-        <div id="progress"></div>
       </header>
-      <main id="screen"></main>
-      <footer id="actions" hidden></footer>
+      <div class="planner-layout">
+        <aside class="week-summary" aria-label="Параметры недели">
+          <h2>Параметры недели</h2>
+          <dl id="week-facts"></dl>
+        </aside>
+        <div class="planner-content">
+          <div id="progress"></div>
+          <main id="screen"></main>
+          <footer id="actions" hidden></footer>
+        </div>
+      </div>
     </div>
     <dialog id="recipe-catalog" aria-labelledby="catalog-title">
       <header class="catalog-heading">

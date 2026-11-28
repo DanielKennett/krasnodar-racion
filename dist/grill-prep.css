@@ -1,0 +1,24 @@
+.grill-plan {
+  padding: 12px 15px;
+  margin: 12px 0;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--card, white);
+}
+.grill-plan summary { cursor: pointer; font-weight: 650; }
+.grill-content { padding-top: 10px; }
+.grill-filter { margin: 14px 0 8px; }
+.grill-content .grill-filter { margin-top: 0; }
+.grill-session { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.grill-session h3 { margin: 16px 0 4px; }
+.grill-session h4 { margin: 12px 0 4px; }
+.grill-session p { margin: 4px 0; }
+.grill-batches { padding-inline-start: 19px; margin: 8px 0 12px; }
+.grill-batches li + li { margin-top: 10px; }
+.grill-allocation { margin-top: 5px; font-size: .88rem; }
+.grill-slot { padding: 6px 0; overflow-wrap: anywhere; }
+.grill-storage { margin-bottom: 0; line-height: 1.5; }
+.grill-batches { list-style: none; padding: 0; }
+.grill-batches li { padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); }
+.grill-batch-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 3px 10px; }
+.grill-portions { color: var(--accent); font-size: 13px; font-weight: 700; }
