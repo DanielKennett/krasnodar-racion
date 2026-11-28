@@ -259,14 +259,21 @@
 
   // After changing one ingredient the second has a single feasible gram interval.
   // Calories and whole purchase units bound its upper edge, protein its lower edge.
-  function fitPortions(state, week, day, selected, fitNewMeal = false) {
+  function fitPortions(state, week, day, selected, fitNewMeal = false, previousMeals = null) {
     const vars = variablesFor(state, week, day, selected, fitNewMeal);
     const [kcal, protein] = week.days[day].nutrients;
     const totals = Object.fromEntries(week.basket.lines.map(l => [l.id,l.grams]));
     const currentCost = week.basket.totalKop;
+    const limits = previousMeals?.map((meal, slot) => {
+      const {from,to} = portionMatch(meal, week.days[day].meals[slot]);
+      return {min:exact(from * 0.8 - to), max:exact(from * 1.2 - to)};
+    });
+    const outside = limits?.map((range,slot) => range.min > 0 || range.max < 0 ? slot : -1).filter(slot => slot >= 0);
     let best = null;
     function fitSecond(v, first, firstWeight) {
       const delta = first ? firstWeight - first.current : 0;
+      if (outside?.some(slot => slot !== v.slot && slot !== first?.slot)) return;
+      if (limits && first && first.slot !== v.slot && (delta < limits[first.slot].min || delta > limits[first.slot].max)) return;
       const firstId = first?.id;
       const sameProduct = firstId === v.id;
       const baseKcal = kcal + (first?.kcal || 0) * delta;
@@ -276,8 +283,11 @@
       if (availableKop < 0 || (v.protein === 0 && exact(baseProtein) < dailyProtein)) return;
       const affordableUnits = affordableCount(product, availableKop);
       const otherGrams = totals[v.id] + (sameProduct ? delta : 0) - v.current;
-      const min = Math.max(v.min, v.protein > 0 ? Math.ceil(exact(v.current + (dailyProtein - baseProtein) / v.protein)) : 0);
+      const sameMealDelta = first?.slot === v.slot ? delta : 0;
+      const min = Math.max(v.min, limits ? Math.ceil(exact(v.current + limits[v.slot].min - sameMealDelta)) : 0,
+        v.protein > 0 ? Math.ceil(exact(v.current + (dailyProtein - baseProtein) / v.protein)) : 0);
       const max = Math.min(v.max, Math.floor(exact(affordableUnits * product.unitGrams * product.yieldRate - otherGrams)),
+        limits ? Math.floor(exact(v.current + limits[v.slot].max - sameMealDelta)) : v.max,
         v.kcal > 0 ? Math.floor(exact(v.current + (dailyKcal - baseKcal) / v.kcal)) : v.max);
       if (min > max) return;
       const weight = Math.max(min, Math.min(v.current, max));
@@ -344,23 +354,23 @@
     const previousPortions = {...candidate.adjustments};
     const template = templateFor(source);
     const recipe = recipes[recipeId];
-    if (matchPortion && template.slots[day][slot] !== recipeId && !recipe.published && !recipe.sweetSku) {
+    if (matchPortion && template.slots[day][slot] !== recipeId) {
       const target = portionMatch(before.days[day].meals[slot],makeMeal(recipeId));
       const flexible = Object.entries(recipe.grams).filter(([id]) => !products[id].fixed && id !== 'egg');
       const adjustable = flexible.reduce((sum,[,g]) => sum + g, 0);
       const scale = adjustable ? 1 + (target.from - target.to) / adjustable : 0;
-      if (scale !== 1 && scale >= 0.65 && scale <= 1.5) {
+      const scales = !recipe.published && !recipe.sweetSku && scale !== 1 && scale >= 0.65 && scale <= 1.5 ? [scale,1] : [1];
+      for (const factor of scales) {
         const scaled = normalize(candidate);
-        for (const [id,grams] of flexible) assignGrams(scaled,day,{slot,id},Math.max(0.1,Math.round(grams*scale*10)/10));
-        if (normalize(scaled)) {
-          const trial = evaluateNormalized(scaled);
-          const week = trial.ok ? trial : fitPortions(scaled,trial,day,slot);
-          if (week) {
-            const changes = changedMeals(before,week);
-            if (changes.every(c => portionMatch(c.before,c.after).similar))
-              return {ok:true,reason:'',state:scaled,week,changes};
-          }
-        }
+        if (factor !== 1) for (const [id,grams] of flexible)
+          assignGrams(scaled,day,{slot,id},Math.max(0.1,Math.round(grams*factor*10)/10));
+        if (!normalize(scaled)) continue;
+        const trial = evaluateNormalized(scaled);
+        const week = trial.ok ? trial : fitPortions(scaled,trial,day,slot,true,before.days[day].meals);
+        if (!week || !portionMatch(before.days[day].meals[slot],week.days[day].meals[slot]).closeNutrition) continue;
+        const changes = changedMeals(before,week);
+        if (changes.every(c => portionMatch(c.before,c.after).similar))
+          return {ok:true,reason:'',state:scaled,week,changes};
       }
     }
     for (let i = 0; i < slots.length; i++) {

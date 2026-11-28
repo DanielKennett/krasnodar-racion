@@ -515,7 +515,7 @@
   function cartView(c, current) {
     const cart = current.basket, section = el('section', 'rw-content', el('h2', '', 'Корзина на семь дней'));
     const totals = el('dl', 'rw-totals');
-    for (const [name, value] of [['Продукты', cart.subtotalKop], ['Доставка и сервисный сбор', cart.feesKop], ['Итого', cart.totalKop]]) {
+    for (const [name, value] of [['Продукты', cart.subtotalKop], ['Доставка и сервисный сбор', cart.feesKop], ['Расчётный итог', cart.totalKop]]) {
       totals.append(el('div', '', el('dt', '', name), el('dd', '', money(value))));
     }
     const delivery = el('section','rw-delivery');
@@ -590,8 +590,8 @@
       el('h1', '', c.week.base === 'cold' ? 'Неделя без готовки' : 'Меню на неделю'), dateNavigator(c),
       el('p', 'rw-muted', 'Пятёрочка · цель 1 500 ккал / 160 г белка'));
     const total = button('', 'rw-budget', () => c.setTab('cart'), 'budget');
-    total.append(el('span', '', 'Корзина на неделю'), el('strong', '', money(cart.totalKop)), el('span', '', 'из 2 800 ₽'),
-      el('small', '', (estimated ? 'Есть расчётные цены' : 'Цены исходной корзины') + ' · с доставкой и сбором'));
+    total.append(el('span', '', 'Примерно за неделю'), el('strong', '', money(cart.totalKop)), el('span', '', 'из 2 800 ₽'),
+      el('small', '', (estimated ? 'Оценка по каталогу' : 'По ценам прошлого заказа') + ' · с доставкой и сбором'));
     const published = link('Рецепты с авторами', new URL('#published', location.href).href, 'rw-link');
     const cold = c.week.base === 'cold'
       ? link('Готовые продукты',new URL('#cold',location.href).href,'rw-link')

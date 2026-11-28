@@ -13,6 +13,19 @@ test('portion comparison distinguishes serving weight from calories and protein'
   assert.equal(compare(300,410,4).closeNutrition,false);
 });
 
+test('a similar lunch can be found in the cold rotation without shrinking another meal', () => {
+  const rotation = food().coldRotations.find(menu => menu.slots[0][1] === 'cold-week-salmon-salad');
+  const state = {...rotation, base:'cold', v:1};
+  const before = model().evaluate(state).days[0].meals[1];
+  const viable = Object.entries(food().recipes).some(([id, recipe]) => {
+    if (id === before.id || recipe.slot !== 'lunch' || !recipe.coldReady) return false;
+    const result = model().preview(state,0,1,id,{matchPortion:true});
+    return result.ok && model().portionMatch(before,result.week.days[0].meals[1]).closeNutrition &&
+      result.changes.every(change => model().portionMatch(change.before,change.after).similar);
+  });
+  assert.ok(viable);
+});
+
 test('the two-pack offer applies to the cart only after a second chocolate bar is required', () => {
   const state = model().create('varied');
   const chocolate = week => week.basket.lines.find(line => line.id === 'chocolate');

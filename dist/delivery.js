@@ -153,11 +153,11 @@
     if (lavka) direct.searchParams.set('alice_deeplink',JSON.stringify({text:request}));
     const fitsLink = direct.href.length < 32000;
     const note = lavka ? 'Кнопка передаст список агенту Яндекс Лавки. Он подберёт товары по адресу доставки и предложит корзину для проверки.' :
-      'Список скопируется. Вставь его в задачу Алисы и отправь. Когда Алиса добавит товары, открой корзину из её ответа.';
+      'Вставь скопированный список в задачу Алисы и отправь. Алиса проверит товары и итог в Яндекс Еде.';
     const hint = node('p','note',fitsLink ? note : 'Список слишком длинный для передачи по ссылке. Скопируй его целиком и отправь в чат выбранного сервиса.');
     if (!lavka) {
       hint.classList.add('alice-manual');
-      panel.append(node('p','note alice-auto','Алиса получит список и соберёт товары через Яндекс Еду. Открой корзину из её ответа.'));
+      panel.append(node('p','note alice-auto','Кнопка отправит список Алисе. Она проверит наличие, скидки и итог в Яндекс Еде.'));
     }
     panel.append(hint);
     const actions = node('div','delivery-actions');
