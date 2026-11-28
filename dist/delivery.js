@@ -101,6 +101,8 @@
     const request = [
       lavka ? 'Собери корзину в Яндекс Лавке в Краснодаре.' : 'Собери предварительную корзину через «Магазины в Яндекс Еде».',
       'Выбранный магазин — ' + [branchName,address].filter(Boolean).join(', ') + '. Используй сохранённый адрес доставки.',
+      state.deliveryAddress ? 'Выбери сохранённый адрес доставки, соответствующий этому адресу: ' + state.deliveryAddress + '.' : '',
+      state.existingCheckout ? 'Сначала сверь существующую корзину этого магазина: ' + state.existingCheckout + '. Если все позиции совпадают, верни ссылку и итог без изменений.' : '',
       family ? 'Сначала проверь полную неделю в «Магните Семейном», включая выбранный готовый салат. Учитывай, что у обычного «Магнита» отдельная витрина. Если весь список недоступен или превышает бюджет, собери полный вариант в «Пятёрочке».' : '',
       state.budget > 0 ? 'Мой бюджет на продукты на неделю — ' + formatter.format(state.budget) + ' ₽.' : '',
       state.hasLimit && state.kcalLimit > 0 ? 'Лимит на день — ' + formatter.format(state.kcalLimit) + ' ккал.' : '',
@@ -267,6 +269,10 @@
       if (cart.v !== 1 || !['Магнит','Пятёрочка'].includes(cart.store) ||
           !validNumber(cart.budget, 1000000) || !validNumber(cart.kcal, 20000) || !validNumber(cart.protein, 1000) ||
           !Array.isArray(cart.items) || !cart.items.length || cart.items.length > 100) throw new Error();
+      if (cart.deliveryAddress !== undefined && (typeof cart.deliveryAddress !== 'string' ||
+          !/^[\p{L}\p{N}][\p{L}\p{N} .,/–—-]{1,149}$/u.test(cart.deliveryAddress))) throw new Error();
+      if (cart.placeSlug !== undefined && (typeof cart.placeSlug !== 'string' ||
+          !/^[a-z0-9_]{1,90}$/.test(cart.placeSlug))) throw new Error();
       const lines = [], names = new Set(), list = node('ul','delivery-products');
       let total = 0;
       for (const row of cart.items) {
@@ -285,9 +291,12 @@
       }
       const panel = node('div','delivery-panel');
       content.append(node('p','delivery-estimate',cart.store + ' · товары на ' + formatter.format(total / 100) + ' ₽'),
-        node('p','fine','Цены из меню. Лимит с доставкой и сборами — ' + formatter.format(cart.budget) + ' ₽.'), list, panel);
+        node('p','fine','Цены из меню. Лимит с доставкой и сборами — ' + formatter.format(cart.budget) + ' ₽.'));
+      if (cart.deliveryAddress) content.append(node('p','fine','Доставка — ' + cart.deliveryAddress));
+      content.append(list, panel);
       const settings = {stores:[cart.store], budget:cart.budget, hasLimit:true, kcalLimit:cart.kcal,
-        hasMacros:true, macroLimits:{protein:{min:cart.protein}}};
+        hasMacros:true, macroLimits:{protein:{min:cart.protein}}, deliveryAddress:cart.deliveryAddress,
+        existingCheckout: cart.placeSlug && 'https://eda.yandex.ru/checkout?placeSlug=' + cart.placeSlug};
       yandexHandoff(panel, settings, null, null, 'Список продуктов и ориентиры цен из меню:\n' + lines.join('\n'), 'eda');
     } catch {
       content.replaceChildren(node('p','note','Не удалось прочитать список продуктов из ссылки. Открой исходное меню и перейди к корзине ещё раз.'));
