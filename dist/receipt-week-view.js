@@ -358,7 +358,7 @@
         const trial = preview(option.value);
         if (!trial.ok) { unavailable.push(option); continue; }
         const size = model().portionMatch(meal,trial.week.days[c.day].meals[slot]);
-        const suitable = size.similar &&
+        const suitable = size.similar && size.closeNutrition &&
           trial.changes.every(change => model().portionMatch(change.before,change.after).similar);
         (suitable ? similar : other).push({option,size});
       }
@@ -372,12 +372,12 @@
       }
       const groups = [];
       if (similar.length) groups.push(group('Похожая порция',similar.sort(compare).map(row=>row.option)));
-      if (showAll.checked && other.length) groups.push(group('Другой размер порции',other.sort(compare).map(row=>row.option)));
+      if (showAll.checked && other.length) groups.push(group('Отличаются по весу или питательности',other.sort(compare).map(row=>row.option)));
       if (showAll.checked && unavailable.length) groups.push(group('Вне лимитов',unavailable));
       select.replaceChildren(...groups);
       if (manuallySelected && previous && Array.from(select.options).some(o=>o.value===previous)) select.value = previous;
       select.disabled = !select.options.length;
-      status.textContent = similar.length ? 'Похожий вес (±20%). Калории, белок и бюджет недели учтены.' :
+      status.textContent = similar.length ? 'Вес в пределах ±20%, калории и белок близки к исходной порции.' :
         'Похожей порции в пределах лимитов нет.' + (showAll.checked ? '' : ' Можно посмотреть все варианты.');
       update();
     }

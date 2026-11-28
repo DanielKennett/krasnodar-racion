@@ -321,9 +321,11 @@
     const mass = meal => Object.values(meal.grams).reduce((sum, grams) => sum + grams, 0);
     const from = mass(before), to = mass(after);
     const difference = Math.abs(to - from) / from;
+    const closeNutrition = Math.abs(after.nutrients[0] - before.nutrients[0]) <= Math.max(40,before.nutrients[0]*0.3) &&
+      Math.abs(after.nutrients[1] - before.nutrients[1]) <= Math.max(6,before.nutrients[1]*0.3);
     const nutritionGap = [0, 1].reduce((sum, i) => sum +
       Math.abs(after.nutrients[i] - before.nutrients[i]) / Math.max(i === 0 ? 50 : 5, before.nutrients[i]), 0);
-    return {from, to, similar: exact(difference) <= 0.2, difference, nutritionGap};
+    return {from, to, similar: exact(difference) <= 0.2, closeNutrition, difference, nutritionGap};
   }
 
   function preview(raw, day, slot, recipeId, {changeLunch = false, matchPortion = false} = {}) {

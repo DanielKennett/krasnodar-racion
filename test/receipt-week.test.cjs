@@ -3,6 +3,16 @@ const assert = require('node:assert/strict');
 const model = () => require('../dist/receipt-week-model');
 const food = () => require('../dist/receipt-week-food');
 
+test('portion comparison distinguishes serving weight from calories and protein', () => {
+  const lunch = {grams:{fish:200,side:100},nutrients:[410,32,12,41]};
+  const compare = (grams,kcal,protein) => model().portionMatch(lunch,{grams:{dish:grams},nutrients:[kcal,protein,0,0]});
+  assert.equal(compare(360,410,32).similar,true);
+  assert.equal(compare(361,410,32).similar,false);
+  assert.equal(compare(300,385,30).closeNutrition,true);
+  assert.equal(compare(300,750,30).closeNutrition,false);
+  assert.equal(compare(300,410,4).closeNutrition,false);
+});
+
 test('the two-pack offer applies to the cart only after a second chocolate bar is required', () => {
   const state = model().create('varied');
   const chocolate = week => week.basket.lines.find(line => line.id === 'chocolate');

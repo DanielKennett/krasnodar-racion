@@ -143,7 +143,8 @@ def check_published_cold(browser, base):
             const before = ReceiptWeekModel.evaluate(week).days[0].meals[1];
             for (const id of ids) {
                 const trial = ReceiptWeekModel.preview(week,0,1,id,{matchPortion:true});
-                if (!trial.ok || !ReceiptWeekModel.portionMatch(before,trial.week.days[0].meals[1]).similar ||
+                if (!trial.ok || !ReceiptWeekModel.portionMatch(before,trial.week.days[0].meals[1]).closeNutrition ||
+                    !ReceiptWeekModel.portionMatch(before,trial.week.days[0].meals[1]).similar ||
                     trial.changes.some(c => !ReceiptWeekModel.portionMatch(c.before,c.after).similar))
                     throw Error('Suggested replacement exceeds the portion or week limits');
             }
