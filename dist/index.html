@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="stock-watch.css" />
     <link rel="stylesheet" href="grill-prep.css" />
     <link rel="stylesheet" href="planner-layout.css" />
+    <link rel="stylesheet" href="receipt-week.css" />
     <script defer src="stores.js"></script>
     <script defer src="recipe-library.js"></script>
     <script defer src="kitchen-recipes.js"></script>
@@ -53,6 +54,14 @@
     <script defer src="grill-prep.js"></script>
     <script defer src="week-summary.js"></script>
     <script defer src="result.js"></script>
+    <script defer src="receipt-week-original.js"></script>
+    <script defer src="receipt-week-recipes.js"></script>
+    <script defer src="receipt-week-portions.js"></script>
+    <script defer src="receipt-week-alternatives.js"></script>
+    <script defer src="receipt-week-food.js"></script>
+    <script defer src="receipt-week-model.js"></script>
+    <script defer src="receipt-week-view.js"></script>
+    <script defer src="receipt-week.js"></script>
     <script defer src="app.js"></script>
   </head>
   <body>
@@ -70,13 +79,16 @@
           </button>
           <div class="brand">Рацион Кубани</div>
         </div>
-        <nav class="food-navigation" aria-label="Каталоги еды">
+        <nav class="food-navigation" aria-label="Меню и каталоги еды">
+          <a class="catalog-entry" id="open-receipt-week" href="?week=2026-11-28">Моя неделя</a>
           <button class="catalog-entry" id="open-catalog" type="button" aria-label="Каталог рецептов" aria-haspopup="dialog" aria-controls="recipe-catalog">
             Рецепты
           </button>
           <button class="catalog-entry" type="button" data-open-ready aria-haspopup="dialog" aria-controls="ready-food">Готовая еда</button>
         </nav>
       </header>
+      <aside id="week-notice" class="week-notice" aria-live="polite" hidden></aside>
+      <main id="receipt-week" aria-label="Моя неделя" hidden></main>
       <div class="planner-layout">
         <aside class="week-summary" aria-label="Параметры недели">
           <h2>Параметры недели</h2>

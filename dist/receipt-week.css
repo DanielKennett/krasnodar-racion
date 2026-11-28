@@ -1,0 +1,148 @@
+#receipt-week { --rw-green:#245840; --rw-pale:#eef3ea; --rw-line:#d5ded3; padding:16px 0 22px; color:var(--ink); }
+#receipt-week :where(button,input,select,a) { font:inherit; }
+#receipt-week :where(button,input,select,summary,a):focus-visible { outline:3px solid #476f41; outline-offset:2px; }
+#receipt-week h2,#receipt-week h3,#receipt-week h4 { margin:0; }
+#receipt-week h2 { font-weight:660; font-size:22px; letter-spacing:-.035em; }
+#receipt-week h3 { font-weight:650; font-size:18px; letter-spacing:-.025em; }
+.rw-muted,.rw-footnote,.rw-meal-meta { color:var(--muted); }
+.rw-footnote { font-size:13px; line-height:1.5; }
+.rw-hero,.rw-hero-copy { display:grid; gap:9px; min-width:0; }
+.rw-hero { gap:14px; }
+.rw-breadcrumb { display:flex; align-items:center; gap:9px; font-size:13px; color:var(--muted); }
+#receipt-week .rw-link { display:inline-flex; align-items:center; min-height:36px; padding:0; border:0; background:transparent; color:var(--rw-green); font-size:14px; font-weight:610; text-align:start; text-underline-offset:3px; text-decoration:underline; text-decoration-color:#b4c4b4; }
+#receipt-week .rw-link:hover { text-decoration-color:currentColor; }
+#receipt-week .rw-breadcrumb .rw-link { min-height:25px; font-size:13px; font-weight:520; }
+#receipt-week h1 { font-size:clamp(25px,3.3vw,32px); font-weight:670; letter-spacing:-.04em; margin:0; }
+.rw-date-nav { display:inline-flex; align-items:center; justify-self:start; gap:3px; }
+#receipt-week .rw-arrow,#receipt-week .rw-close { border:1px solid var(--rw-line); border-radius:8px; background:var(--card); color:var(--rw-green); display:grid; place-content:center; width:36px; height:36px; padding:0; font-size:24px; line-height:1; }
+#receipt-week .rw-arrow:disabled { opacity:.45; }
+.rw-date-nav label { position:relative; padding:7px 9px; border-radius:6px; color:var(--rw-green); font-weight:650; }
+.rw-date-nav label:focus-within { outline:2px solid currentColor; outline-offset:1px; }
+.rw-date-nav input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.rw-date-nav input::-webkit-calendar-picker-indicator { position:absolute; inset:0; width:100%; height:100%; cursor:pointer; }
+.rw-hero-copy > p { font-size:14px; line-height:1.5; }
+#receipt-week .rw-budget { display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:2px 9px; min-width:0; border:1px solid #cbd9cc; border-radius:12px; padding:13px 16px; background:var(--rw-pale); color:#234c37; text-align:start; }
+.rw-budget > span:first-child,.rw-budget small { grid-column:1/-1; }
+.rw-budget > span { font-size:13px; font-weight:590; }
+.rw-budget strong { font-size:clamp(21px,3vw,26px); font-weight:660; line-height:1.2; letter-spacing:-.04em; }
+.rw-budget small { font-size:12px; padding-top:3px; }
+.rw-actions { display:flex; align-items:center; flex-wrap:wrap; gap:4px 16px; margin:14px 0; }
+#receipt-week .rw-primary { display:inline-flex; align-items:center; justify-content:center; min-height:43px; max-width:100%; padding:9px 14px; background:var(--rw-green); color:#fff; border:1px solid transparent; border-radius:8px; font-size:14px; font-weight:640; text-align:center; text-decoration:none; }
+#receipt-week .rw-primary:enabled:hover,#receipt-week a.rw-primary:hover { background:#143e29; }
+#receipt-week .rw-primary:disabled { color:#506052; background:#dde4db; }
+.rw-share-note:not(:empty) { margin:8px 0; font-size:14px; }
+.rw-tabs { position:sticky; top:0; z-index:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-block-end:1px solid var(--rw-line); background:var(--bg); }
+.rw-menu,.rw-content,.rw-days { scroll-margin-top:50px; }
+#receipt-week .rw-tabs button { min-height:44px; padding:0 4px; border:0; border-bottom:3px solid transparent; background:none; color:var(--muted); font-size:15px; font-weight:610; }
+#receipt-week .rw-tabs button[aria-pressed=true] { color:var(--rw-green); border-color:currentColor; }
+.rw-days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; margin:16px 0; }
+#receipt-week .rw-day { display:grid; place-content:center; gap:1px; min-height:49px; padding:3px 0; border:1px solid var(--rw-line); border-radius:8px; background:var(--card); color:var(--ink); line-height:1.15; }
+.rw-day span { font-size:12px; text-transform:capitalize; }
+.rw-day strong { font-size:16px; font-weight:650; }
+#receipt-week .rw-day[aria-pressed=true] { color:white; background:var(--rw-green); border-color:var(--rw-green); }
+.rw-day-title::first-letter { text-transform:uppercase; }
+.rw-nutrients { margin:10px 0 14px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:3px; }
+.rw-nutrients > div { padding:0 8px; border-left:1px solid var(--rw-line); }
+.rw-nutrients > div:first-child { padding-left:0; border:0; }
+.rw-nutrients dt { color:var(--muted); font-size:12px; }
+.rw-nutrients dd { margin:0; font-size:clamp(15px,3vw,21px); font-weight:630; white-space:nowrap; letter-spacing:-.035em; }
+.rw-nutrients small { font-size:11px; letter-spacing:0; font-weight:510; }
+.rw-meals { display:grid; gap:10px; margin-bottom:12px; }
+.rw-meal,.rw-batch,.rw-product { min-width:0; padding:14px; border:1px solid var(--rw-line); border-radius:10px; overflow-wrap:anywhere; background:var(--card); }
+.rw-meal { display:flex; flex-direction:column; gap:8px; }
+.rw-meal-meta { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; font-size:12px; }
+.rw-slot { color:var(--rw-green); font-weight:670; }
+.rw-meal-meta > :last-child { margin-left:auto; }
+.rw-ingredients { display:flex; flex-wrap:wrap; gap:3px 0; margin:0; padding:0; list-style:none; color:var(--muted); font-size:14px; }
+.rw-ingredients li:not(:last-child)::after { content:'·'; padding:0 6px; color:#879288; }
+.rw-ingredients strong { color:var(--ink); font-weight:580; white-space:nowrap; }
+.rw-meal-footer { margin-top:auto; display:grid; grid-template-columns:1fr auto; align-items:start; gap:0 8px; }
+.rw-details summary,.rw-preview-day summary { cursor:pointer; }
+.rw-details > summary { min-height:37px; padding:8px 0; color:var(--rw-green); font-size:14px; font-weight:610; }
+.rw-meal-footer:has(details[open]) { grid-template-columns:1fr; }
+.rw-meal-footer > button { justify-self:end; }
+.rw-details p { margin:4px 0 8px; }
+.rw-table { width:100%; border-collapse:collapse; font-size:14px; font-variant-numeric:tabular-nums; }
+.rw-table th,.rw-table td { border-bottom:1px solid var(--rw-line); padding:5px 3px; text-align:right; }
+.rw-table th:first-child { text-align:left; }
+.rw-table th { font-weight:580; }
+.rw-table thead { color:var(--muted); }
+.rw-content { padding:17px 0 0; display:grid; gap:12px; }
+.rw-content > .rw-primary { justify-self:start; }
+.rw-section-head,.rw-product-head { display:flex; align-items:baseline; justify-content:space-between; gap:4px 12px; }
+.rw-section-head { flex-wrap:wrap; }
+.rw-section-head > span { font-size:13px; }
+.rw-batch-quantity { font-weight:650; margin:8px 0 4px; color:var(--rw-green); }
+.rw-batch > .rw-details { border-top:1px solid var(--rw-line); }
+.rw-batch > p + .rw-details { margin-top:10px; }
+.rw-batch .rw-details[open] { padding-bottom:8px; }
+.rw-portions { display:grid; gap:8px; }
+.rw-portions > div { padding:7px 0; }
+.rw-portions > div + div { border-top:1px solid var(--rw-line); }
+.rw-portions span { font-size:12px; }
+.rw-portions .rw-ingredients,.rw-portions p { font-size:13px; }
+.rw-cooked-list,.rw-changes { padding:0; margin:7px 0; list-style:none; font-size:14px; }
+.rw-cooked-list li { display:grid; grid-template-columns:1fr auto; align-items:start; column-gap:8px; border-top:1px solid var(--rw-line); padding:6px 0; }
+.rw-cooked-list small { display:block; color:var(--muted); }
+.rw-cooked-list output { font-weight:650; }
+#receipt-week .rw-field { display:grid; gap:4px; color:var(--muted); font-size:13px; font-weight:550; }
+#receipt-week .rw-field input,#receipt-week .rw-field select { display:block; min-width:0; width:100%; max-width:100%; min-height:43px; padding:7px 9px; border:1px solid #a9b6a9; border-radius:7px; background:white; color:var(--ink); font:inherit; font-size:16px; }
+.rw-batch .rw-field { max-width:275px; }
+.rw-totals { margin:0; padding:10px 14px; border:1px solid var(--rw-line); border-radius:10px; background:var(--rw-pale); }
+.rw-totals div { display:flex; justify-content:space-between; gap:10px; padding:4px 0; }
+.rw-totals :is(dt,dd) { margin:0; }
+.rw-totals div:last-child { margin-top:3px; padding-top:8px; border-top:1px solid var(--rw-line); font-weight:650; }
+.rw-products { display:grid; gap:8px; }
+.rw-product-head strong { white-space:nowrap; }
+#receipt-week .rw-product h3 { font-size:16px; }
+.rw-product > p,.rw-sources { font-size:13px; margin:4px 0; }
+.rw-product .rw-offer { color:var(--rw-green); font-weight:620; }
+.rw-sources a { margin-right:12px; }
+body:has(.rw-dialog[open]) { overflow:hidden; }
+.rw-dialog { margin:auto; padding:0; width:min(540px,calc(100% - 24px)); max-width:100%; max-height:calc(100dvh - 32px); border:1px solid var(--rw-line); border-radius:14px; color:var(--ink); background:var(--bg); }
+.rw-dialog[open] { display:flex; flex-direction:column; }
+.rw-dialog::backdrop { background:rgba(25,38,27,.62); }
+.rw-dialog-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 16px; border-bottom:1px solid var(--rw-line); background:white; }
+.rw-dialog-head .rw-close { flex:none; }
+.rw-dialog-body { display:grid; gap:13px; padding:15px 16px max(18px,env(safe-area-inset-bottom)); overflow-y:auto; overscroll-behavior:contain; }
+.rw-dialog-body > .rw-primary { width:100%; }
+.rw-compare-price { background:var(--rw-pale); padding:10px 12px; border-radius:7px; }
+.rw-compare-price span { color:var(--muted); font-size:13px; }
+.rw-compare-price strong { color:var(--rw-green); }
+.rw-preview-day { border-bottom:1px solid var(--rw-line); }
+.rw-preview-day summary { padding:7px 0; }
+.rw-preview-day ul { margin:1px 0 8px; padding-left:22px; font-size:14px; }
+.rw-swap-preview { display:grid; gap:12px; }
+.rw-comparison p { margin-top:4px; }
+.rw-changes { margin:0; }
+.rw-changes li + li { margin-top:7px; }
+.rw-message { border-left:3px solid #a96520; background:#fff1dc; padding:8px 10px; }
+@media (min-width:700px) {
+  #receipt-week { padding-top:22px; }
+  .rw-hero { grid-template-columns:minmax(0,1fr) 285px; align-items:end; gap:24px; }
+  #receipt-week .rw-budget { padding:20px; }
+  .rw-tabs { display:flex; gap:12px; }
+  #receipt-week .rw-tabs button { min-width:105px; }
+  .rw-days { max-width:600px; }
+  .rw-nutrients { max-width:600px; }
+  .rw-meals,.rw-products { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+  .rw-meal { padding:17px; }
+  .rw-content { max-width:850px; }
+  .rw-batch { padding:17px 20px; }
+  .rw-menu > .rw-details { max-width:600px; }
+}
+@media (max-width:359px) {
+  .rw-nutrients > div { padding-inline:4px; }
+  .rw-meal { padding:11px; }
+  .rw-actions { gap:2px 10px; }
+  .rw-dialog { width:calc(100% - 12px); }
+  .rw-dialog-body,.rw-dialog-head { padding-inline:12px; }
+}
+@media (max-width:699px) {
+  #receipt-week { padding-top:9px; }
+  .rw-hero { gap:9px; }
+  .rw-hero-copy { gap:5px; }
+  #receipt-week .rw-budget { padding:9px 12px; }
+  .rw-actions { margin:9px 0 5px; }
+  .rw-days { margin:11px 0; }
+}

@@ -9,6 +9,7 @@ from threading import Thread
 from urllib.parse import parse_qs, quote, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
+from smoke_receipt_week import check_receipt_week
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -217,6 +218,7 @@ def smoke(site):
                 page.close()
             check_yandex_handoff(browser, base)
             check_cooking_tools(browser, base)
+            check_receipt_week(browser, base)
             check_catalog_refresh(browser, base)
         finally:
             browser.close()

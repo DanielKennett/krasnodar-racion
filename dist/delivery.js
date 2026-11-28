@@ -269,13 +269,15 @@
       if (cart.v !== 1 || !['Магнит','Пятёрочка'].includes(cart.store) ||
           !validNumber(cart.budget, 1000000) || !validNumber(cart.kcal, 20000) || !validNumber(cart.protein, 1000) ||
           !Array.isArray(cart.items) || !cart.items.length || cart.items.length > 100) throw new Error();
+      if (cart.packs !== undefined && (!Array.isArray(cart.packs) || cart.packs.length !== cart.items.length)) throw new Error();
+      if (cart.feesKop !== undefined && (!Number.isSafeInteger(cart.feesKop) || cart.feesKop < 0 || cart.feesKop > 1000000)) throw new Error();
       if (cart.deliveryAddress !== undefined && (typeof cart.deliveryAddress !== 'string' ||
           !/^[\p{L}\p{N}][\p{L}\p{N} .,/–—-]{1,149}$/u.test(cart.deliveryAddress))) throw new Error();
       if (cart.placeSlug !== undefined && (typeof cart.placeSlug !== 'string' ||
           !/^[a-z0-9_]{1,90}$/.test(cart.placeSlug))) throw new Error();
       const lines = [], names = new Set(), list = node('ul','delivery-products');
       let total = 0;
-      for (const row of cart.items) {
+      for (const [index, row] of cart.items.entries()) {
         if (!Array.isArray(row) || row.length !== 3) throw new Error();
         const [name, grams, priceKop] = row;
         if (typeof name !== 'string' || !/^[\p{L}\p{N}][\p{L}\p{N} .,()%+«»/–—-]{0,109}$/u.test(name) ||
@@ -283,7 +285,11 @@
             !validNumber(priceKop, 100000000)) throw new Error();
         names.add(name);
         total += priceKop;
-        const amount = formatter.format(grams) + ' г · ' + formatter.format(priceKop / 100) + ' ₽';
+        const pack = cart.packs?.[index];
+        if (pack != null && (!Array.isArray(pack) || pack.length !== 2 || !Number.isSafeInteger(pack[0]) ||
+            !validNumber(pack[0],100000) || !validNumber(pack[1],1000000) || Math.abs(pack[0]*pack[1] - grams) > 0.01)) throw new Error();
+        const quantity = pack ? formatter.format(pack[0]) + ' уп. × ' + formatter.format(pack[1]) + ' г' : formatter.format(grams) + ' г';
+        const amount = quantity + ' · ' + formatter.format(priceKop / 100) + ' ₽';
         const li = node('li');
         li.append(node('span','',name), node('span','fine',amount));
         list.append(li);
@@ -291,7 +297,10 @@
       }
       const panel = node('div','delivery-panel');
       content.append(node('p','delivery-estimate',cart.store + ' · товары на ' + formatter.format(total / 100) + ' ₽'),
-        node('p','fine','Цены из меню. Лимит с доставкой и сборами — ' + formatter.format(cart.budget) + ' ₽.'));
+        node('p','fine',(cart.estimated === true ? 'В списке есть ориентировочные цены. ' : 'Цены из меню. ') +
+          'Лимит с доставкой и сборами — ' + formatter.format(cart.budget) + ' ₽.'));
+      if (cart.feesKop !== undefined) content.append(node('p','fine','Со сборами из расчёта недели — ' +
+        formatter.format((total + cart.feesKop) / 100) + ' ₽.'));
       if (cart.deliveryAddress) content.append(node('p','fine','Доставка — ' + cart.deliveryAddress));
       content.append(list, panel);
       const settings = {stores:[cart.store], budget:cart.budget, hasLimit:true, kcalLimit:cart.kcal,

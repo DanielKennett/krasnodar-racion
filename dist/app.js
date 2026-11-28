@@ -100,6 +100,7 @@ function budgetHint() {
     num(range.max) + " ₽";
 }
 function render() {
+  if (document.getElementById('receipt-week')?.hidden === false) return;
   const i = state.step;
   updateWeekSummary(state);
   back.hidden = i === 0 && !state.resultEditBackup;
@@ -598,4 +599,5 @@ window.addEventListener('storage',e => {
   }
   if (window.PantryLedger && e.key === PantryLedger.storageKey && state.step === steps.length) render();
 });
+window.addEventListener('receipt-week-closed', render);
 render();
