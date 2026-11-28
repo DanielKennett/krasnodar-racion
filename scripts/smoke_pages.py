@@ -10,6 +10,7 @@ from urllib.parse import parse_qs, quote, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 from smoke_receipt_week import check_receipt_week
+from smoke_published import check_published_cold
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -219,6 +220,7 @@ def smoke(site):
             check_yandex_handoff(browser, base)
             check_cooking_tools(browser, base)
             check_receipt_week(browser, base)
+            check_published_cold(browser, base)
             check_catalog_refresh(browser, base)
         finally:
             browser.close()

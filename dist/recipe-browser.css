@@ -152,3 +152,72 @@ html:has(.indulgence-panel) { scroll-padding-bottom: calc(108px + env(safe-area-
   .catalog-entry { font-size: 11px; }
   .catalog-thumb { width: 53px; height: 63px; }
 }
+
+.catalog-collections { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+.catalog-collections button, .pub-more, .pub-action {
+  padding: 8px 12px;
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffdf9;
+  color: #68432e;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+}
+.catalog-collections button[aria-pressed=true], .pub-action { color: #723817; border-color: #dda687; background: #fff0e2; }
+.pub-action:hover, .pub-more:hover, .catalog-collections button:hover { background: #ffe8d6; }
+.pub-search { display: grid; grid-template-columns: 1fr; margin-bottom: 12px; }
+.pub-shelf { margin: 0 0 15px; padding: 0 0 14px; border-bottom: 1px solid var(--line); }
+.pub-section-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin: 10px 0; }
+.pub-section-title { margin: 0; font-size: 17px; line-height: 1.24; letter-spacing: -.2px; }
+.pub-count { color: #65584d; font-size: 13px; white-space: nowrap; }
+#recipe-catalog #pub-category { width: auto; max-width: 55%; min-height: 35px; font-size: 13px; }
+.pub-controls { display: grid; grid-template-columns: 1fr; margin-bottom: 10px; gap: 5px; }
+.pub-selects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pub-selects label { min-width: 0; }
+.pub-fit { align-items: center; line-height: 1.35; padding: 5px 0; }
+.pub-fit input { flex: none; }
+.pub-products, .pub-recipes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: start; }
+.pub-products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pub-product summary { padding: 11px; }
+.pub-product .catalog-name { font-size: 15px; }
+.pub-products > p { grid-column: 1/-1; }
+.pub-more { display: block; margin: 7px 0 0; min-height: 33px; padding: 5px 10px; font-size: 13px; }
+.pub-more[hidden] { display: none; }
+.pub-body { line-height: 1.45; overflow-wrap: anywhere; }
+.pub-body .catalog-ingredients { margin-bottom: 8px; }
+.pub-body .catalog-ingredients li { align-items: start; }
+.pub-body .catalog-ingredients span:last-child { white-space: normal; text-align: right; }
+.pub-body h4 { margin: 12px 0 3px; font-size: 14px; }
+.pub-body h4:first-child, .pub-body p:first-child { margin-top: 0; }
+.pub-method { margin: 4px 0; }
+.pub-detail, .pub-macros { margin: 5px 0; color: #625448; font-size: 13px; }
+.pub-macros { color: #58412e; font-weight: 650; }
+.pub-source { display: inline-block; margin: 2px 10px 3px 0; color: #814321; text-underline-offset: 3px; }
+.pub-action { display: block; margin-top: 10px; }
+.pub-week-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; }
+.pub-week-actions button { min-height: 38px; margin: 0; font-size: 14px; }
+.pub-branch { margin: 6px 0 12px; border-color: #d8c8bc; }
+.pub-branch-list { list-style: none; padding: 0; margin: 4px 0; }
+.pub-branch-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0 12px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.pub-branch-row a { margin-right: 0; }
+.pub-branch .pub-more { margin: 6px 0; }
+@media (max-width: 660px) {
+  .pub-products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pub-recipes { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 440px) {
+  .pub-controls { display: block; }
+  .pub-selects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pub-selects label:last-child { grid-column: 1/-1; }
+  .pub-search { grid-template-columns: 1fr; }
+  .pub-products { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .pub-product summary { padding: 8px 11px; }
+  .pub-product .catalog-card-heading { grid-template-columns: minmax(0, 1fr) auto; column-gap: 5px; align-items: end; }
+  .pub-product .catalog-meta { grid-column: 1/-1; }
+  .pub-product .catalog-name { margin: 2px 0; }
+  .pub-product .catalog-facts { align-self: center; font-size: 12px; }
+  .pub-fit { margin-top: 3px; }
+}

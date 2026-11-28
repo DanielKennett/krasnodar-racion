@@ -1,6 +1,6 @@
 (function (root) {
   'use strict';
-  const labels = ['Завтрак', 'Обед', 'Ужин', 'Десерт'];
+  const labels = ['Завтрак', 'Обед', 'Ужин', 'Перекус'];
   const tabs = {menu: 'Меню', prep: 'Заготовки', cart: 'Корзина'};
   const batchMethods = {
     fish: 'Разморозь минтай в холодильнике. Удали кости, разложи филе в один слой и припусти под крышкой с небольшим количеством воды до 63 °C в центре. Сохрани кусочки целыми для раскладки по блюдам.',
@@ -130,12 +130,15 @@
       el('p', '', money(before), ' → ', el('strong', '', money(after))));
   }
   function priceOrigin(cart) {
-    return cart.lines.some(line => line.estimated) ? 'Часть цен ориентировочная.' : 'Цены из исходной корзины.';
+    return cart.lines.some(line => line.estimated)
+      ? 'Расчёт по корзине и публичным витринам. Цена и наличие в Яндекс Еде зависят от адреса доставки.'
+      : 'Цены из исходной корзины.';
   }
   function presetDialog(host, c, current, base) {
     const candidate = model().create(base), preview = model().evaluate(candidate);
     const varied = base === 'varied';
-    const {body, dialog} = makeDialog(host, varied ? 'Разнообразить неделю' : 'Вернуть исходное меню', 'preset');
+    const cold = base === 'cold';
+    const {body, dialog} = makeDialog(host, cold ? 'Неделя без готовки' : varied ? 'Разнообразить неделю' : 'Вернуть исходное меню', cold ? 'cold-mode' : 'preset');
     body.append(el('p', '', 'Выбранный вариант заменит меню на все семь дней.'), priceComparison(current.basket.totalKop, preview.basket.totalKop),
       el('p', 'rw-footnote', priceOrigin(preview.basket)));
     const list = el('div', 'rw-preview-days');
@@ -145,14 +148,23 @@
       if (i === c.day) row.open = true;
       list.append(row);
     });
-    body.append(el('h3', '', 'Что приготовить'), list, el('h3', '', 'КБЖУ по дням'), weekTable(preview.days, c.date));
-    const confirm = button(varied ? 'Применить на семь дней' : 'Вернуть меню из корзины', 'rw-primary', () => {
+    body.append(el('h3', '', cold ? 'Что открыть и подать' : 'Что приготовить'), list, el('h3', '', 'КБЖУ по дням'), weekTable(preview.days, c.date));
+    const confirm = button(base === 'original' ? 'Вернуть меню из корзины' : 'Применить на семь дней', 'rw-primary', () => {
       dialog.close();
       c.setWeek(candidate);
     });
     confirm.disabled = !preview.ok;
     if (!preview.ok) body.append(el('p', 'rw-message', preview.reason));
     body.append(confirm);
+    if (cold) {
+      body.append(button('Подобрать один приём пищи в текущий бюджет','rw-link',() => {
+        dialog.close();
+        history.replaceState(history.state,'',location.pathname + location.search + '#cold');
+        window.dispatchEvent(new Event('hashchange'));
+        const fit = document.getElementById('pub-fit');
+        if (fit && !fit.checked) fit.click();
+      }),button('Оставить текущую неделю','rw-link',() => dialog.close()));
+    }
     dialog.showModal();
   }
   function alteredPortions(changes) {
@@ -168,15 +180,22 @@
     }
     return list;
   }
-  function swapDialog(host, c, current, slot) {
+  function sourceLine(recipe) {
+    const credit = recipe.author === recipe.publisher ? recipe.author : recipe.author + ' · ' + recipe.publisher;
+    const a = link(credit, recipe.url, 'rw-link');
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    return el('p', 'rw-footnote', 'Оригинал — ', a);
+  }
+  function swapDialog(host, c, current, slot, requestedId) {
     const day = current.days[c.day], meal = day.meals[slot];
-    const {body, dialog} = makeDialog(host, slot === 3 ? 'Заменить десерт' : 'Заменить блюдо', 'swap-' + slot);
+    const {body, dialog} = makeDialog(host, slot === 3 ? 'Заменить перекус' : 'Заменить блюдо', 'swap-' + slot);
     const select = el('select'), original = new Set(food().original.flat());
     const candidateIds = [food().varied[c.day][slot], ...Object.keys(food().recipes).sort((a, b) => original.has(a) - original.has(b))];
     for (const id of new Set(candidateIds)) {
       const recipe = food().recipes[id];
-      if (id === meal.id || recipe.slot !== food().recipes[meal.id].slot) continue;
-      const option = el('option', '', recipe.name);
+      if (id === meal.id || recipe.slot !== food().recipes[meal.id].slot || (c.week.base === 'cold' && !recipe.coldReady)) continue;
+      const option = el('option', '', recipe.name + (recipe.published ? ' · ' + recipe.author : ''));
       option.value = id;
       select.append(option);
     }
@@ -206,6 +225,10 @@
       if (!result.ok) changes.append(el('p', 'rw-message', result.reason));
       if (!result.week) return;
       const next = result.week.days[c.day], replacement = next.meals[slot];
+      if (replacement.published) {
+        changes.append(sourceLine(replacement));
+        if (replacement.note) changes.append(el('p','rw-footnote',replacement.note));
+      }
       changes.append(ingredients(replacement.grams),
         el('div', 'rw-comparison', el('h3', '', 'Итог дня'),
           el('p', 'rw-muted', 'Сейчас · ' + nutritionLine(day.nutrients)), el('p', '', 'После замены · ' + nutritionLine(next.nutrients))),
@@ -214,7 +237,8 @@
       if (others.childElementCount) changes.append(el('h3', '', 'Изменятся и другие порции'), others);
     }
     // Evaluate in short batches so a phone can paint the dialog and respond to input.
-    let scanned = 0, manuallySelected = false;
+    let scanned = 0, manuallySelected = !!requestedId;
+    if (requestedId) select.value = requestedId;
     function classify() {
       if (!dialog.open) return;
       const start = performance.now();
@@ -249,9 +273,14 @@
     section.append(strip, el('h2', 'rw-day-title', dayTitle), nutritionTiles(day.nutrients));
     const cards = el('div', 'rw-meals');
     day.meals.forEach((meal, i) => {
-      const swap = button(i === 3 ? 'Заменить десерт' : 'Заменить блюдо', 'rw-link', () => swapDialog(host, c, current, i), 'swap-' + i);
-      const how = details('Как приготовить', 'method-' + c.day + '-' + i, el('p', '', meal.method),
+      const swap = button(i === 3 ? 'Заменить перекус' : 'Заменить блюдо', 'rw-link', () => swapDialog(host, c, current, i), 'swap-' + i);
+      const how = details(meal.coldReady ? 'Как подать' : 'Как приготовить', 'method-' + c.day + '-' + i, el('p', '', meal.method),
         el('p', 'rw-muted', 'На порцию · ' + nutritionLine(meal.nutrients)));
+      if (meal.published) {
+        if (meal.note) how.append(el('p','rw-footnote',meal.note));
+        if (meal.timeNote) how.append(el('p','rw-footnote',meal.timeNote));
+        how.append(sourceLine(meal));
+      }
       cards.append(el('article', 'rw-meal',
         el('div', 'rw-meal-meta', el('span', 'rw-slot', labels[i]), el('span', '', meal.minutes + ' мин · ' + meal.tool)),
         el('h3', '', meal.name), ingredients(meal.grams), el('div', 'rw-meal-footer', how, swap)));
@@ -262,12 +291,13 @@
       host.querySelector('.rw-days').scrollIntoView({block:'start'});
     }
     section.append(cards, details('КБЖУ на всю неделю', 'week-kbju', weekTable(current.days, c.date, jumpToDay)),
-      el('p', 'rw-footnote', 'Порции указаны по сырому съедобному весу. Крупы взвешивай сухими. Время блюд с готовым мясом указано после заготовки.'));
+      el('p', 'rw-footnote', c.week.base === 'cold' ? 'Вес указан для съедобной части. Подсказки по заливке консервов есть в карточках продуктов.' :
+        'Порции указаны по сырому съедобному весу. Крупы взвешивай сухими. Время блюд с готовым мясом указано после заготовки.'));
     return section;
   }
   function cookedPortions(group) {
-    const chicken = group.grams.chicken;
-    const portions = group.portions.filter(portion => portion.grams.chicken > 0), input = el('input');
+    const chicken = group.batchGrams.chicken;
+    const portions = group.portions.filter(portion => !portion.cookSeparately && portion.grams.chicken > 0), input = el('input');
     input.type = 'number';
     input.inputMode = 'decimal';
     input.min = '0.1';
@@ -291,6 +321,16 @@
       el('label', 'rw-field', 'Готовое филе из этой партии, г', input), rows);
   }
   function prepView(c, current) {
+    if (c.week.base === 'cold') {
+      const list = el('section','rw-content',el('h2','','Что открыть и подать'),
+        el('p','rw-footnote','Открывай упаковки по мере необходимости. После вскрытия ориентируйся на срок и условия хранения на этикетке.'));
+      for (const [i,day] of current.days.entries()) {
+        const card = details(dateText(dateAt(c.date,i),{weekday:'long',day:'numeric',month:'long'}),'cold-day-'+i);
+        day.meals.forEach(meal => card.append(el('h3','',meal.name),ingredients(meal.grams),el('p','',meal.method)));
+        list.append(card);
+      }
+      return list;
+    }
     const section = el('section', 'rw-content', el('h2', '', 'Заготовки на неделю'));
     const storage = details('Как хранить заготовки', 'prep-storage');
     if (current.prep.slice(1).some(group => group.grams.chicken > 0)) {
@@ -302,11 +342,11 @@
       const title = 'Дни ' + (group.firstDay + 1) + '–' + (group.lastDay + 1);
       const article = el('article', 'rw-batch', el('div', 'rw-section-head',
         el('h3', '', title), el('span', 'rw-muted', range(c.date, group.firstDay, group.lastDay))));
-      if (group.grams.chicken) {
-        article.append(el('p', 'rw-batch-quantity', weight(group.grams.chicken) + ' сырого филе'));
+      if (group.batchGrams.chicken) {
+        article.append(el('p', 'rw-batch-quantity', weight(group.batchGrams.chicken) + ' сырого филе'));
         if (group.chickenMethod) article.append(el('p', '', group.chickenMethod));
       }
-      for (const [id, amount] of Object.entries(group.grams)) {
+      for (const [id, amount] of Object.entries(group.batchGrams)) {
         const product = food().products[id];
         const method = product.batchMethod || batchMethods[id];
         if (!method) continue;
@@ -317,10 +357,12 @@
       const portions = el('div', 'rw-portions');
       for (const portion of group.portions) {
         portions.append(el('div', '', el('span', 'rw-muted', 'День ' + (portion.day + 1) + ' · ' + labels[portion.slot]),
-          el('h4', '', portion.name), ingredients(portion.grams), el('p', 'rw-muted', portion.method)));
+          el('h4', '', portion.name), ingredients(portion.grams),
+          ...(portion.cookSeparately ? [el('p','rw-footnote','Приготовь отдельно по авторскому рецепту.')] : []),
+          el('p', 'rw-muted', portion.method)));
       }
       article.append(details('Порции по приёмам пищи', 'batch-portions-' + group.firstDay, portions));
-      if (group.grams.chicken) article.append(cookedPortions(group));
+      if (group.batchGrams.chicken) article.append(cookedPortions(group));
       section.append(article);
     }
     return section;
@@ -388,20 +430,24 @@
       () => presetDialog(host, c, current, varied ? 'varied' : 'original'), 'preset');
     const info = el('div', 'rw-hero-copy',
       el('div', 'rw-breadcrumb', link('Анкета', c.quizUrl, 'rw-link'), el('span', '', '/'), el('span', '', 'Моя неделя')),
-      el('h1', '', 'Меню на неделю'), dateNavigator(c),
+      el('h1', '', c.week.base === 'cold' ? 'Неделя без готовки' : 'Меню на неделю'), dateNavigator(c),
       el('p', 'rw-muted', 'Пятёрочка · 1 человек · до 1 500 ккал и от 160 г белка в день'));
     const total = button('', 'rw-budget', () => c.setTab('cart'), 'budget');
     total.append(el('span', '', 'Корзина на неделю'), el('strong', '', money(cart.totalKop)), el('span', '', 'из 2 800 ₽'),
       el('small', '', (estimated ? 'Есть расчётные цены' : 'Цены исходной корзины') + ' · с доставкой и сбором'));
-    return el('div', 'rw-summary', el('div', 'rw-hero', info, total), el('div', 'rw-actions', preset, share), shareNote);
+    const published = link('Рецепты с авторами', new URL('#published', location.href).href, 'rw-link');
+    const cold = c.week.base === 'cold'
+      ? link('Готовые продукты',new URL('#cold',location.href).href,'rw-link')
+      : button('Без готовки','rw-link',() => presetDialog(host,c,current,'cold'),'cold-mode');
+    return el('div', 'rw-summary', el('div', 'rw-hero', info, total), el('div', 'rw-actions', preset, cold, published, share), shareNote);
   }
-  function mount(host, c) {
+  function mount(host, c, requestedId) {
     const open = new Set(Array.from(host.querySelectorAll('details[open][data-detail]'), node => node.dataset.detail));
     const focus = host.contains(document.activeElement) ? document.activeElement.dataset.focus : null;
     const current = model().evaluate(c.week), nav = el('nav', 'rw-tabs');
     nav.setAttribute('aria-label', 'Разделы недели');
     for (const [key, name] of Object.entries(tabs)) {
-      const b = button(name, '', () => {
+      const b = button(key === 'prep' && c.week.base === 'cold' ? 'Подача' : name, '', () => {
         if (key === c.tab) return;
         const scrolled = nav.getBoundingClientRect().top <= 1;
         c.setTab(key);
@@ -414,6 +460,16 @@
     host.replaceChildren(summary(host, c, current), nav, content);
     host.querySelectorAll('details[data-detail]').forEach(entry => { if (open.has(entry.dataset.detail)) entry.open = true; });
     if (focus) host.querySelector('[data-focus="' + CSS.escape(focus) + '"]')?.focus({preventScroll: true});
+    if (requestedId) {
+      const slot = ['breakfast','lunch','dinner','snack'].indexOf(food().recipes[requestedId].slot);
+      if (c.week.slots[c.day][slot] !== requestedId) swapDialog(host,c,current,slot,requestedId);
+      else {
+        const method = host.querySelector('[data-detail="method-' + c.day + '-' + slot + '"]');
+        method.open = true;
+        method.scrollIntoView({block:'center'});
+        method.querySelector('summary').focus({preventScroll:true});
+      }
+    }
   }
   root.ReceiptWeekView = {mount};
 })(globalThis);

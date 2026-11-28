@@ -14,7 +14,7 @@
   ];
   const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
   const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
-  const validBase = base => base === 'original' || base === 'varied';
+  const validBase = base => ['original','varied','cold'].includes(base);
   // Retain recipe precision when summing decimal grams and printed nutrition labels.
   const exact = n => Math.round(n * 1e8) / 1e8;
   const validDay = (kcal, protein) => exact(kcal) <= dailyKcal && exact(protein) >= dailyProtein;
@@ -45,7 +45,8 @@
       if (!Array.isArray(ids) || ids.length !== slots.length) return null;
       for (let slot = 0; slot < slots.length; slot++) {
         const id = ids[slot];
-        if (typeof id !== 'string' || !own(recipes, id) || recipes[id].slot !== slots[slot]) return null;
+        if (typeof id !== 'string' || !own(recipes, id) || recipes[id].slot !== slots[slot] ||
+            (raw.base === 'cold' && !recipes[id].coldReady)) return null;
       }
       state.slots.push(ids.slice());
     }
@@ -54,7 +55,7 @@
       const [d, s] = key.split('.');
       const recipe = recipes[state.slots[d][s]];
       for (const [id, grams] of Object.entries(amounts)) {
-        if (!own(recipe.grams, id) || !Number.isFinite(grams) || grams <= 0 || grams > 1000 ||
+        if (recipe.published || !own(recipe.grams, id) || !Number.isFinite(grams) || grams <= 0 || grams > 1000 ||
             !Number.isInteger(grams * 10) || products[id].fixed) return null;
         if (grams !== recipe.grams[id]) (state.adjustments[key] ||= {})[id] = grams;
       }
@@ -97,7 +98,7 @@
     const totals = {}, days = [], reasons = [];
     const prep = [[0,2],[3,4],[5,6]].map(([firstDay,lastDay], i) => ({
       firstDay, lastDay, chickenMethod:chickenMethods[i] +
-        ' На электрогриле готовьте тонкие пласты в один слой без масла до той же температуры внутри.', grams:{}, portions:[]
+        ' На электрогриле готовьте тонкие пласты в один слой без масла до той же температуры внутри.', grams:{}, batchGrams:{}, portions:[]
     }));
     state.slots.forEach((ids, day) => {
       const batch = prep.find(b => b.lastDay >= day);
@@ -105,7 +106,8 @@
         const meal = makeMeal(id, state.adjustments[day + '.' + slot]);
         collectGrams(totals, meal.grams);
         collectGrams(batch.grams, meal.grams);
-        batch.portions.push({day, slot, id, name:meal.name, method:meal.method, tool:meal.tool, grams:meal.grams});
+        if (!meal.published && !meal.coldReady) collectGrams(batch.batchGrams, meal.grams);
+        batch.portions.push({day, slot, id, name:meal.name, method:meal.method, tool:meal.tool, grams:meal.grams, cookSeparately:!!meal.published});
         return meal;
       });
       const nutrients = [0,1,2,3].map(i => exact(meals.reduce((sum, m) => sum + m.nutrients[i], 0)));
@@ -152,7 +154,7 @@
     const vars = [];
     week.days[day].meals.forEach((meal, slot) => {
       const newMeal = slot === selected;
-      if (slot === 3 || (newMeal ? !fitNewMeal : state.slots[day][slot] !== food[state.base][day][slot])) return;
+      if (meal.published || slot === 3 || (newMeal ? !fitNewMeal : state.slots[day][slot] !== food[state.base][day][slot])) return;
       for (const [id, current] of Object.entries(meal.grams)) {
         const product = products[id];
         if (product.fixed || id === 'egg' || current < 10) continue;
@@ -215,6 +217,7 @@
     if (!source || !Number.isInteger(day) || day < 0 || day > 6 ||
         !Number.isInteger(slot) || slot < 0 || slot > 3 || typeof recipeId !== 'string' ||
         !own(recipes, recipeId) || recipes[recipeId].slot !== slots[slot]) return fail('Выберите блюдо для этого приёма пищи.');
+    if (source.base === 'cold' && !recipes[recipeId].coldReady) return fail('Это блюдо требует нагрева. Выбери блюдо без готовки.');
     const before = evaluateNormalized(source);
     if (!before.ok) return fail(before.reason);
     if (source.slots[day][slot] === recipeId) return {ok:true, reason:'', state:source, week:before, changes:[]};

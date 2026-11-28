@@ -58,10 +58,16 @@
     <script defer src="receipt-week-recipes.js"></script>
     <script defer src="receipt-week-portions.js"></script>
     <script defer src="receipt-week-alternatives.js"></script>
+    <script defer src="published-breakfast.js"></script>
+    <script defer src="published-mains.js"></script>
+    <script defer src="published-sweets.js"></script>
+    <script defer src="no-cook-products.js"></script>
+    <script defer src="no-cook-week.js"></script>
     <script defer src="receipt-week-food.js"></script>
     <script defer src="receipt-week-model.js"></script>
     <script defer src="receipt-week-view.js"></script>
     <script defer src="receipt-week.js"></script>
+    <script defer src="published-browser.js"></script>
     <script defer src="app.js"></script>
   </head>
   <body>
@@ -114,6 +120,13 @@
         <button type="button" class="catalog-close" aria-label="Закрыть каталог">×</button>
       </header>
       <div class="catalog-scroll">
+        <div class="catalog-collections" role="group" aria-label="Коллекция рецептов">
+          <button type="button" id="show-published" aria-controls="published-pane" aria-pressed="false">Рецепты с авторами</button>
+          <button type="button" id="show-cold" aria-controls="published-pane" aria-pressed="false">Без готовки</button>
+          <button type="button" id="show-planner-recipes" aria-controls="planner-recipes-pane" aria-pressed="true">Каталог планировщика</button>
+        </div>
+        <section id="published-pane" aria-label="Рецепты с авторами" hidden></section>
+        <div id="planner-recipes-pane">
         <button type="button" class="ready-catalog-link" data-open-ready aria-haspopup="dialog" aria-controls="ready-food">Готовая еда из магазина →</button>
         <div class="catalog-controls" role="search" aria-label="Поиск и фильтры рецептов">
           <label class="catalog-search">
@@ -152,6 +165,7 @@
         <div id="catalog-list"></div>
         <button type="button" class="secondary catalog-more" id="catalog-more" hidden>Показать ещё</button>
         <a class="credit" href="assets/food/credits.html" target="_blank" rel="noopener">Авторы фотографий</a>
+        </div>
       </div>
     </dialog>
     <dialog id="ready-food" aria-labelledby="ready-title">

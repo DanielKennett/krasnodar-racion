@@ -65,7 +65,7 @@
     if (hash.length > 20000) throw Error();
     const data = JSON.parse(decodeURIComponent(hash.slice(6)));
     if (!Array.isArray(data) || data.length !== 6 || data[0] !== 1 ||
-        !['original','varied'].includes(data[1]) || !Array.isArray(data[2]) || data[2].length > 28) throw Error();
+        !['original','varied','cold'].includes(data[1]) || !Array.isArray(data[2]) || data[2].length > 28) throw Error();
     const week = model.create(data[1]);
     for (const pair of data[2]) {
       if (!Array.isArray(pair) || pair.length !== 2 || !Number.isInteger(pair[0]) ||
@@ -77,7 +77,7 @@
     if (!validated) throw Error();
     return {week:validated,day:dayOrFirst(data[4]),tab:tabOrMenu(data[5])};
   }
-  function render() {
+  function render(requestedId) {
     if (!active) return;
     function changePosition(field, value) {
       const latest = saved(active.date);
@@ -103,6 +103,7 @@
           render();
           return;
         }
+        if (active.week.base !== week.base) write('no-cook', week.base === 'cold' ? 'yes' : 'no');
         active.week = week;
         persist();
         render();
@@ -130,8 +131,36 @@
         return url.href;
       },
       quizUrl:location.pathname + '?quiz=1'
-    });
+    }, requestedId);
   }
+  function weekForCatalog() {
+    if (active) return active;
+    const last = read('date');
+    const date = validDate(last) ? last : seedDate;
+    return saved(date) || {date,day:0,week:model.create(date === seedDate ? 'original' : 'varied')};
+  }
+  function ensureWeek() {
+    if (active) return;
+    history.pushState(null,'',urlFor(weekForCatalog().date));
+    route();
+  }
+  window.ReceiptWeekCatalog = {
+    current:weekForCatalog,
+    selectCold() {
+      ensureWeek();
+      if (active.week.base !== 'cold') host.querySelector('[data-focus="cold-mode"]').click();
+      else { active.tab='menu'; persist(); render(); }
+    },
+    preview(id, day) {
+      const recipe = window.ReceiptWeekFood.recipes[id];
+      if (!recipe || !(recipe.published || recipe.coldReady) || (weekForCatalog().week.base==='cold' && !recipe.coldReady)) return;
+      ensureWeek();
+      active.day = dayOrFirst(day);
+      active.tab = 'menu';
+      persist();
+      render(id);
+    }
+  };
   function message(text, choices = []) {
     notice.replaceChildren();
     const p = document.createElement('p');
@@ -175,7 +204,15 @@
     if (!requested) history.replaceState(null, '', urlFor(date));
     const local = saved(date);
     const varied = url.searchParams.get('variant') === 'varied' || date !== seedDate;
-    active = local || {date,week:model.create(varied ? 'varied' : 'original'),day:0,tab:'menu',imported:''};
+    let week = local?.week;
+    if (!week) {
+      if (read('no-cook') === 'yes' && !url.searchParams.has('variant')) {
+        week = checked(model.create('cold'));
+        if (!week) message('Для этих цен неделя без готовки выходит за лимиты. Можно подобрать отдельные готовые блюда.');
+      }
+      week ||= model.create(varied ? 'varied' : 'original');
+    }
+    active = local || {date,week,day:0,tab:'menu',imported:''};
     if (url.hash.startsWith('#plan=')) {
       try {
         const snapshot = unpack(url.hash);
@@ -196,9 +233,15 @@
     if (saveFailed && notice.hidden) message('Браузер не сохраняет данные на этом устройстве. Сохрани ссылку на меню после изменений.');
     render();
   }
+  function openColdWeek() {
+    if (location.hash !== '#cold-week') return;
+    history.replaceState(history.state, '', location.pathname + location.search);
+    window.ReceiptWeekCatalog.selectCold();
+  }
   window.addEventListener('popstate', route);
   window.addEventListener('hashchange', () => {
     if (location.hash.startsWith('#plan=')) route();
+    else openColdWeek();
   });
   window.addEventListener('storage', event => {
     if (active && event.key === prefix + active.date && !imports) {
@@ -207,4 +250,5 @@
     }
   });
   route();
+  openColdWeek();
 })();

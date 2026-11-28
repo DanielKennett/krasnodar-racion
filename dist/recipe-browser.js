@@ -177,8 +177,21 @@
     }
   }
 
-  function openCatalog() {
-    if (dialog.open) return;
+  function showCollection(section) {
+    const planner = section === 'planner';
+    document.getElementById('published-pane').hidden = planner;
+    document.getElementById('planner-recipes-pane').hidden = !planner;
+    document.getElementById('show-published').setAttribute('aria-pressed', String(section === 'published'));
+    document.getElementById('show-cold').setAttribute('aria-pressed', String(section === 'cold'));
+    document.getElementById('show-planner-recipes').setAttribute('aria-pressed', String(planner));
+    if (!planner) window.PublishedBrowser.open(section === 'cold');
+  }
+  function openCatalog(section = 'planner') {
+    showCollection(section);
+    if (section !== 'planner') {
+      if (!dialog.open) dialog.showModal();
+      return;
+    }
     if (!catalog) {
       catalog = prepareCatalog();
       const categories = [...new Set(catalog.flatMap(entry => [...entry.categories]).filter(Boolean))];
@@ -193,18 +206,22 @@
     }
     syncExclusions();
     filterCatalog();
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
   }
-  opener.addEventListener('click', openCatalog);
+  opener.addEventListener('click', () => openCatalog(state.step === 8 ? 'planner' : 'published'));
+  document.getElementById('show-published').addEventListener('click', () => showCollection('published'));
+  document.getElementById('show-cold').addEventListener('click', () => showCollection('cold'));
+  document.getElementById('show-planner-recipes').addEventListener('click', () => openCatalog('planner'));
   function openLinkedCatalog() {
-    if (location.hash === '#recipes') openCatalog();
+    if (['#published','#cold','#recipes'].includes(location.hash)) openCatalog(location.hash === '#recipes' ? 'planner' : location.hash.slice(1));
+    else if (dialog.open && location.hash === '') dialog.close();
   }
   window.addEventListener('DOMContentLoaded', openLinkedCatalog, {once:true});
   window.addEventListener('hashchange', openLinkedCatalog);
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
-    if (location.hash === '#recipes') history.replaceState(history.state, '', location.pathname + location.search);
-    opener.focus({ preventScroll: true });
+    if (['#recipes','#published','#cold'].includes(location.hash)) history.replaceState(history.state, '', location.pathname + location.search);
+    if (!document.querySelector('dialog[open]')) opener.focus({ preventScroll: true });
   });
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;

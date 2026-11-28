@@ -2,11 +2,14 @@
   'use strict';
   if (typeof module === 'object' && module.exports) {
     module.exports = factory(require('./receipt-week-original'), require('./receipt-week-recipes'),
-      require('./receipt-week-portions'), require('./receipt-week-alternatives'));
+      require('./receipt-week-portions'), require('./receipt-week-alternatives'),
+      [...require('./published-breakfast'), ...require('./published-mains'), ...require('./published-sweets')],
+      require('./no-cook-products'), require('./no-cook-week'));
   } else {
-    root.ReceiptWeekFood = factory(root.ReceiptWeekOriginal, root.ReceiptWeekRecipes, root.ReceiptWeekPortions, root.ReceiptWeekAlternatives);
+    root.ReceiptWeekFood = factory(root.ReceiptWeekOriginal, root.ReceiptWeekRecipes, root.ReceiptWeekPortions, root.ReceiptWeekAlternatives,
+      [...root.PublishedBreakfast, ...root.PublishedMains, ...root.PublishedSweets], root.NoCookProducts, root.NoCookWeek);
   }
-})(globalThis, function (original, instructions, portions, alternatives) {
+})(globalThis, function (original, instructions, portions, alternatives, published, readyProducts, coldMenu) {
   'use strict';
   function catalogProduct(name, shortName, grams, priceKop, nutrients, slug) {
     const url = 'https://5ka.ru/product/' + slug + '/';
@@ -14,7 +17,7 @@
       source:'Публичная витрина «Пятёрочки», цена без привязки к адресу доставки',
       sourceUrl:url,sourceDate:'2026-11-28',nutritionSource:'Карточка продукта, на 100 г',nutritionUrl:url};
   }
-  const products = {...original.products,
+  const products = {...original.products,...readyProducts,
     fish:catalogProduct('Минтай Fish House, филе без кожи', 'Филе минтая',600,36799,[74.8,16.1,2,0],
       'mintay-fish-house-file-bez-kozhi-zamorozhennoe-600--3628683'),
     pea:catalogProduct('Горох Скайфуд колотый шлифованный', 'Горох сухой',900,3499,[299,23,1.6,48.1],
@@ -27,14 +30,47 @@
     marshmallow:catalogProduct('Зефир Красная цена ванильный', 'Ванильный зефир',180,6299,[326,0.8,0.4,79.9],
       'zefir-krasnaya-tsena-vanilnyy-180g--3466802'),
     lentil:catalogProduct('Чечевица Global Village зелёная', 'Чечевица сухая',450,11599,[360,28,2,58],
-      'chechevitsa-global-village-zelenaya-450g--4169026')
+      'chechevitsa-global-village-zelenaya-450g--4169026'),
+    oil:catalogProduct('Масло Красная цена подсолнечное рафинированное 900 мл','Подсолнечное масло',828,9999,[899,0,99.9,0],'maslo-krasnaya-tsena-podsolnechnoe-rafinirovannoe--3387522'),
+    salt:catalogProduct('Соль поваренная пищевая мелкая','Соль',1000,2899,[0,0,0,0],'sol-povarennaya-pishchevaya-melkaya-1kg--3231335'),
+    milk:catalogProduct('Молоко Искренне Ваш 2,5%','Молоко',930,8499,[53,3,2.5,4.7],'moloko-iskrenne-vash-pasterizovannoe-2-5-bzmzh-930--4015777'),
+    flour:catalogProduct('Мука Селяночка пшеничная высшего сорта','Мука',1000,6999,[330,10,1,71],'muka-selyanochka-pshenichnaya-khlebopekarnaya-vyss--4045920'),
+    butter:catalogProduct('Масло Красная цена Крестьянское 72,5%','Сливочное масло',180,11299,[662,1,72.5,1.4],'maslo-sladkoslivochnoe-krasnaya-tsena-krestyanskoe--3403476'),
+    sugar:catalogProduct('Сахар Выручай белый кристаллический','Сахар',1000,12999,[400,0,0,100],'sakhar-vyruchay-belyy-kristallicheskiy-ekstra-1kg--4405990'),
+    garlic:catalogProduct('Чеснок свежий','Чеснок без шелухи',100,7999,[149,6.5,0.5,29.9],'chesnok-svezhiy-100g--3044397'),
+    potato:catalogProduct('Картофель отечественный','Картофель очищенный',100,599.9,[77,2,1,17],'kartofel-otechestvennyy--3953590'),
+    banana:catalogProduct('Бананы Global Village','Мякоть банана',100,1599.9,[89,1.1,0.3,23],'banany-global-village--809'),
+    vanillaSugar:catalogProduct('Сахар Рестория ванильный','Ванильный сахар',8,1499,[390,0.2,0.2,98],'sakhar-restoriya-vanilnyy-8g--4423705'),
+    sourCream:catalogProduct('Сметана Красная цена 15%','Сметана',300,6299,[160,2.6,15,3.6],'smetana-krasnaya-tsena-15-bzmzh-300g--4441772'),
+    dill:catalogProduct('Укроп Global Village свежий','Укроп',50,8999,[32,2.05,0.5,4.05],'ukrop-global-village-svezhiy-50g--4399428'),
+    blackPepper:catalogProduct('Перец Kotanyi чёрный молотый','Чёрный перец',20,9399,[251,10.39,3.26,63.95],'perets-kotanyi-chernyy-molotyy-20g--88780'),
+    strawberry:catalogProduct('Клубника Puro Delicio Berry Party','Клубника',300,83999,[41,0.7,0.3,7.7],'klubnika-puro-delicio-berry-party-300g--4334037')
   };
+  for (const [id, category, servingNote] of [
+    ['salad','Готовые блюда','Готовый крабовый салат «Пятёрочка Кафе». Одна упаковка — 180 г. Условия хранения указаны на этикетке.'],
+    ['curd','Молочные продукты','Можно есть прямо из упаковки или размять вилкой.'],
+    ['snickers','Сладости','Порцию удобно отломить и взвесить, остаток завернуть на другой день.']
+  ]) products[id] = {...products[id],readyToEat:true,category,servingNote};
+  Object.assign(products.potato, {weighed:true, yieldRate:0.8});
+  Object.assign(products.banana, {weighed:true, yieldRate:0.65});
+  products.garlic.yieldRate = 0.85;
+  products.strawberry.yieldRate = 0.96;
+  for (const id of ['potato','banana','garlic','strawberry']) {
+    const p = products[id];
+    p.source += '. Расчётная съедобная доля — ' + Math.round(p.yieldRate * 100) + '%.';
+  }
+  products.strawberry.sourceUrl = 'https://5ka.ru/catalog/yagody--251C51908/';
+  products.strawberry.nutritionSource = 'Справочные КБЖУ свежей клубники в каталоге «Пятёрочки»';
+  products.strawberry.nutritionUrl = 'https://5ka.ru/product/klubnika-250g--26113/';
+  products.blackPepper.nutritionSource = 'USDA FoodData Central, чёрный перец';
+  products.blackPepper.nutritionUrl = 'https://fdc.nal.usda.gov/food-details/170931/nutrients';
+  products.butter.sourceUrl = 'https://5ka.ru/tags/maslo-krestyanskoe/';
   products.egg.nutritionSource = 'На 100 г без скорлупы. Для расчёта одно яйцо С1 принято за 50 г съедобной части.';
   products.egg.yieldRate = 500 / 650;
   products.chocolate.quantityOffer = {minUnits:2,unitKop:11699};
   products.lentil.quantityOffer = {minUnits:2,unitKop:9279};
   const slots = ['breakfast','lunch','dinner','snack'];
-  const recipes = {...original.recipes};
+  const recipes = {...original.recipes,...coldMenu.recipes};
   const varied = portions.map((day, dayIndex) => day.map((grams, slotIndex) => {
     const id = 'v' + (dayIndex+1) + (slotIndex+1);
     recipes[id] = {...instructions[id],slot:slots[slotIndex],grams};
@@ -54,9 +90,22 @@
     'Мелко нарежь батончик. Разомни творог до гладкости с ложкой воды и посыпь кусочками сникерса.');
   recipe('chocolate-segments','Дольки молочного шоколада','snack',{chocolate:20},1,'Без готовки',
     'Отломи несколько долек, взвесь порцию и убери плитку в обёртку.');
+  for (const id of ['candy-vanilla','cream-vanilla','half-snickers','snickers-curd','chocolate-segments']) {
+    recipes[id].coldReady = true;
+  }
+  recipe('cold-crab-salad-pack','Крабовый салат «Пятёрочка Кафе» из упаковки','lunch',{salad:180},1,'Без нагрева',
+    'Открой охлаждённый салат перед обедом. Одна порция — вся упаковка.');
+  recipes['cold-crab-salad-pack'].coldReady = true;
+  recipe('cold-village-salad-pack','Деревенский салат с курицей и фасолью из упаковки','lunch',{villageSalad:200},1,'Без нагрева',
+    'Открой охлаждённую упаковку перед подачей. Граммовка и КБЖУ рассчитаны на весь салат.');
+  recipes['cold-village-salad-pack'].coldReady = true;
   recipe('lentil-fish-soup','Чечевичная похлёбка с минтаем','lunch',{fish:180,lentil:55,onion:45,carrot:70},15,'Кастрюля',
     'Мелко нарежь лук и морковь, залей водой и вари до мягкости. Добавь из заготовок варёную чечевицу и кусочки приготовленного минтая. Прогрей всё вместе и подай.');
   recipe('lentil-chicken-pan','Грудка на гриле с тёплой чечевицей','dinner',{chicken:230,lentil:55,carrot:65},10,'Ковш или сковорода',
     'Натри морковь, припусти с ложкой воды. Добавь отварную чечевицу и приготовленное на гриле филе из заготовки. Нарежь мясо поперёк волокон, прогрей вместе и подай.');
-  return {products, recipes, original:original.original, varied, feesKop:original.feesKop, checkedAt:original.checkedAt};
+  for (const source of published) {
+    if (!source.portion) continue;
+    recipes[source.id] = {...source, grams:source.portion, tool:source.tools.join(', ') || 'Без техники', published:true, coldReady:source.noCook === true};
+  }
+  return {products, recipes, published, original:original.original, varied, cold:coldMenu.cold, feesKop:original.feesKop, checkedAt:original.checkedAt};
 });

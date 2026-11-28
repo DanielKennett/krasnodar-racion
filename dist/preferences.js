@@ -31,7 +31,7 @@ function tastes() {
       "Листай вправо, если нравится, и влево, если не твоё. Можно нажимать на кнопки.",
     ) +
     `<div class="taste-wrap"><div class="taste-card" data-taste="${escapeText(item.id)}"><img src="${escapeText(FOOD_PHOTOS[item.id])}" alt="" draggable="false"><div class="taste-caption"><h2>${escapeText(item.name)}</h2><p>${num(item.kcal)} ккал · порция</p></div></div></div>
-    <div class="votes"><button data-vote="no" aria-label="Не моё">×</button><button data-vote="yes" aria-label="Нравится">♥</button></div><p class="taste-count" aria-live="polite">${index} из ${deck.length} для знакомства · ${MenuPlanner.recipes.length} рецептов в каталоге</p>` +
+    <div class="votes"><button data-vote="no" aria-label="Не моё">×</button><button data-vote="yes" aria-label="Нравится">♥</button></div><p class="taste-count" aria-live="polite">${index} из ${deck.length} для знакомства · ${MenuPlanner.recipes.length} рецептов планировщика</p>` +
     credits
   );
 }
@@ -73,6 +73,7 @@ function kitchen() {
   });
   return heading("Как будем готовить?") +
     `<label class="panel toggle-line minimal-cooking"><span><strong>Готовить минимально</strong><small class="fine">До 15 минут от начала до подачи. Готовая еда, быстрые закуски и блюда для одного прибора.</small></span><input type="checkbox" id="minimal-cooking" class="switch" ${state.minimalCooking ? "checked" : ""}></label>
+    <p><a class="retail-link" href="${escapeText(location.pathname + location.search + '#cold')}">Без готовки — готовые продукты и меню на семь дней</a></p>
     <fieldset class="time-filter"><legend>Сколько времени есть на одно блюдо?</legend>
     <p class="fine">От подготовки до подачи, включая разогрев и ожидание.</p>
     <div class="time-choices">${choices.join("")}<label class="time-choice"><input type="radio" name="cook-time" value="custom" ${state.customCookTime ? "checked" : ""}><span>Своё время</span></label></div>
