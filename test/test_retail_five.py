@@ -50,6 +50,9 @@ class FiveCatalogTests(unittest.TestCase):
         self.assertEqual(restored["checkedAt"], self.snapshot["checkedAt"])
         self.assertEqual(restored["sourceKind"], "shelf")
         self.assertIsNone(restored["products"][1]["available"])
+        public = five.get_catalog("J374", include_saved=False)
+        self.assertEqual(public["products"], [])
+        self.assertIsNone(public["checkedAt"])
         self.assertEqual(five.get_catalog("Q098")["products"], [])
         with self.assertRaises(ValueError):
             five.get_catalog("../five-reference")
