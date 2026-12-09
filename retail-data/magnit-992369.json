@@ -2,7 +2,7 @@
   "store": "magnit",
   "branch": "992369",
   "address": "Краснодар, ул. Московская, 142",
-  "checkedAt": "2026-12-08T04:30:30+00:00",
+  "checkedAt": "2026-12-09T01:21:43+00:00",
   "products": [
     {
       "id": "9072651201",
@@ -20,7 +20,7 @@
         "fat": 0.1,
         "carbs": 6.9
       },
-      "checkedAt": "2026-12-08T04:30:30+00:00"
+      "checkedAt": "2026-12-09T01:21:44+00:00"
     },
     {
       "id": "1000237197",
@@ -46,7 +46,7 @@
         "carbs": 4.0
       },
       "ingredientsText": "Килька черноморская (sprattus sprattus) неразделанная, вода питьевая, паста томатная, сахар-песок, мука пшеничная, масло подсолнечное рафинированное, лук обжаренный, соль пищевая, регулятор кислотности уксусная кислота Е260, специи молотые (кориандр, перец черный, перец душистый, гвоздика, лавровый лист)",
-      "checkedAt": "2026-12-08T04:30:30+00:00"
+      "checkedAt": "2026-12-09T01:21:43+00:00"
     },
     {
       "id": "3412070012",
@@ -69,19 +69,19 @@
         "fat": 0.2,
         "carbs": 4.2
       },
-      "checkedAt": "2026-12-08T04:30:31+00:00"
+      "checkedAt": "2026-12-09T01:21:44+00:00"
     },
     {
       "id": "1444282020",
       "name": "Перец красный",
       "unit": "kg",
-      "priceKop": 32999,
+      "priceKop": 35999,
       "url": "https://magnit.ru/product/1444282020-perets_krasnyy?shopCode=992369&shopType=2",
-      "available": true,
+      "available": false,
       "imageUrl": "https://images-foodtech.magnit.ru/qlpDfiMxA1tUu0Hs9hXZysVeKkWCMXeD7pUMdiv6LsM/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/1444282020/image/986698f991e1ce3b0ff8c1c04535504c.jpeg@webp",
       "ingredientId": "pepper",
       "stepGrams": 550,
-      "checkedAt": "2026-12-08T04:30:32+00:00"
+      "checkedAt": "2026-12-09T01:21:45+00:00"
     },
     {
       "id": "1000227406",
@@ -100,7 +100,7 @@
         "fat": 0.1,
         "carbs": 3.63
       },
-      "checkedAt": "2026-12-08T04:30:32+00:00"
+      "checkedAt": "2026-12-09T01:21:45+00:00"
     },
     {
       "id": "9072651210",
@@ -112,7 +112,7 @@
       "imageUrl": "https://images-foodtech.magnit.ru/IR0JEq0w08VLH798j8pFHaH4Qm6QAWmQELga349NePY/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/9072651210/image/d62a2e839d84ab0f609f50ab7c91fc6a.jpeg@webp",
       "ingredientId": "potato",
       "stepGrams": 2000,
-      "checkedAt": "2026-12-08T04:30:34+00:00"
+      "checkedAt": "2026-12-09T01:21:45+00:00"
     },
     {
       "id": "9072651205",
@@ -130,7 +130,7 @@
         "fat": 0.1,
         "carbs": 4.7
       },
-      "checkedAt": "2026-12-08T04:30:34+00:00"
+      "checkedAt": "2026-12-09T01:21:46+00:00"
     },
     {
       "id": "9072651204",
@@ -148,7 +148,7 @@
         "fat": 0.2,
         "carbs": 8.2
       },
-      "checkedAt": "2026-12-08T04:30:34+00:00"
+      "checkedAt": "2026-12-09T01:21:46+00:00"
     },
     {
       "id": "1445100176",
@@ -167,7 +167,7 @@
         "fat": 0.1,
         "carbs": 7.2
       },
-      "checkedAt": "2026-12-08T04:30:36+00:00"
+      "checkedAt": "2026-12-09T01:21:46+00:00"
     },
     {
       "id": "3412070011",
@@ -185,15 +185,15 @@
         "fat": 0.1,
         "carbs": 10.4
       },
-      "checkedAt": "2026-12-08T04:30:36+00:00"
+      "checkedAt": "2026-12-09T01:21:48+00:00"
     },
     {
       "id": "3412080003",
       "name": "Кабачки",
       "unit": "kg",
-      "priceKop": 27999,
+      "priceKop": 32999,
       "url": "https://magnit.ru/product/3412080003-kabachki?shopCode=992369&shopType=2",
-      "available": true,
+      "available": false,
       "imageUrl": "https://images-foodtech.magnit.ru/Cw2dI6LJAOTahAaWyV845qmh41qwRw9XQGRrfqOsNyg/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/3412080003/image/e33a83b24f5b20c6095ac2e8c5f7cdfc.jpeg@webp",
       "ingredientId": "zucchini",
       "stepGrams": 700,
@@ -203,32 +203,32 @@
         "fat": 0.2,
         "carbs": 2.1
       },
-      "checkedAt": "2026-12-08T04:30:36+00:00"
+      "checkedAt": "2026-12-09T01:21:47+00:00"
     },
     {
       "id": "3412100008",
       "name": "Баклажаны весовые",
       "unit": "kg",
-      "priceKop": 24999,
+      "priceKop": 27999,
       "url": "https://magnit.ru/product/3412100008-baklazhany?shopCode=992369&shopType=2",
       "available": false,
       "imageUrl": "https://images-foodtech.magnit.ru/4U4JXwDhKWw8GO6cHsIYhAIhxQS8ciLQps5Nduk4qeg/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/3412100008/image/ae0130edd74d034706034ee7762cdf56.jpeg@webp",
       "ingredientId": "eggplant",
       "stepGrams": 600,
-      "checkedAt": "2026-12-08T04:30:37+00:00"
+      "checkedAt": "2026-12-09T01:21:48+00:00"
     },
     {
       "id": "9072651208",
       "name": "Тыква Баттернат",
       "unit": "kg",
-      "priceKop": 10999,
+      "priceKop": 9999,
       "url": "https://magnit.ru/product/9072651208-tykva_batternat_1kg?shopCode=992369&shopType=2",
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/5anHocSef77gwWuOiZxeIBAFZANSAVfZz0J-8hprjCE/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/9072651208/image/5f73fdff0db67d90115bd99a3b5f327a.png@webp",
       "ingredientId": "pumpkin",
       "stepGrams": 2300,
       "ingredientsText": "Тыква",
-      "checkedAt": "2026-12-08T04:30:38+00:00"
+      "checkedAt": "2026-12-09T01:21:49+00:00"
     },
     {
       "id": "3412080023",
@@ -236,10 +236,10 @@
       "unit": "pack",
       "priceKop": 6999,
       "url": "https://magnit.ru/product/3412080023-ukrop_50g?shopCode=992369&shopType=2",
-      "available": true,
+      "available": false,
       "imageUrl": "https://images-foodtech.magnit.ru/L3rh-OjPQeiWBogRho_wZ_NUWG_qN3lCaV-88cdmaG0/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/3412080023/image/042ae11ce8053626d3c63454e0cfb551.jpeg@webp",
       "ingredientId": "dill",
-      "stockPacks": 9,
+      "stockPacks": 0,
       "gramsPerPack": 50,
       "kcal": 40.0,
       "macros": {
@@ -247,37 +247,43 @@
         "fat": 0.5,
         "carbs": 6.3
       },
-      "checkedAt": "2026-12-08T04:30:38+00:00"
+      "checkedAt": "2026-12-09T01:21:49+00:00"
     },
     {
       "id": "1000198549",
       "name": "Петрушка М Свежесть 100г",
       "unit": "pack",
-      "priceKop": 9599,
+      "priceKop": 7999,
       "url": "https://magnit.ru/product/1000198549-petrushka-m-svezhest-100g?shopCode=992369&shopType=2",
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/Sglyfx8OEwL7BaPv46PBwmVuP3RAEAHL4fqU8P53XwU/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/1000198549/image/82e6d23af77d782738a5662967e1a91a.jpeg@webp",
       "ingredientId": "parsley",
-      "stockPacks": 7,
+      "stockPacks": 4,
       "gramsPerPack": 100,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 9599,
+        "salePriceKop": 7999,
+        "validUntil": "2026-12-15T23:59:59Z"
+      },
       "kcal": 28.0,
       "macros": {
         "protein": 1.8,
         "fat": 0.1,
         "carbs": 4.7
       },
-      "checkedAt": "2026-12-08T04:30:41+00:00"
+      "checkedAt": "2026-12-09T01:21:49+00:00"
     },
     {
       "id": "3062160105",
       "name": "Чеснок 3шт 100г",
       "unit": "pack",
-      "priceKop": 6999,
+      "priceKop": 7999,
       "url": "https://magnit.ru/product/3062160105-chesnok_3sht?shopCode=992369&shopType=2",
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/Z3-pdMZT8XLS0lssJoh3o2LAlUqF3q_qSoOAPMWCMRM/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/3062160105/image/cac2df2b608afc2341fa0ed77f83897a.jpeg@webp",
       "ingredientId": "garlic",
-      "stockPacks": 31,
+      "stockPacks": 27,
       "gramsPerPack": 100,
       "kcal": 149.0,
       "macros": {
@@ -285,7 +291,7 @@
         "fat": 0.5,
         "carbs": 33.1
       },
-      "checkedAt": "2026-12-08T04:30:39+00:00"
+      "checkedAt": "2026-12-09T01:21:50+00:00"
     },
     {
       "id": "9009072909",
@@ -306,7 +312,7 @@
       },
       "kcal": 28.0,
       "ingredientsText": "Стручковая зеленая фасоль",
-      "checkedAt": "2026-12-08T04:30:40+00:00"
+      "checkedAt": "2026-12-09T01:21:50+00:00"
     },
     {
       "id": "2400023187",
@@ -318,7 +324,7 @@
       "imageUrl": "https://images-foodtech.magnit.ru/WBfUL9w4It7fVAT35Nr22yE4AvMlC6hVLmfUcwx0DeI/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/2400023187/image/db55d000fcae59b5176a908ef1e49c31.jpeg@webp",
       "ingredientId": "apple",
       "stepGrams": 800,
-      "checkedAt": "2026-12-08T04:30:41+00:00"
+      "checkedAt": "2026-12-09T01:21:50+00:00"
     },
     {
       "id": "3414400029",
@@ -330,7 +336,7 @@
       "imageUrl": "https://images-foodtech.magnit.ru/3dOLIHVKmlUsqWG2lrCm7l22k2SrTMcDZF6aDRCezro/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/3414400029/image/2bb8cf9db2b7bf8010314c3ba3a78819.jpeg@webp",
       "ingredientId": "pear",
       "stepGrams": 700,
-      "checkedAt": "2026-12-08T04:30:42+00:00"
+      "checkedAt": "2026-12-09T01:21:51+00:00"
     },
     {
       "id": "9072651501",
@@ -347,19 +353,19 @@
         "regularPriceKop": 19999,
         "salePriceKop": 15999
       },
-      "checkedAt": "2026-12-08T04:30:43+00:00"
+      "checkedAt": "2026-12-09T01:21:52+00:00"
     },
     {
       "id": "9072651504",
       "name": "Лимоны",
       "unit": "kg",
-      "priceKop": 20999,
+      "priceKop": 17999,
       "url": "https://magnit.ru/product/9072651504-limony?shopCode=992369&shopType=2",
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/b44hWrwkaTOS6xz3-RWyTG5l4KBopmZDgFTP7dIxfLw/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/9072651504/image/1eff880eb0b463f0c8372b26fcb56e40.jpeg@webp",
       "ingredientId": "lemon",
       "stepGrams": 400,
-      "checkedAt": "2026-12-08T04:30:44+00:00"
+      "checkedAt": "2026-12-09T01:21:51+00:00"
     },
     {
       "id": "3385770002",
@@ -385,7 +391,7 @@
         "carbs": 63.9
       },
       "ingredientsText": "Виноград (сушеный без косточек) - размер jumbo",
-      "checkedAt": "2026-12-08T04:30:44+00:00"
+      "checkedAt": "2026-12-09T01:21:53+00:00"
     },
     {
       "id": "1000146531",
@@ -411,7 +417,7 @@
         "carbs": 62.0
       },
       "ingredientsText": "Хлопья овсяные",
-      "checkedAt": "2026-12-08T04:30:45+00:00"
+      "checkedAt": "2026-12-09T01:21:53+00:00"
     },
     {
       "id": "3152910002",
@@ -422,8 +428,8 @@
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/jpeQFm3fdwNEn1OG7HzzPFgQQXvRKuEKYB7Ap9HGWy0/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/9a7/9a763a0733f0b89cc22d86f3912af360/1483f8afe9311692b083f3adca98cd2b.jpeg@webp",
       "ingredientId": "buckwheat",
-      "stockPacks": 22,
-      "checkedAt": "2026-12-08T04:30:45+00:00"
+      "stockPacks": 19,
+      "checkedAt": "2026-12-09T01:21:53+00:00"
     },
     {
       "id": "1000303412",
@@ -435,7 +441,7 @@
       "imageUrl": "https://images-foodtech.magnit.ru/xRnmpBjC3SeujnZSAAiNWiRw2wuD8c0FqddBVEjym3E/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/207/2077f28b6e86749a7b4e487b11f97529/47c4136c5f27e3a1e5fed99792dea53f.jpeg@webp",
       "ingredientId": "rice",
       "stockPacks": 0,
-      "checkedAt": "2026-12-08T04:30:45+00:00"
+      "checkedAt": "2026-12-09T01:21:54+00:00"
     },
     {
       "id": "3139480009",
@@ -448,7 +454,7 @@
       "ingredientId": "millet",
       "stockPacks": 1,
       "gramsPerPack": 800,
-      "checkedAt": "2026-12-08T04:30:47+00:00"
+      "checkedAt": "2026-12-09T01:21:54+00:00"
     },
     {
       "id": "1000252272",
@@ -474,7 +480,7 @@
         "carbs": 73.4
       },
       "ingredientsText": "Крупа пшеничная булгур",
-      "checkedAt": "2026-12-08T04:30:47+00:00"
+      "checkedAt": "2026-12-09T01:21:54+00:00"
     },
     {
       "id": "1391400234",
@@ -500,25 +506,19 @@
         "carbs": 50.9
       },
       "ingredientsText": "Мука пшеничная хлебопекарная высшего сорта, вода питьевая, сахар белый, маргарин, эмульгаторы, соль поваренная пищевая, ароматизатор, красители - каротин, регулятор кислотности - лимонная кислота, дрожжи хлебопекарные",
-      "checkedAt": "2026-12-08T04:30:47+00:00"
+      "checkedAt": "2026-12-09T01:21:56+00:00"
     },
     {
       "id": "1000175566",
       "name": "Макароны Barilla спирали Джирандоле 450г",
       "unit": "pack",
-      "priceKop": 8999,
+      "priceKop": 9999,
       "url": "https://magnit.ru/product/1000175566-makarony_barilla_spirali_girandole_450g?shopCode=992369&shopType=2",
       "available": false,
       "imageUrl": "https://images-foodtech.magnit.ru/0rfOif7zt3zjAY-4qvbKNfJlCc_6WwMANhb-6lMHmZY/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/57e/57eaee72f2823a21428d75808cca4f03/7ecb7dade7107d9672cc2fb53578c776.png@webp",
       "ingredientId": "pasta",
       "stockPacks": 0,
       "gramsPerPack": 450,
-      "promotion": {
-        "kind": "public",
-        "regularPriceKop": 10499,
-        "salePriceKop": 8999,
-        "validUntil": "2026-12-08T23:59:59Z"
-      },
       "kcal": 359.0,
       "macros": {
         "protein": 14.0,
@@ -526,7 +526,7 @@
         "carbs": 69.7
       },
       "ingredientsText": "Мука из твердой пшеницы высшего сорта, вода. Может содержать следы яичных, молочных и соевых продуктов",
-      "checkedAt": "2026-12-08T04:30:48+00:00"
+      "checkedAt": "2026-12-09T01:21:56+00:00"
     },
     {
       "id": "1342500003",
@@ -534,10 +534,10 @@
       "unit": "pack",
       "priceKop": 19999,
       "url": "https://magnit.ru/product/1342500003-chechevitsa_krasnaya_mistral_kolotaya_persidskaya_450g?shopCode=992369&shopType=2",
-      "available": true,
+      "available": false,
       "imageUrl": "https://images-foodtech.magnit.ru/-qoHqdWY_OUk10o3mHnY-0bk4dvhkfjTV9EILewWp4A/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/35f/35f8d5738532cf611553241b02c57576/4e48f9a907525c0e8c533a10a3d67556.jpeg@webp",
       "ingredientId": "lentil",
-      "stockPacks": 1,
+      "stockPacks": 0,
       "gramsPerPack": 450,
       "promotion": {
         "kind": "public",
@@ -552,7 +552,7 @@
         "carbs": 62.5
       },
       "ingredientsText": "Красная чечевица",
-      "checkedAt": "2026-12-08T04:30:49+00:00"
+      "checkedAt": "2026-12-09T01:21:55+00:00"
     },
     {
       "id": "3139480010",
@@ -563,9 +563,9 @@
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/g_mcXQ3g2uNDy6KqtPaTIbarplc9kFjxKK3sby6bZrM/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/fc0/fc03e94ed5a8ed965530a8d0e6ec56b8/932d2a7eb234b43163bd0117c0c8920c.jpeg@webp",
       "ingredientId": "splitpea",
-      "stockPacks": 12,
+      "stockPacks": 18,
       "gramsPerPack": 800,
-      "checkedAt": "2026-12-08T04:30:49+00:00"
+      "checkedAt": "2026-12-09T01:21:57+00:00"
     },
     {
       "id": "1000189503",
@@ -591,7 +591,7 @@
         "carbs": 14.9
       },
       "ingredientsText": "Фасоль продовольственная красная, вода питьевая, сахар, соль",
-      "checkedAt": "2026-12-08T04:30:50+00:00"
+      "checkedAt": "2026-12-09T01:21:57+00:00"
     },
     {
       "id": "8000013399",
@@ -602,7 +602,7 @@
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/UcdoHjOTXUU1TrwiEqPGVHGOBqEBf4a_3FFdwP6I_-Y/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/8000013399/image/da2702b8109859d0baf844019ce6e3ee.jpeg@webp",
       "ingredientId": "chickpea",
-      "stockPacks": 13,
+      "stockPacks": 25,
       "measureNote": "Масса съедобной части без заливки не подтверждена для этой упаковки.",
       "promotion": {
         "kind": "public",
@@ -610,7 +610,7 @@
         "salePriceKop": 5999,
         "validUntil": "4000-01-01T23:59:59Z"
       },
-      "checkedAt": "2026-12-08T04:30:51+00:00"
+      "checkedAt": "2026-12-09T01:21:57+00:00"
     },
     {
       "id": "1820810414",
@@ -621,7 +621,7 @@
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/7Ubh4i0sc3Xob0Z94PVzo_77aoZt7PqE7FIp0Ux30yk/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/034/034ce97459ab0169774c4ddd2fe7437a/34b0e97ee99c323a79ff82370a5951a6.jpeg@webp",
       "ingredientId": "milk",
-      "stockPacks": 84,
+      "stockPacks": 60,
       "gramsPerPack": 900,
       "kcal": 97.0,
       "macros": {
@@ -630,7 +630,7 @@
         "carbs": 3.0
       },
       "ingredientsText": "Молоко нормализованное",
-      "checkedAt": "2026-12-08T04:30:51+00:00"
+      "checkedAt": "2026-12-09T01:21:58+00:00"
     },
     {
       "id": "1899911997",
@@ -641,7 +641,7 @@
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/xkMG3k250qz9EtsejcfVJXcXSXQeUv9Do1Uk4Ye-eOo/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/a38/a380940418a632067b7b260b7c8cd3f1/d1eda6bb84d812cd64ce273ecddaf190.jpeg@webp",
       "ingredientId": "curd",
-      "stockPacks": 60,
+      "stockPacks": 45,
       "gramsPerPack": 180,
       "kcal": 121.0,
       "macros": {
@@ -650,7 +650,7 @@
         "carbs": 3.0
       },
       "ingredientsText": "Молоко цельное, обезжиренное молоко с использованием заквасочных микроорганизмов - лактококков или смеси лактококков и термофильных молочнокислых стрептококков",
-      "checkedAt": "2026-12-08T04:30:52+00:00"
+      "checkedAt": "2026-12-09T01:21:58+00:00"
     },
     {
       "id": "1000509084",
@@ -671,7 +671,7 @@
       },
       "kcal": 164.0,
       "ingredientsText": "Молоко коровье пастеризованного, с использованием соли поваренной пищевой (агент антислеживающий –– ферроцианид калия), бактериальная закваска на основе мезофильно-термофильных гомоферментативных молочнокислых микроорганизмов, натурального молокосвертывающего сычужного ферментного препарата животного происхождения, технологические вспомогательные средства: противовспенивающий спрей sh7140, противолипнущее средство primoslip 20 (полисорбат 20)",
-      "checkedAt": "2026-12-08T04:30:53+00:00"
+      "checkedAt": "2026-12-09T01:21:58+00:00"
     },
     {
       "id": "1000251488",
@@ -682,11 +682,11 @@
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/_58PRpvVvI67DaTu_TVvKpPCuL6lJ_OhKziZrglWW4U/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/2ed/2edd182a749c0b9cc58d270585f8bced/62ced41ee1a91470c8f93d6112daeca1.jpeg@webp",
       "ingredientId": "cheese",
-      "stockPacks": 3,
+      "stockPacks": 2,
       "gramsPerPack": 300,
       "kcal": 228.0,
       "ingredientsText": "Молоко нормализованное, сыворотка молочная, соль пищевая",
-      "checkedAt": "2026-12-08T04:30:53+00:00"
+      "checkedAt": "2026-12-09T01:21:59+00:00"
     },
     {
       "id": "1000246228",
@@ -697,7 +697,7 @@
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/beeYRAaRdMixowY70m_azEU948HRU06rLduMhX9Mq-A/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/1000246228/image/604c2edab6e816c230396c58a4597317.jpeg@webp",
       "ingredientId": "egg",
-      "stockPacks": 19,
+      "stockPacks": 40,
       "measureNote": "Масса съедобной части без скорлупы не подтверждена для этой упаковки.",
       "promotion": {
         "kind": "public",
@@ -712,7 +712,7 @@
         "carbs": 1.0
       },
       "ingredientsText": "Яйцо куриное",
-      "checkedAt": "2026-12-08T04:30:53+00:00"
+      "checkedAt": "2026-12-09T01:21:59+00:00"
     },
     {
       "id": "1000329800",
@@ -727,7 +727,7 @@
       "gramsPerPack": 450,
       "kcal": 110.0,
       "ingredientsText": "Филе грудки цыплят-бройлеров",
-      "checkedAt": "2026-12-08T04:30:54+00:00"
+      "checkedAt": "2026-12-09T01:22:00+00:00"
     },
     {
       "id": "1000261026",
@@ -742,7 +742,7 @@
       "gramsPerPack": 500,
       "kcal": 110.0,
       "ingredientsText": "Филе грудки индейки",
-      "checkedAt": "2026-12-08T04:30:55+00:00"
+      "checkedAt": "2026-12-09T01:22:01+00:00"
     },
     {
       "id": "1000301762",
@@ -751,7 +751,7 @@
       "priceKop": 33999,
       "url": "https://magnit.ru/product/1000301762-steyk_miratorg_black_angus_tender_mramornaya_govyadina_260g?shopCode=992369&shopType=2",
       "available": false,
-      "imageUrl": "https://images-foodtech.magnit.ru/tjRbyO1X3jf2iTzmXISj6JDmg7zLd33NBM9JvT84iyE/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/cee/cee06a50e4e1314748e6c6dbf8b8447c/aed95e6e84f42af3c162ffef3cb9fcc4.jpeg@webp",
+      "imageUrl": "https://images-foodtech.magnit.ru/xZAzNShxNIUMN1mFu4xsWchY-Ld_VcTRxROkvC73hus/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/1000301762/image/52e8f23087a23c8eaada4fac82565a93.jpeg@webp",
       "ingredientId": "beef",
       "stockPacks": 0,
       "gramsPerPack": 260,
@@ -759,17 +759,17 @@
         "kind": "public",
         "regularPriceKop": 44999,
         "salePriceKop": 33999,
-        "validUntil": "2026-12-08T23:59:59Z"
+        "validUntil": "2027-01-26T23:59:59Z"
       },
       "kcal": 230.0,
       "ingredientsText": "Говядина",
-      "checkedAt": "2026-12-08T04:30:55+00:00"
+      "checkedAt": "2026-12-09T01:22:01+00:00"
     },
     {
       "id": "1000200904",
       "name": "Филе минтая без кожи 400г",
       "unit": "pack",
-      "priceKop": 34999,
+      "priceKop": 36999,
       "url": "https://magnit.ru/product/1000200904-file_mintaya_s_m_400g_v_u_6?shopCode=992369&shopType=2",
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/VwTIWv3gmGw8rHkF433CT6rsAvICamIdz2G2Y5wSrg0/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/1000200904/image/fed96796c79d627a1b510cd46c99ce56.jpeg@webp",
@@ -778,16 +778,16 @@
       "gramsPerPack": 400,
       "promotion": {
         "kind": "public",
-        "regularPriceKop": 39999,
-        "salePriceKop": 34999
+        "regularPriceKop": 44999,
+        "salePriceKop": 36999
       },
-      "checkedAt": "2026-12-08T04:30:56+00:00"
+      "checkedAt": "2026-12-09T01:22:01+00:00"
     },
     {
       "id": "2400010295",
       "name": "Масло подсолнечное Слобода рафинированное 1л",
       "unit": "pack",
-      "priceKop": 14499,
+      "priceKop": 15499,
       "url": "https://magnit.ru/product/2400010295-maslo_podsolnechnoe_sloboda_rafinirovannoe_1l?shopCode=992369&shopType=2",
       "available": false,
       "imageUrl": "https://images-foodtech.magnit.ru/doDOdv9ZUm2DYrRJi0lHF5qa4qs7a3aoNaWXW81zmrw/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/fb6/fb6e2d91c44e325ddb6f042d63fcedd2/c6e7fbb3951e2289116b47d36491faee.jpeg@webp",
@@ -796,13 +796,7 @@
       "gramsPerPack": 920,
       "measureNote": "Масса нетто бутылки 1 л по испытаниям Роскачества.",
       "measureSource": "https://rskrf.ru/goods/maslo-podsolnechnoe-rafinirovannoe-dezodorirovannoe-vysshiy-sort-sloboda-vymorozhennoe/",
-      "promotion": {
-        "kind": "public",
-        "regularPriceKop": 16299,
-        "salePriceKop": 14499,
-        "validUntil": "2026-12-08T23:59:59Z"
-      },
-      "checkedAt": "2026-12-08T04:30:56+00:00"
+      "checkedAt": "2026-12-09T01:22:02+00:00"
     },
     {
       "id": "1000233680",
@@ -822,7 +816,7 @@
         "carbs": 3.4
       },
       "ingredientsText": "Ядра семян подсолнечника жареные",
-      "checkedAt": "2026-12-08T04:30:57+00:00"
+      "checkedAt": "2026-12-09T01:22:02+00:00"
     },
     {
       "id": "1000484953",
@@ -830,11 +824,11 @@
       "unit": "kg",
       "priceKop": 129990,
       "url": "https://magnit.ru/product/1000484953-orekh_gretskiy_ochishchennyy_v?shopCode=992369&shopType=2",
-      "available": true,
+      "available": false,
       "imageUrl": "https://images-foodtech.magnit.ru/M_8HEN1cu_L6RpWbVABF6Kp0NcNVAFYmxZ0eFfk_6VY/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/1000484953/image/9a74d1f5e178090d3040088f5d8d2d54.jpeg@webp",
       "ingredientId": "walnut",
       "stepGrams": 200,
-      "checkedAt": "2026-12-08T04:30:58+00:00"
+      "checkedAt": "2026-12-09T01:22:02+00:00"
     },
     {
       "id": "1000293448",
@@ -854,7 +848,7 @@
         "carbs": 0.0
       },
       "ingredientsText": "Вода питьевая, оливки (сорт охибланка), соль, регуляторы кислотности: лимонная кислота, молочная кислота, антиокислитель: аскорбиновая кислота",
-      "checkedAt": "2026-12-08T04:30:58+00:00"
+      "checkedAt": "2026-12-09T01:22:03+00:00"
     },
     {
       "id": "1000562586",
@@ -865,7 +859,7 @@
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/Ism9qY-rUNV6CccO33_tAl4OfQn7VjekApqRbjx2UKM/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/f4a/f4a4b468b0ddcce04829fda7f65e07cb/4852353d772757b302ac47b2bcbe89d5.jpeg@webp",
       "ingredientId": "honey",
-      "stockPacks": 6,
+      "stockPacks": 11,
       "gramsPerPack": 250,
       "promotion": {
         "kind": "public",
@@ -873,7 +867,7 @@
         "salePriceKop": 15999,
         "validUntil": "2027-01-19T23:59:59Z"
       },
-      "checkedAt": "2026-12-08T04:30:58+00:00"
+      "checkedAt": "2026-12-09T01:22:03+00:00"
     },
     {
       "id": "1000279455",
@@ -895,7 +889,7 @@
         "carbs": 0.0
       },
       "ingredientsText": "Тунец желтоперый, вода, соль пищевая. Произведено из мороженого сырья. Не содержит ГМО",
-      "checkedAt": "2026-12-08T04:30:59+00:00"
+      "checkedAt": "2026-12-09T01:22:04+00:00"
     },
     {
       "id": "1000164859",
@@ -914,7 +908,7 @@
         "fat": 0.08,
         "carbs": 8.6
       },
-      "checkedAt": "2026-12-08T04:31:00+00:00"
+      "checkedAt": "2026-12-09T01:22:04+00:00"
     },
     {
       "id": "1000164855",
@@ -934,7 +928,7 @@
         "carbs": 17.0
       },
       "ingredientsText": "Картофель отварной",
-      "checkedAt": "2026-12-08T04:31:01+00:00"
+      "checkedAt": "2026-12-09T01:22:05+00:00"
     },
     {
       "id": "1000048834",
@@ -942,10 +936,10 @@
       "unit": "pack",
       "priceKop": 7999,
       "url": "https://magnit.ru/product/1000048834-lavash_armyanskiy_tonkiy_300g_p_up_lavina?shopCode=992369&shopType=2",
-      "available": false,
+      "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/DU_fB17db5w5B77upfK6sVunCxNWoELJv7Tas6fVgP4/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/1000048834/image/b576a2a1f73ac7f0ecbdae038b508f27.jpeg@webp",
       "ingredientId": "flatbread",
-      "stockPacks": 0,
+      "stockPacks": 1,
       "gramsPerPack": 300,
       "kcal": 270.0,
       "macros": {
@@ -954,7 +948,7 @@
         "carbs": 56.0
       },
       "ingredientsText": "Мука пшеничная хлебопекарная высшего сорта, вода питьевая, соль пищевая",
-      "checkedAt": "2026-12-08T04:31:01+00:00"
+      "checkedAt": "2026-12-09T01:22:05+00:00"
     },
     {
       "id": "1000389164",
@@ -974,7 +968,7 @@
         "carbs": 19.0
       },
       "ingredientsText": "Творог с м.д.ж. 5% (молоко нормализованное пастеризованное, закваска), мука пшеничная высшего сорта, сахар, ароматизатор: ванилин",
-      "checkedAt": "2026-12-08T04:31:01+00:00"
+      "checkedAt": "2026-12-09T01:22:06+00:00"
     },
     {
       "id": "1600000297",
@@ -988,7 +982,7 @@
       "ingredientId": "oatcookie",
       "brand": "Посиделкино",
       "snackKind": "cookies",
-      "stockPacks": 2,
+      "stockPacks": 1,
       "gramsPerPack": 320,
       "promotion": {
         "kind": "public",
@@ -1003,7 +997,7 @@
         "carbs": 70.0
       },
       "ingredientsText": "Мука пшеничная, сахар, мука овсяная, масло растительное рафинированное дезодорированное, вода питьевая, повидло яблочное (яблоки, сахар, регулятор кислотности лимонная кислота), патока, эмульгатор лецитин соевый, соль, разрыхлители: гидрокарбонат аммония, гидрокарбонат натрия (сода пищевая), корица молотая, ароматизатор «Ваниль», регулятор кислотности лимонная кислота",
-      "checkedAt": "2026-12-08T04:31:02+00:00"
+      "checkedAt": "2026-12-09T01:22:06+00:00"
     },
     {
       "id": "1000048703",
@@ -1017,7 +1011,7 @@
       "ingredientId": "iceCream",
       "brand": "Коровка из Кореновки",
       "snackKind": "icecream",
-      "stockPacks": 38,
+      "stockPacks": 36,
       "gramsPerPack": 100,
       "kcal": 216.0,
       "macros": {
@@ -1026,7 +1020,7 @@
         "carbs": 19.0
       },
       "ingredientsText": "Сливки, сахар, вафельный стакан (мука пшеничная хлебопекарная, масло растительное, сахар-песок, соль поваренная пищевая, сода пищевая), молоко цельное сгущенное с сахаром, молоко сухое обезжиренное, стабилизатор – «Кремодан» (моно- и диглицериды жирных кислот, камедь рожкового дерева, гуаровая камедь, каррагинан)",
-      "checkedAt": "2026-12-08T04:31:03+00:00"
+      "checkedAt": "2026-12-09T01:22:06+00:00"
     },
     {
       "id": "1000202167",
@@ -1040,7 +1034,7 @@
       "ingredientId": "saltChips",
       "brand": "Naturals",
       "snackKind": "salty",
-      "stockPacks": 29,
+      "stockPacks": 27,
       "gramsPerPack": 100,
       "promotion": {
         "kind": "public",
@@ -1055,7 +1049,7 @@
         "carbs": 48.0
       },
       "ingredientsText": "Картофель, масло подсолнечное, соль, соль морская. Продукт может содержать следы молока и продукты его переработки (в том числе лактозу)",
-      "checkedAt": "2026-12-08T04:31:03+00:00"
+      "checkedAt": "2026-12-09T01:22:07+00:00"
     },
     {
       "id": "1000421281",
@@ -1074,7 +1068,7 @@
         "salePriceKop": 56600
       },
       "kcal": 140.0,
-      "checkedAt": "2026-12-08T04:31:04+00:00"
+      "checkedAt": "2026-12-09T01:22:07+00:00"
     },
     {
       "id": "1000553871",
@@ -1099,7 +1093,7 @@
         "carbs": 3.5
       },
       "ingredientsText": "Нут, вода питьевая, масло подсолнечное рафинированное дезодорированное, тахини (кунжутная паста), экстракт дрожжевой, соль морская пищевая, чеснок сушёный, загуститель (камедь гуаровая), кумин, перец красный острый сушёный, куркума подчеркнуть в составе: тахини (кунжутная паста)",
-      "checkedAt": "2026-12-08T04:31:05+00:00"
+      "checkedAt": "2026-12-09T01:22:07+00:00"
     },
     {
       "id": "1559800002",
@@ -1128,7 +1122,7 @@
         "carbs": 19.0
       },
       "ingredientsText": "Какао-масса, какао с пониженным содержанием жира, масло какао, тростниковый сахар демерола, ваниль",
-      "checkedAt": "2026-12-08T04:31:05+00:00"
+      "checkedAt": "2026-12-09T01:22:08+00:00"
     },
     {
       "id": "1000550604",
@@ -1147,24 +1141,18 @@
         "carbs": 14.5
       },
       "ingredientsText": "Рис, бедро куриное без кости, морковь, лук репчатый, масло подсолнечное, чеснок свежий, соус для приготовления плова, соль, перец черный молотый. Возможно содержание в следовых количествах горчицы, молока, сельдерея, яиц, моллюсков, ракообразных, рыбы и продуктов переработки перечисленных компонентов",
-      "checkedAt": "2026-12-08T04:31:05+00:00"
+      "checkedAt": "2026-12-09T01:22:08+00:00"
     },
     {
       "id": "8000058414",
       "name": "Филе куриное с прованскими травами су-вид Ремит весовое",
       "unit": "kg",
-      "priceKop": 124990,
+      "priceKop": 169990,
       "url": "https://magnit.ru/product/8000058414-remit_file_kurinoe_s_provanskimi_travami_v_u?shopCode=992369&shopType=2",
       "available": false,
       "imageUrl": "https://images-foodtech.magnit.ru/Y7rLQgBeIyN-El-WA7i9gxqOZObTGQzV09s_wJHS8b0/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/9e3/9e3d9fe204f19cb43b04099db764e26d/abc46806d5b52dd20e62bd3b95d9baf8.jpeg@webp",
       "ingredientId": "readyChicken",
       "stepGrams": 300,
-      "promotion": {
-        "kind": "public",
-        "regularPriceKop": 169990,
-        "salePriceKop": 124990,
-        "validUntil": "2026-12-08T23:59:59Z"
-      },
       "kcal": 110.0,
       "macros": {
         "protein": 23.0,
@@ -1172,7 +1160,7 @@
         "carbs": 0.1
       },
       "ingredientsText": "Филе грудки куриной, соль пищевая, масло растительное подсолнечное рафинированное, пряности (розмарин, тимьян, луковый порошок). Производится на предприятии, где также используются горчица, молоко, орехи, глютен, сельдерей, соя и яйца",
-      "checkedAt": "2026-12-08T04:31:06+00:00"
+      "checkedAt": "2026-12-09T01:22:09+00:00"
     },
     {
       "id": "8000144367",
@@ -1187,8 +1175,9 @@
       "gramsPerPack": 300,
       "promotion": {
         "kind": "public",
-        "regularPriceKop": 41999,
-        "salePriceKop": 20999
+        "regularPriceKop": 44999,
+        "salePriceKop": 20999,
+        "validUntil": "2027-02-02T23:59:59Z"
       },
       "kcal": 35.0,
       "macros": {
@@ -1197,7 +1186,7 @@
         "carbs": 0.7
       },
       "ingredientsText": "Вода питьевая, бедро индейки, филе куриной грудки, желатин говяжий, соль пищевая, глюкоза, агенты антислеживающие (каррагинан, хлорид калия), регуляторы кислотности (цитрат натрия 3-замещенный, ацетат и диацетат натрия), чеснок свежий, усилитель вкуса и аромата глутамат натрия 1-замещенный, пряности и их экстракты (перец черный, душистый), консервант сорбат калия. Производится на предприятии, где также используются горчица, молоко, орехи, пшеница, сельдерей, соя и яйца",
-      "checkedAt": "2026-12-08T04:31:07+00:00"
+      "checkedAt": "2026-12-09T01:22:09+00:00"
     },
     {
       "id": "1000460365",
@@ -1217,7 +1206,7 @@
         "carbs": 23.0
       },
       "ingredientsText": "Фарш куриный, картофель, лук, специи, чеснок, масло, зелень, молоко, масло сливочное",
-      "checkedAt": "2026-12-08T04:31:07+00:00"
+      "checkedAt": "2026-12-09T01:22:10+00:00"
     },
     {
       "id": "1000573618",
@@ -1237,7 +1226,7 @@
         "carbs": 2.5
       },
       "ingredientsText": "Филе куриное, перец болгарский лук, масло растительное, морковь, лапша \"Удон\", бульон, черный молотый перец, соль, чеснок, имбирь сушёный, соевый соус, специи",
-      "checkedAt": "2026-12-08T04:31:08+00:00"
+      "checkedAt": "2026-12-09T01:22:10+00:00"
     },
     {
       "id": "8000078767",
@@ -1248,7 +1237,7 @@
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/EnYnKfIWtUb-Ei3AzWNp2FNs6LJHxeOI2Fyc9r6ltpo/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/8000078767/image/e71b89e42e8efd173fde1e5346e01ec9.jpeg@webp",
       "category": "Готовая еда",
-      "stockPacks": 6,
+      "stockPacks": 4,
       "gramsPerPack": 100,
       "kcal": 157.0,
       "macros": {
@@ -1257,7 +1246,7 @@
         "carbs": 25.0
       },
       "ingredientsText": "Рис для суши (крупа рисовая шлифованная, вода питьевая, сахар, соль, уксус рисовый 4.5%), майонез с массовой долей жира 67% (масло подсолнечное, рафинированное дезодорированное, вода питьевая, загустители — крахмалы модифицированные, ксантановая камедь, гуаровая камедь, уксус, яичный желток, соль, сахар, регулятор кислотности лимонная кислота, консерванты — сорбат калия и бензоат натрия, ароматизатор, краситель каротин, подсластитель сахарин), палочки крабовые «снежный краб» имитация пастеризованные мороженные (фарш рыбный (сурими): мясо рыбы, сахар, яичный белок, агент влагоудерживающий сорбит, стабилизаторы: пирофосфат натрия, полифосфат натрия, вода питьевая, крахмал картофельный, масло растительное, соль, ароматизаторы (содержат натуральные экстракты краба, креветки, устриц, усилитель вкуса и аромата глутамат натрия 1-замещенный), красители: диоксид титана, кармины, экстракт паприки), соус шрирача (перец чили 35%, сахар, вода, чеснок, соль, регулятор кислотности уксусная кислота ледяная, усилитель вкуса и аромата глутамат натрия, стабилизатор ксантановая камедь), соус кимчи (вода, паста перца чили, сахар, соль, паприка красная молотая, чеснок сушеный молотый, соус рыбный (рыба, соль, уксус яблочный, уксус натуральный, ароматизатор, загустители: модифицированный крахмал и ксантановая камедь, усилители вкуса и аромата Е627 и Е631, регулятор кислотности лимонная кислота, имбирь молотый, консервант сорбат калия)), нори (морские водоросли нори порфира (porphyra)), соевый соус (вода питьевая, соевые бобы, пшеница, соль пищевая)",
-      "checkedAt": "2026-12-08T04:31:08+00:00"
+      "checkedAt": "2026-12-09T01:22:11+00:00"
     },
     {
       "id": "8000102283",
@@ -1268,7 +1257,7 @@
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/jYENKTT5Vl_Sp2YzUV-GdWcFW7lcnu5W2yZfYHkNoso/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/8000102283/image/68a8e353a442aa9d78421d130206993a.jpeg@webp",
       "category": "Готовая еда",
-      "stockPacks": 5,
+      "stockPacks": 1,
       "gramsPerPack": 100,
       "kcal": 218.0,
       "macros": {
@@ -1277,7 +1266,7 @@
         "carbs": 28.6
       },
       "ingredientsText": "Рис для суши (крупа рисовая шлифованная, вода питьевая, сахар, соль, уксус рисовый 4.5%), майонез массовая доля жира 67% (масло подсолнечное, рафинированное дезодорированное, вода питьевая, загустители — крахмалы модифицированные, ксантановая камедь, гуаровая камедь, уксус, яичный желток, соль, сахар, регулятор кислотности — лимонная кислота, консерванты — сорбат калия и бензоат натрия, ароматизатор, краситель — каротин, подсластитель — сахарин), сыр творожный массовая доля жира в сухом веществе 65% (нормализованное пастеризованное коровье молоко, молокосвертывающий фермент микробного происхождения химозин (штамм-продуцент aspergillus niger var. awamori)), закваска бактериальная (содержит микроорганизмы родового наименования lactococcus и streptococcus, полученные из животного сырья), стабилизатор камедь рожкового дерева, соль пищевая), креветки белоногие (litopenaeus vannamei) (продукция аквакультуры, произведено из мороженого сырья), соус шрирача (перец чили 35%, сахар, вода, чеснок, соль, регулятор кислотности — уксусная кислота ледяная, усилитель вкуса и аромата — глутамат натрия, стабилизатор — ксантановая камедь), приправа сухая на основе хрена «васаби» (порошок горчичный, приправа сухая на основе хрена (хрен сушеный молотый, крахмал кукурузный), мука кукурузная, крахмал кукурузный, антислёживающий агент — E551; антиокислители — аскорбиновая кислота, лимонная кислота, E223; красители — E102, E133)), ананас консервированный (ананас, вода, антиокислитель — лимонная кислота), нори (морские водоросли нори порфира (porphyra)), соевый соус (вода питьевая, соевые бобы, пшеница, соль пищевая)",
-      "checkedAt": "2026-12-08T04:31:09+00:00"
+      "checkedAt": "2026-12-09T01:22:11+00:00"
     },
     {
       "id": "8000108211",
@@ -1303,7 +1292,7 @@
         "carbs": 12.5
       },
       "ingredientsText": "Вода питьевая, тунец полосатый, крупа кускус (пшеница твердых сортов), бобы эдамаме, масло подсолнечное рафинированное дезодорированное, соль пищевая, эстрагон сушеный",
-      "checkedAt": "2026-12-08T04:31:10+00:00"
+      "checkedAt": "2026-12-09T01:22:11+00:00"
     },
     {
       "id": "8000132885",
@@ -1323,7 +1312,7 @@
         "carbs": 13.0
       },
       "ingredientsText": "Булгур отварной (вода питьевая, крупа пшеничная булгур, масло подсолнечное рафинированное дезодорированное, соль пищевая), оладушек куриный (филе грудки цыпленка-бройлера, майонез (масло подсолнечное рафинированное дезодорированное, вода питьевая, сахар, соль пищевая, сухой яичный порошок, спиртовой уксус 20%, краситель Е160а, масло горчичное эфирное), вода питьевая, масло подсолнечное рафинированное дезодорированное, лук репчатый свежий, петрушка свежая, крахмал картофельный, соль пищевая, комплексная пищевая добавка (регулятор кислотности Е260, антиокислитель Е392, экстракты пряностей ацерола, лимон, гвоздика, орегано, фермент животного происхождения лизоцим)), чеснок свежий, мука пшеничная, перец черный молотый, лук репчатый свежий, перец красный, кабачки, морковь свежая, масло подсолнечное рафинированное дезодорированное, соль пищевая, комплексная пищевая добавка (консерванты Е211, Е202), соль пищевая, вода питьевая, комплексная пищевая добавка (фермент животного происхождения лизоцим, лактоза, антиокислитель Е330). Возможно попадание косточки",
-      "checkedAt": "2026-12-08T04:31:10+00:00"
+      "checkedAt": "2026-12-09T01:22:12+00:00"
     },
     {
       "id": "1000428859",
@@ -1343,7 +1332,7 @@
         "carbs": 19.0
       },
       "ingredientsText": "Хлеб сэндвич, ветчина, сыр, соус, лист салата, огурец",
-      "checkedAt": "2026-12-08T04:31:10+00:00"
+      "checkedAt": "2026-12-09T01:22:12+00:00"
     },
     {
       "id": "8000073063",
@@ -1351,10 +1340,10 @@
       "unit": "pack",
       "priceKop": 14999,
       "url": "https://magnit.ru/product/8000073063-m_kukhnya_sendvich_s_tuntsom_konser_145g_yunion_fud_yug?shopCode=992369&shopType=2",
-      "available": true,
+      "available": false,
       "imageUrl": "https://images-foodtech.magnit.ru/UBsHO0riPLPAZM1FLhbBtz8YzKMOnsrqlZzvuwGUeuk/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/8000073063/image/5acb1ccc42017d2a1dbe3da6bd1c6c45.jpeg@webp",
       "category": "Готовая еда",
-      "stockPacks": 1,
+      "stockPacks": 0,
       "gramsPerPack": 145,
       "kcal": 318.0,
       "macros": {
@@ -1363,19 +1352,25 @@
         "carbs": 30.1
       },
       "ingredientsText": "Хлеб тостовый пшеничный (мука хлебопекарная пшеничная высшего сорта, вода питьевая, масло подсолнечное рафинированное, сахар, дрожжи хлебопекарные прессованные, соль пищевая, клейковина пшеничная, улучшитель хлебопекарный (мука пшеничная, ферменты микробного происхождения (амилазы, гемицеллюлазы, липаза, глюкозоксидаза)), майонез массовой доли жира 67% (масло подсолнечное рафинированное дезодорированное, вода питьевая, сахар, соль пищевая, сухой яичный желток, спиртовой уксус 20%, краситель Е160а, масло горчичное эфирное), яйцо куриное варёное очищенное в маринаде (яйцо вареное очищенное, маринад (вода питьевая, регулятор кислотности - лимонная кислота, соль), рыбные консервы стерилизованные филе-ломтики тунца полосатого в собственном соку (филе полосатого тунца katsuwonus pelamis, вода, соль (произведено из мороженого сырья)). Возможно попадание косточки",
-      "checkedAt": "2026-12-08T04:31:11+00:00"
+      "checkedAt": "2026-12-09T01:22:13+00:00"
     },
     {
       "id": "2199910011",
       "name": "Суп Главсуп Гороховый с копченостями 250г",
       "unit": "pack",
-      "priceKop": 15999,
+      "priceKop": 11999,
       "url": "https://magnit.ru/product/2199910011-glavsup_gorokhovyy_s_kopchen_0_25g_k_up_kafe_in_kafe_int_12?shopCode=992369&shopType=2",
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/--_Kjc_qiIzlzHudwG0DHg1IN4-tt3QV0J1EkrY-DhY/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/896/8965c0359f553f90c5aba2173e12398b/31ff63600db5078036db16f06100cde0.jpeg@webp",
       "category": "Готовая еда",
       "stockPacks": 12,
       "gramsPerPack": 250,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 15999,
+        "salePriceKop": 11999,
+        "validUntil": "2027-01-07T23:59:59Z"
+      },
       "kcal": 56.0,
       "macros": {
         "protein": 2.7,
@@ -1383,7 +1378,7 @@
         "carbs": 6.5
       },
       "ingredientsText": "Вода питьевая, горох, лук репчатый свежий, картофель свежий, колбаса варено-копченая, масло подсолнечное рафинированное, соль, морковь сушеная, приправа универсальная (соль, имбирь, кориандр, куркума, лук репчатый, мальтодекстрин, сахар, кукурузный крахмал)",
-      "checkedAt": "2026-12-08T04:31:12+00:00"
+      "checkedAt": "2026-12-09T01:22:14+00:00"
     },
     {
       "id": "1000297798",
@@ -1409,25 +1404,19 @@
         "carbs": 7.0
       },
       "ingredientsText": "Баклажаны, масло подсолнечное рафинированное дезодорированное, сахар, соль, чеснок свежий, кориандр, карри, перец красный острый, уксусная кислота",
-      "checkedAt": "2026-12-08T04:31:12+00:00"
+      "checkedAt": "2026-12-09T01:22:14+00:00"
     },
     {
       "id": "1000486065",
       "name": "КимЧи 200г",
       "unit": "pack",
-      "priceKop": 8299,
+      "priceKop": 10499,
       "url": "https://magnit.ru/product/1000486065-kimchi_200g_pl_ban?shopCode=992369&shopType=2",
-      "available": true,
+      "available": false,
       "imageUrl": "https://images-foodtech.magnit.ru/Fyo3Ppn_loEJrRdxrTstyJDDgX00rACCW-GDPHwG46g/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/1000486065/image/570152b330a3e6747d52887890cece1c.jpeg@webp",
       "category": "Готовая еда",
-      "stockPacks": 1,
+      "stockPacks": 0,
       "gramsPerPack": 200,
-      "promotion": {
-        "kind": "public",
-        "regularPriceKop": 10499,
-        "salePriceKop": 8299,
-        "validUntil": "2026-12-08T23:59:59Z"
-      },
       "kcal": 20.0,
       "macros": {
         "protein": 1.8,
@@ -1435,7 +1424,7 @@
         "carbs": 4.8
       },
       "ingredientsText": "Капуста пекинская, морковь, джусай, перец сладкий, перец острый стручковый, чеснок, имбирь, дайкон, соль поваренная",
-      "checkedAt": "2026-12-08T04:31:13+00:00"
+      "checkedAt": "2026-12-09T01:22:14+00:00"
     },
     {
       "id": "1000310526",
@@ -1454,7 +1443,7 @@
         "carbs": 10.1
       },
       "ingredientsText": "Огурцы свежие, крабовые палочки, кукуруза консервированная, майонезный соус, яичная масса отварная, лук репчатый, масло подсолнечное, зелень свежая, соль, перец черный молотый. Возможно содержание в следовых количествах горчицы, молока, орехов, сельдерея, яиц, сои, моллюсков, ракообразных, рыбы и продуктов переработки перечисленных компонентов. Упаковано с помощью газовой модифицированной среды",
-      "checkedAt": "2026-12-08T04:31:14+00:00"
+      "checkedAt": "2026-12-09T01:22:15+00:00"
     },
     {
       "id": "1000233462",
@@ -1471,7 +1460,7 @@
         "regularPriceKop": 57999,
         "salePriceKop": 48499
       },
-      "checkedAt": "2026-12-08T04:31:14+00:00"
+      "checkedAt": "2026-12-09T01:22:15+00:00"
     },
     {
       "id": "1921259012",
@@ -1485,7 +1474,7 @@
       "stepGrams": 900,
       "kcal": 120.0,
       "ingredientsText": "Филе цыпленка-бройлера",
-      "checkedAt": "2026-12-08T04:31:14+00:00"
+      "checkedAt": "2026-12-09T01:22:15+00:00"
     },
     {
       "id": "8000074445",
@@ -1505,7 +1494,7 @@
         "carbs": 27.0
       },
       "ingredientsText": "Творог (молоко нормализованное пастеризованное, закваска), сахар, мука пшеничная, пищевое волокно, ароматизатор ванилин, соль",
-      "checkedAt": "2026-12-08T04:31:15+00:00"
+      "checkedAt": "2026-12-09T01:22:16+00:00"
     },
     {
       "id": "8000080201",
@@ -1525,25 +1514,25 @@
         "carbs": 19.8
       },
       "ingredientsText": "Морковь столовая свежая, крупа рисовая, окорочок бескостный без кожи цыплят-бройлеров, лук репчатый свежий, масло подсолнечное рафинированное дезодорированное, чеснок свежий, соль пищевая, кумин (зира). Возможно попадание косточки",
-      "checkedAt": "2026-12-08T04:31:16+00:00"
+      "checkedAt": "2026-12-09T01:22:16+00:00"
     },
     {
       "id": "1000313498",
       "name": "Сыр в рассоле Фетакса 45% 250г",
       "unit": "pack",
-      "priceKop": 17499,
+      "priceKop": 19499,
       "url": "https://magnit.ru/product/1000313498-fetaksa_syr_rassolnyy_45_200g_plastikovaya_vanna_khokhland_russland_ooo_9?shopCode=992369&shopType=2",
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/YR2nbOrxuXxoSgwBNM4y66tEFX87A1imA5nI8IoTZ-E/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/ada/ada9d716125ea8880e86c7770a84f45f/7d8932b6fea3f82de0a82880b445511a.jpeg@webp",
       "ingredientId": "feta",
-      "stockPacks": 7,
+      "stockPacks": 5,
       "gramsPerPack": 200,
       "measureNote": "В упаковке 250 г с рассолом, сыра 200 г по маркировке Фетакса.",
       "measureSource": "https://images-foodtech.magnit.ru/aLdh336pWVYryH9VeFoHLNBOk-ORp7jw0oGejGzaaRA/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/705/7054b7e19eda5c3d8f61aaf0138a9df0/e05324c4529ddfb9f095b8f1adb81174.jpeg@webp",
       "promotion": {
         "kind": "public",
-        "regularPriceKop": 28999,
-        "salePriceKop": 17499,
+        "regularPriceKop": 31999,
+        "salePriceKop": 19499,
         "validUntil": "2027-01-26T23:59:59Z"
       },
       "kcal": 201.0,
@@ -1553,7 +1542,7 @@
         "carbs": 2.0
       },
       "ingredientsText": "Молоко пастеризованное нормализованное, молокосвертывающий ферментный препарат микробного происхождения, бактериальная закваска мезофильных и термофильных молочнокислых микроорганизмов, рассол (вода питьевая, соль)",
-      "checkedAt": "2026-12-08T04:31:16+00:00"
+      "checkedAt": "2026-12-09T01:22:16+00:00"
     },
     {
       "id": "1000076535",
@@ -1561,17 +1550,17 @@
       "unit": "kg",
       "priceKop": 54999,
       "url": "https://magnit.ru/product/1000076535-file_mintaya_zamorozhennoe?shopCode=992369&shopType=2",
-      "available": true,
+      "available": false,
       "imageUrl": "https://images-foodtech.magnit.ru/iDiEtmJnSU0QmnF5jk1Z5pTKDGYjmIzU0e9-7zrxd_8/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/1000076535/image/488f2e3cb701717dabab54ab0ef90db7.jpeg@webp",
       "ingredientId": "pollock",
       "stepGrams": 300,
       "promotion": {
         "kind": "public",
-        "regularPriceKop": 94990,
+        "regularPriceKop": 92990,
         "salePriceKop": 54999,
-        "validUntil": "2026-12-08T23:59:59Z"
+        "validUntil": "2026-12-15T23:59:59Z"
       },
-      "checkedAt": "2026-12-08T04:31:17+00:00"
+      "checkedAt": "2026-12-09T01:22:17+00:00"
     },
     {
       "id": "1000239562",
@@ -1589,7 +1578,7 @@
         "regularPriceKop": 46999,
         "salePriceKop": 39999
       },
-      "checkedAt": "2026-12-08T04:31:17+00:00"
+      "checkedAt": "2026-12-09T01:22:17+00:00"
     },
     {
       "id": "1000574325",
@@ -1610,7 +1599,7 @@
       },
       "kcal": 90.0,
       "ingredientsText": "Минтай (theragra chalcogramma) филе без кожи без костей",
-      "checkedAt": "2026-12-08T04:31:17+00:00"
+      "checkedAt": "2026-12-09T01:22:18+00:00"
     },
     {
       "id": "3284010204",
@@ -1621,10 +1610,10 @@
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/3WGszzXmY3ZYqcex4-1QxwVn5Ageg0hJJ6LsUSFAjvM/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/0af/0afd5b97bc8f273050b34dc6e7686418/31258b9fc547cc6af1672c8f70270dfa.jpeg@webp",
       "ingredientId": "oat",
-      "stockPacks": 11,
+      "stockPacks": 10,
       "gramsPerPack": 400,
       "ingredientsText": "Хлопья овсяные геркулес",
-      "checkedAt": "2026-12-08T04:31:18+00:00"
+      "checkedAt": "2026-12-09T01:22:18+00:00"
     },
     {
       "id": "1000306424",
@@ -1635,7 +1624,7 @@
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/kbOfXpmf4zcjaGt78yquPqqDD9CDAlp-5PtvYPdbJvQ/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/f4c/f4c88f5127a0e3673b400d256ca991a1/acea95302bb31c3d7f160e2b6c768956.jpeg@webp",
       "ingredientId": "curd",
-      "stockPacks": 15,
+      "stockPacks": 13,
       "gramsPerPack": 700,
       "promotion": {
         "kind": "public",
@@ -1649,26 +1638,26 @@
         "carbs": 1.5
       },
       "ingredientsText": "Изготовлен из молока нормализованного пастеризованного с использованием закваски, количество молочнокислых микроорганизмов кое в 1г продукта не менее 1*10^6",
-      "checkedAt": "2026-12-08T04:31:19+00:00"
+      "checkedAt": "2026-12-09T01:22:19+00:00"
     },
     {
       "id": "3060830554",
       "name": "Фасоль Бондюэль красная 400г",
       "unit": "pack",
-      "priceKop": 12999,
+      "priceKop": 13999,
       "url": "https://magnit.ru/product/3060830554-bonduelle_fasol_krasnaya_425ml_bondyuel_12?shopCode=992369&shopType=2",
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/xybVPHn3AFPcEfyxbiicmXiz_ivVUvXrMzNVnNKgri4/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/427/4270a1103ea2e39ee611262091ad27a7/edd629872f51302d0cd017bbfd064ae9.jpeg@webp",
       "ingredientId": "bean",
-      "stockPacks": 17,
+      "stockPacks": 12,
       "gramsPerPack": 240,
       "measureNote": "Банка 400 г, 240 г фасоли без заливки по маркировке Бондюэль.",
       "measureSource": "https://vkusvill.ru/goods/fasol-bondyuel-krasnaya-400-g-40581/",
       "promotion": {
         "kind": "public",
         "regularPriceKop": 17999,
-        "salePriceKop": 12999,
-        "validUntil": "2026-12-08T23:59:59Z"
+        "salePriceKop": 13999,
+        "validUntil": "2026-12-15T23:59:59Z"
       },
       "kcal": 85.0,
       "macros": {
@@ -1677,7 +1666,7 @@
         "carbs": 14.0
       },
       "ingredientsText": "Красная фасоль, пряная заливка (вода питьевая, сахар-песок, соль поваренная, уксус, перец красный сладкий, чеснок, перец белый, уплотнитель: хлорид кальция)",
-      "checkedAt": "2026-12-08T04:31:19+00:00"
+      "checkedAt": "2026-12-09T01:22:19+00:00"
     },
     {
       "id": "1000567452",
@@ -1703,7 +1692,7 @@
         "carbs": 60.0
       },
       "ingredientsText": "Чечевица",
-      "checkedAt": "2026-12-08T04:31:20+00:00"
+      "checkedAt": "2026-12-09T01:22:19+00:00"
     },
     {
       "id": "1000299642",
@@ -1714,14 +1703,14 @@
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/oU22_vzghoyDsi5a5vA7WmmE3TWHDUnKCoP9cPKnDdQ/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/1000299642/image/dbf0cec21b03d1d00fdb5008143f4256.jpeg@webp",
       "ingredientId": "pasta",
-      "stockPacks": 2,
+      "stockPacks": 1,
       "promotion": {
         "kind": "public",
         "regularPriceKop": 10599,
         "salePriceKop": 6499,
         "validUntil": "2027-01-19T23:59:59Z"
       },
-      "checkedAt": "2026-12-08T04:31:20+00:00"
+      "checkedAt": "2026-12-09T01:22:20+00:00"
     },
     {
       "id": "1000085322",
@@ -1743,7 +1732,7 @@
         "carbs": 58.2
       },
       "ingredientsText": "Карамель: арахис, глюкозный сироп (кукурузный, пшеничный), сахар, масло пальмовое рафинированное дезодорированное, сухое обезжиренное молоко, соль, ароматизатор (ванилин), молочный шоколад (общий сухой остаток какао – не менее 27%, сухой молочный остаток – не менее 20%): сахар, какао масло, какао тертое, лактоза, сухое цельное молоко, сухая молочная сыворотка, молочный жир, эмульгатор (соевый лецитин), ароматизатор (ванилин), нуга: глюкозный сироп (кукурузный, пшеничный), сахар, арахис, масло пальмовое рафинированное дезодорированное, соль, сухой яичный белок. Может содержать незначительное количество фундука, миндаля, кешью. Трансизомеров ненасыщенных жирных кислот в шоколаде – не более 1%",
-      "checkedAt": "2026-12-08T04:31:21+00:00"
+      "checkedAt": "2026-12-09T01:22:20+00:00"
     },
     {
       "id": "1000378229",
@@ -1765,13 +1754,13 @@
         "carbs": 58.8
       },
       "ingredientsText": "Молочный шоколад (сахар, какао масло, какао тертое, сухое цельное молоко (W) или сухое обезжиренное молоко (R), лактоза, молочный жир, эмульгатор (соевый лецитин), ароматизатор (ванилин)), глюкозный сироп (кукурузный, пшеничный), арахис, сахар, масло пальмовое рафинированное дезодорированное, сухое обезжиренное молоко, соль, сухой яичный белок, ароматизатор (ванилин). Содержит глютен, может содержать незначительное количество фундука, миндаля",
-      "checkedAt": "2026-12-08T04:31:21+00:00"
+      "checkedAt": "2026-12-09T01:22:21+00:00"
     },
     {
       "id": "1635300020",
       "name": "Шоколадный батончик с карамелью Twix Xtra 82г",
       "unit": "pack",
-      "priceKop": 8999,
+      "priceKop": 7999,
       "url": "https://magnit.ru/product/1635300020-shokoladnyy_batonchik_twix_ekstra_82g?shopCode=992369&shopType=2",
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/8ix8tLBdPeIqjgDaAzCQWuOe7jtTY0TtIZWYFPX2mNw/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/1635300020/image/1e35b487ae2f5501eeffdd320737e5a1.jpeg@webp",
@@ -1780,6 +1769,12 @@
       "snackKind": "chocolate",
       "stockPacks": 24,
       "gramsPerPack": 82,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 10499,
+        "salePriceKop": 7999,
+        "validUntil": "2027-01-12T23:59:59Z"
+      },
       "kcal": 497.0,
       "macros": {
         "protein": 3.9,
@@ -1787,7 +1782,7 @@
         "carbs": 65.4
       },
       "ingredientsText": "Молочный шоколад (общий сухой остаток какао – не менее 25%, сухой обезжиренный остаток какао – не менее 4%, сухой молочный остаток – не менее 20%, молочный жир – не менее 3.5%): сахар, какао-масло, какао тертое, лактоза, сухое цельное молоко, сухая молочная сыворотка, молочный жир, эмульгатор (соевый лецитин), ароматизатор «Ванилин»; карамель: глюкозный сироп (кукурузный, пшеничный), сахар, масло пальмовое рафинированное дезодорированное, сухое обезжиренное молоко, соль, ароматизатор «Ванилин»; печенье: пшеничная мука, жир специального назначения (пальмовое масло), сахар, какао-порошок, соль, разрыхлитель (гидрокарбонат натрия), ароматизатор «Ванилин». Содержит глютен, может содержать незначительное количество яичного белка, арахиса",
-      "checkedAt": "2026-12-08T04:31:23+00:00"
+      "checkedAt": "2026-12-09T01:22:21+00:00"
     },
     {
       "id": "3071090601",
@@ -1809,7 +1804,7 @@
         "carbs": 59.0
       },
       "ingredientsText": "Молочный шоколад (общий сухой остаток какао – не менее 26%, сухой молочный остаток – не менее 23%): сахар, какао-масло, какао тертое, сухое обезжиренное молоко, лактоза, сухое цельное молоко, молочный жир, сухая молочная сыворотка, эмульгатор (соевый лецитин), ароматизатор «Ванилин»; нуга: сахар, глюкозный сироп (кукурузный, пшеничный), масло пальмовое рафинированное дезодорированное, какао-порошок, ячменный солодовый экстракт, сухое обезжиренное молоко, сухой яичный белок, соль; карамель: глюкозный сироп (кукурузный, пшеничный), сахар, масло пальмовое рафинированное дезодорированное, сухое обезжиренное молоко, соль. Содержит глютен, может содержать незначительное количество арахиса, фундука, миндаля",
-      "checkedAt": "2026-12-08T04:31:23+00:00"
+      "checkedAt": "2026-12-09T01:22:21+00:00"
     },
     {
       "id": "1635300004",
@@ -1822,7 +1817,7 @@
       "category": "Сладости",
       "brand": "Bounty",
       "snackKind": "chocolate",
-      "stockPacks": 115,
+      "stockPacks": 113,
       "gramsPerPack": 55,
       "kcal": 487.0,
       "macros": {
@@ -1831,7 +1826,7 @@
         "carbs": 59.7
       },
       "ingredientsText": "Начинка: сушеная мякоть кокоса, сахар, глюкозный сироп (кукурузный, пшеничный), эмульгатор (моно- и диглицериды жирных кислот), регулятор влажности (глицерин), соль, ароматизатор «Ванилин», мука пшеничная, молочный шоколад (какао продуктов 27%, сухой молочный остаток – не менее 20%), сахар, какао-масло, цельное сухое молоко, какао тертое, лактоза, сухая молочная сыворотка, эмульгатор (соевый лецитин), молочный жир, идентичный натуральному ароматизатор «Ванилин», молоко сухое обезжиренное",
-      "checkedAt": "2026-12-08T04:31:23+00:00"
+      "checkedAt": "2026-12-09T01:22:22+00:00"
     },
     {
       "id": "3113530008",
@@ -1853,7 +1848,7 @@
         "carbs": 73.6
       },
       "ingredientsText": "Суфле: сахар, глюкозный сироп (кукурузный, пшеничный), масло пальмовое рафинированное дезодорированное, сухое обезжиренное молоко, ячменный солодовый экстракт, соль, сухой яичный белок, ароматизатор «Ванилин»; молочный шоколад (общий сухой остаток какао - не менее 25%, сухой молочный остаток - не менее 21%): сахар, какао-масло, какао тертое, лактоза, сухое цельное молоко, сухая молочная сыворотка, молочный жир, эмульгатор (соевый лецитин), ароматизатор «Ванилин». Содержит глютен, может содержать незначительное количество арахиса, фундука, миндаля",
-      "checkedAt": "2026-12-08T04:31:24+00:00"
+      "checkedAt": "2026-12-09T01:22:22+00:00"
     },
     {
       "id": "3071600001",
@@ -1866,7 +1861,7 @@
       "category": "Сладости",
       "brand": "Kinder",
       "snackKind": "chocolate",
-      "stockPacks": 124,
+      "stockPacks": 117,
       "gramsPerPack": 43,
       "kcal": 575.0,
       "macros": {
@@ -1875,7 +1870,7 @@
         "carbs": 49.5
       },
       "ingredientsText": "Молочный шоколад (сахар, масло какао, тертое какао, сухое обезжиренное молоко, молочный жир, эмульгатор: лецитины, ароматизатор), сахар, растительный жир, пшеничная мука, лесные орехи, сухое обезжиренное молоко, сухое цельное молоко, шоколад (сахар, тертое какао, масло какао, эмульгатор: лецитины, ароматизатор), обезжиренный какао-порошок, эмульгатор: лецитины, разрыхлители: гидрокарбонат натрия и карбонат аммония, соль, ароматизатор",
-      "checkedAt": "2026-12-08T04:31:25+00:00"
+      "checkedAt": "2026-12-09T01:22:23+00:00"
     },
     {
       "id": "1000310399",
@@ -1894,7 +1889,7 @@
         "carbs": 7.3
       },
       "ingredientsText": "Картофель отварной, майонезный соус, огурцы свежие, томаты свежие, яичная масса отварная, мясо куриное отварное, ветчина, сыр твердый, соль, перец черный молотый. Возможно содержание в следовых количествах горчицы, молока, орехов, сельдерея, яиц, сои, моллюсков, ракообразных, рыбы и продуктов переработки перечисленных компонентов",
-      "checkedAt": "2026-12-08T04:31:25+00:00"
+      "checkedAt": "2026-12-09T01:22:23+00:00"
     },
     {
       "id": "1000310400",
@@ -1913,7 +1908,7 @@
         "carbs": 7.1
       },
       "ingredientsText": "Филе сельди слабосолёное, картофель отварной, свекла отварная, майонезный соус, морковь отварная, яичная масса отварная, лук репчатый свежий, уксус столовый, зелень петрушки свежая, сахар, соль, перец черный молотый. Упаковано с помощью газовой модифицированной среды. Возможно содержание в следовых количествах горчицы, молока, орехов, сельдерея, яиц, сои, моллюсков, ракообразных, рыбы и продуктов переработки перечисленных компонентов",
-      "checkedAt": "2026-12-08T04:31:26+00:00"
+      "checkedAt": "2026-12-09T01:22:24+00:00"
     },
     {
       "id": "1000310544",
@@ -1927,13 +1922,13 @@
       "stepGrams": 300,
       "promotion": {
         "kind": "public",
-        "regularPriceKop": 89990,
+        "regularPriceKop": 99990,
         "salePriceKop": 79990,
-        "validUntil": "2026-12-08T23:59:59Z"
+        "validUntil": "2026-12-15T23:59:59Z"
       },
       "kcal": 5.0,
       "ingredientsText": "Томаты свежие, филе куриное для цезаря, сыр голландский, майонезный соус, сухарики для цезаря, соль. Возможно содержание в следовых количествах горчицы, молока, орехов, сельдерея, яиц, сои, моллюсков, ракообразных, рыбы и продуктов переработки перечисленных компонентов",
-      "checkedAt": "2026-12-08T04:31:26+00:00"
+      "checkedAt": "2026-12-09T01:22:24+00:00"
     },
     {
       "id": "1000310546",
@@ -1952,7 +1947,7 @@
         "carbs": 7.0
       },
       "ingredientsText": "Картофель отварной, майонезный соус, грибы шампиньоны консервированные, ананас консервированный, сыр голландский, мясо кур отварное, чеснок свежий, зелень петрушки, соль, перец чёрный молотый. Возможно содержание в следовых количествах горчицы, молока, орехов, сельдерея, яиц, сои, моллюсков, ракообразных, рыбы и продуктов переработки перечисленных компонентов",
-      "checkedAt": "2026-12-08T04:31:27+00:00"
+      "checkedAt": "2026-12-09T01:22:24+00:00"
     },
     {
       "id": "1000310551",
@@ -1971,7 +1966,7 @@
         "carbs": 5.5
       },
       "ingredientsText": "Картофель отварной, майонезный соус, грибы шампиньоны консервированные, огурцы свежие, мясо кур отварное, ветчина традиционная, язык свиной отварной, соль, перец черный молотый. Возможно содержание в следовых количествах горчицы, молока, орехов, сельдерея, яиц, сои, моллюсков, ракообразных, рыбы и продуктов переработки перечисленных компонентов. Упаковано с помощью газовой модифицированной среды",
-      "checkedAt": "2026-12-08T04:31:28+00:00"
+      "checkedAt": "2026-12-09T01:22:25+00:00"
     },
     {
       "id": "1000310554",
@@ -1990,7 +1985,7 @@
         "carbs": 14.0
       },
       "ingredientsText": "Рис, майонезный соус, огурцы свежие, крабовые палочки, кукуруза консервированная, ячная масса отварная, соль, перец черный молотый. Упаковано с помощью газовой модифицированной среды. Возможно содержание в следовых количествах горчицы, молока, сельдерея и продуктов переработки перечисленных компонентов",
-      "checkedAt": "2026-12-08T04:31:29+00:00"
+      "checkedAt": "2026-12-09T01:22:26+00:00"
     },
     {
       "id": "1000310559",
@@ -2009,7 +2004,7 @@
         "carbs": 4.1
       },
       "ingredientsText": "Капуста белокочанная свежая, капуста пекинская, колбаса варёно-копчёная, майонезный соус, зеленый горошек консервированный, лук зелёный свежий, чеснок свежий, зелень. Упаковано с помощью газовой модифицированной среды. Возможно содержание в следовых количествах горчицы, молока, орехов, сельдерея, яиц, сои, моллюсков, ракообразных, рыбы и продуктов переработки перечисленных компонентов",
-      "checkedAt": "2026-12-08T04:31:29+00:00"
+      "checkedAt": "2026-12-09T01:22:26+00:00"
     },
     {
       "id": "1000310705",
@@ -2028,7 +2023,7 @@
         "carbs": 4.2
       },
       "ingredientsText": "Капуста белокочанная свежая, огурцы свежие, томаты свежие, перец болгарский свежий, соус «пикантный», зелень свежая. Упаковано с помощью газовой модифицированной среды. Возможно содержание в следовых количествах горчицы, молока, орехов, сельдерея, яиц, сои, моллюсков, ракообразных, рыбы и продуктов переработки перечисленных компонентов",
-      "checkedAt": "2026-12-08T04:31:30+00:00"
+      "checkedAt": "2026-12-09T01:22:27+00:00"
     },
     {
       "id": "1000310708",
@@ -2047,7 +2042,7 @@
         "carbs": 6.0
       },
       "ingredientsText": "Картофель отварной, майонезный соус, морковь отварная, мясо кур копчено-вареное, грибы шампиньоны консервированные, томаты свежие, сыр голландский, орех грецкий жареный, зелень петрушка свежая, соль. Возможно содержание в следовых количествах горчицы, молока, орехов, сельдерея, яиц, сои, моллюсков, ракообразных, рыбы и продуктов переработки перечисленных компонентов",
-      "checkedAt": "2026-12-08T04:31:30+00:00"
+      "checkedAt": "2026-12-09T01:22:27+00:00"
     },
     {
       "id": "1000361439",
@@ -2066,7 +2061,7 @@
         "carbs": 6.9
       },
       "ingredientsText": "Капуста пекинская, заправка для цезаря, лист салата, филе куриное запеченное, помидоры черри, сухарики, сыр пармезан. Возможно содержание в следовых количествах горчицы, молока, орехов, сельдерея, яиц, сои, моллюсков, ракообразных, рыбы и продуктов переработки перечисленных компонентов",
-      "checkedAt": "2026-12-08T04:31:31+00:00"
+      "checkedAt": "2026-12-09T01:22:28+00:00"
     },
     {
       "id": "1000361440",
@@ -2085,7 +2080,7 @@
         "carbs": 6.7
       },
       "ingredientsText": "Картофель отварной, майонезный соус, мясо кур отварное, яичная масса отварная, грибы шампиньоны консервированные, ветчина, говядина отварная, соль, перец черный молотый. Возможно содержание в следовых количествах горчицы, молока, орехов, сельдерея, яиц, сои, моллюсков, ракообразных, рыбы и продуктов переработки перечисленных компонентов. Упаковано с помощью газовой модифицированной среды",
-      "checkedAt": "2026-12-08T04:31:32+00:00"
+      "checkedAt": "2026-12-09T01:22:28+00:00"
     },
     {
       "id": "1000361465",
@@ -2104,7 +2099,7 @@
         "carbs": 6.6
       },
       "ingredientsText": "Картофель отварной, майонезный соус, огурцы маринованные, мясо кур отварное, яичная масса отварная, зелень петрушка свежая, соль, перец черный молотый. Упаковано с помощью газовой модифицированной среды. Возможно содержание в следовых количествах горчицы, молока, орехов, сельдерея, яиц, сои, моллюсков, ракообразных, рыбы и продуктов переработки перечисленных компонентов",
-      "checkedAt": "2026-12-08T04:31:34+00:00"
+      "checkedAt": "2026-12-09T01:22:29+00:00"
     },
     {
       "id": "1000361466",
@@ -2123,7 +2118,7 @@
         "carbs": 6.7
       },
       "ingredientsText": "Фасоль красная консервированная, филе куриное запеченное, томаты свежие, огурцы свежие, перец болгарский свежий, лук репчатый красный свежий, масло подсолнечное, зелень свежая, соевый соус, уксус столовый, соль, перец красный молотый жгучий. Упаковано с помощью газовой модифицированной среды. Возможно содержание в следовых количествах горчицы, молока, орехов, сельдерея, яиц, сои, моллюсков, ракообразных, рыбы и продуктов переработки перечисленных компонентов",
-      "checkedAt": "2026-12-08T04:31:34+00:00"
+      "checkedAt": "2026-12-09T01:22:29+00:00"
     },
     {
       "id": "1000530494",
@@ -2131,10 +2126,10 @@
       "unit": "pack",
       "priceKop": 7499,
       "url": "https://magnit.ru/product/1000530494-salat_po_koreyski_morkov_po_koreyski_200g?shopCode=992369&shopType=2",
-      "available": true,
+      "available": false,
       "imageUrl": "https://images-foodtech.magnit.ru/g5xA7M2oukR-MqDAtXGATclGeG0BSCLUpPwHfHSOsaw/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/1000530494/image/cd91456c7905d5d49e782ee9c3a80d28.jpeg@webp",
       "category": "Готовая еда",
-      "stockPacks": 2,
+      "stockPacks": 0,
       "gramsPerPack": 200,
       "kcal": 90.0,
       "macros": {
@@ -2143,7 +2138,7 @@
         "carbs": 9.0
       },
       "ingredientsText": "Морковь свежая, масло растительное подсолнечное, чеснок, усилитель вкуса и аромата глутамат натрия 1-замещенный, кислота уксусная (регулятор кислотности), кунжут, кориандр, перец паприка, перец чили, консерванты: сорбат калия, бензоат натрия, пищевая добавка - смесь подсластителей «мармикс 130» (ацесульфам калия, сахарин (натриевая соль), цикламовая кислота)",
-      "checkedAt": "2026-12-08T04:31:35+00:00"
+      "checkedAt": "2026-12-09T01:22:31+00:00"
     },
     {
       "id": "8000075578",
@@ -2163,7 +2158,7 @@
         "carbs": 25.8
       },
       "ingredientsText": "Рис отварной (вода питьевая, крупа рисовая), майонез (масло подсолнечное рафинированное дезодорированное, вода питьевая, сахар, соль пищевая, сухой яичный желток, спиртовой уксус 20%, краситель Е160а, масло горчичное эфирное), имитированная пищевая рыбная продукция – крабовое мясо пастеризованное замороженное (сурими (фарш рыбный из зоологических видов рыб – желтополосая сардинелла (sardinella gibbosa), черный джоний (johnius dussumieri), тумбиль (saurida tumbil), агент влагоудерживающий E452, вода питьевая, крахмал пшеничный, крахмал кукурузный, масло растительное, загуститель E1412, белок соевый, соль пищевая, сахар, агент желирующий E407a, красители (E120, E160c, E171), усилители вкуса и аромата (E621, E627, E631), белок яичный, стабилизатор Е407), огурцы свежие, кукуруза консервированная (кукуруза, вода питьевая, сахар, соль пищевая), яйцо куриное вареное очищенное в маринаде (яйцо куриное вареное очищенное, маринад (вода питьевая, регулятор кислотности E330, соль пищевая)), соль пищевая, перец черный молотый, комплексная пищевая добавка (фермент животного происхождения (лизоцим), лактоза, антиокислитель Е330)",
-      "checkedAt": "2026-12-08T04:31:37+00:00"
+      "checkedAt": "2026-12-09T01:22:32+00:00"
     },
     {
       "id": "8000075580",
@@ -2183,7 +2178,7 @@
         "carbs": 5.2
       },
       "ingredientsText": "Картофель отварной, яйцо куриное варёное очищенное в маринаде (яйцо куриное варёное очищенное, маринад (вода питьевая, регулятор кислотности – кислота лимонная, соль пищевая)), майонез жирностью 67% (масло подсолнечное рафинированное дезодорированное, вода питьевая, сахар, соль, яичный желток, регуляторы кислотности – уксусная и молочная кислоты, загуститель Е1422, консервант сорбат калия, стабилизаторы – ксантановая и гуаровая камеди, ароматизатор, краситель каротины), морковь столовая отварная, натуральные рыбные консервы, стерилизованные горбуша натуральная (горбуша куски (произведено из мороженного сырья), соль пищевая), комплексная пищевая добавка (фермент (лизоцим), лактоза)",
-      "checkedAt": "2026-12-08T04:31:38+00:00"
+      "checkedAt": "2026-12-09T01:22:33+00:00"
     },
     {
       "id": "8000099334",
@@ -2196,7 +2191,7 @@
       "category": "Готовая еда",
       "stepGrams": 250,
       "ingredientsText": "Морковь, масло растительное, уксус, чеснок, соль, смесь специй и пряностей. Возможно содержание в следовых количествах горчицы, сои, моллюсков, кунжута и продуктов переработки перечисленных компонентов",
-      "checkedAt": "2026-12-08T04:31:40+00:00"
+      "checkedAt": "2026-12-09T01:22:34+00:00"
     },
     {
       "id": "8000073071",
@@ -2221,7 +2216,7 @@
         "carbs": 6.5
       },
       "ingredientsText": "Картофель отварной, майонез с массовой долей жира 67% (масло подсолнечное рафинированное дезодорированное, вода питьевая, сахар, соль пищевая, сухой яичный желток, спиртовой уксус 20%, краситель Е160а, масло горчичное эфирное), колбаса вареная (свинина, говядина, вода питьевая, фарш куриный, шпик, шкурка свиная, сухое обезжиренное молоко, нитритно-посолочная смесь (соль пищевая, фиксатор окраски (нитрит натрия)), гемоглобин свиной, стабилизаторы (пирофосфат 4-натриевый), усилитель вкуса и аромата (глутамат натрия 1-замещенный), пряности (орех мускатный), антиокислитель (аскорбиновая кислота l-), регуляторы кислотности (цитрат натрия 3-замещенный), яичный меланж, сахар, краситель (кармин)), морковь столовая отварная, огурцы маринованные (огурцы свежие, соль пищевая, сахар, уксусная кислота 70%, вода питьевая), горошек зелёный консервированный (зелёный горошек свежий, вода питьевая, сахар, соль пищевая), яйцо куриное варёное очищенное в маринаде (яйцо варёное очищенное, маринад (вода питьевая, регулятор кислотности лимонная кислота, соль пищевая)), укроп свежий, соль пищевая, вода питьевая, комплексная пищевая добавка (фермент животного происхождения (лизоцим), лактоза, антиокислитель Е330)",
-      "checkedAt": "2026-12-08T04:31:41+00:00"
+      "checkedAt": "2026-12-09T01:22:34+00:00"
     },
     {
       "id": "1000187195",
@@ -2234,7 +2229,7 @@
       "category": "Готовая еда",
       "stockPacks": 12,
       "gramsPerPack": 400,
-      "checkedAt": "2026-12-08T04:31:41+00:00"
+      "checkedAt": "2026-12-09T01:22:35+00:00"
     },
     {
       "id": "8000073073",
@@ -2254,7 +2249,7 @@
         "carbs": 6.5
       },
       "ingredientsText": "Картофель отварной, майонез жирностью 67% (масло подсолнечное рафинированное дезодорированное, вода питьевая, сахар, соль поваренная пищевая, сухой яичный желток, спиртовой уксус 20%, краситель Е160а, масло горчичное эфирное), мясосодержащий продукт из свинины вареный категории В – ветчина (свинина, вода, шкурка свиная, крахмал картофельный, соевой белок, декстроза, посолочно-нитритная смесь (соль, фиксатор окраски (нитрит натрия)), загуститель (Е407, Е415, Е425i), стабилизаторы (Е450i, Е452i), регуляторы кислотности (Е262i, Е331iii), антиокислитель (Е316), желирующий агент (Е508), краситель (Е120), усилитель вкуса и аромата (Е621), экстракты специй (перец черный, перец белый, мускатный орех, кардамон, чеснок), ароматизаторы, гемоглобин (свиной)), грибы шампиньоны жареные (грибы шампиньоны свежие, масло подсолнечное рафинированное дезодорированное), огурцы маринованные (огурцы, соль пищевая, сахар, уксусная кислота 70%, вода питьевая), лук репчатый свежий, соль пищевая",
-      "checkedAt": "2026-12-08T04:31:41+00:00"
+      "checkedAt": "2026-12-09T01:22:35+00:00"
     },
     {
       "id": "1000310706",
@@ -2273,7 +2268,7 @@
         "carbs": 6.9
       },
       "ingredientsText": "Картофель отварной, майонезный соус, огурцы маринованные, морковь отварная, колбаса вареная, яичная масса отварная, зеленый горошек консервированный, соль, перец черный молотый. Упаковано с помощью газовой модифицированной среды. Возможно содержание в следовых количествах горчицы, молока, орехов, сельдерея, яиц, сои, моллюсков, ракообразных, рыбы и продуктов переработки перечисленных компонентов",
-      "checkedAt": "2026-12-08T04:31:42+00:00"
+      "checkedAt": "2026-12-09T01:22:36+00:00"
     },
     {
       "id": "1000109092",
@@ -2284,7 +2279,7 @@
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/gQFpVNsvDGquZANGju3sqwSEfkGuO5wqgHti7tSvYio/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/1000109092/image/5c956c65d0f20bb482d99eb3b3fdbe48.jpeg@webp",
       "category": "Готовая еда",
-      "stockPacks": 21,
+      "stockPacks": 19,
       "gramsPerPack": 150,
       "promotion": {
         "kind": "public",
@@ -2299,7 +2294,7 @@
         "carbs": 9.5
       },
       "ingredientsText": "Водоросли шинкованные вареные (стебелек ундарии перистой*, ламинария японская), масло: подсолнечное (С) или рапсовое (D); сахар, вода питьевая, масло кунжутное, семя кунжутное обжаренное, соевый соус (вода, соевые бобы, пшеница, соль), агент желирующий агар, рисовый уксус, уксус, соль, усилитель вкуса и аромата глутамат натрия 1-замещенный, консерванты: сорбат калия, бензоат натрия; перец чили, экстракт сафлора, регулятор кислотности лимонная кислота, дрожжевой экстракт. Может содержат незначительное количество компонентов, используемых при производстве других продуктов (арахис, орехи)",
-      "checkedAt": "2026-12-08T04:31:43+00:00"
+      "checkedAt": "2026-12-09T01:22:36+00:00"
     },
     {
       "id": "1000134005",
@@ -2325,7 +2320,7 @@
         "carbs": 7.0
       },
       "ingredientsText": "Морская капуста, масло растительное, лук сухой, соль, сахар, уксусная кислота, специи",
-      "checkedAt": "2026-12-08T04:31:43+00:00"
+      "checkedAt": "2026-12-09T01:22:36+00:00"
     },
     {
       "id": "1000187194",
@@ -2336,7 +2331,7 @@
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/RoZcspYomWatMxatqKzc6Y1pmDsU1vS10xVZa92lUBA/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/1000187194/image/ae62c66ca85c125f7ef89957bcd4f2c9.jpeg@webp",
       "category": "Готовая еда",
-      "stockPacks": 15,
+      "stockPacks": 12,
       "gramsPerPack": 400,
       "promotion": {
         "kind": "public",
@@ -2350,7 +2345,7 @@
         "fat": 8.0,
         "carbs": 9.0
       },
-      "checkedAt": "2026-12-08T04:31:44+00:00"
+      "checkedAt": "2026-12-09T01:22:37+00:00"
     },
     {
       "id": "1000383645",
@@ -2361,7 +2356,7 @@
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/kcQKbNMSVY12JKZ_nmqhJeJtSq2I_PJmJi8bM6VCBwI/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/bcf/bcfd8790bdd957b12eec3ca3ad97f184/a424305eee5be3f59e0f69b27bd1c1ed.jpeg@webp",
       "category": "Готовая еда",
-      "stockPacks": 15,
+      "stockPacks": 14,
       "gramsPerPack": 150,
       "promotion": {
         "kind": "public",
@@ -2376,7 +2371,7 @@
         "carbs": 13.9
       },
       "ingredientsText": "Водоросли шинкованные (стебелек ундарии перистой, ламинария японская), сахар, вода питьевая, соевый соус (вода, соевые бобы, пшеница, соль), масло кунжутное, рисовый уксус, семя кунжутное обжаренное, арахис обжаренный, агент желирующий - агар, уксус, вино белое, соль, усилитель вкуса и аромата - глутамат натрия 1-замещенный, консерванты, грецкий орех обжаренный, перец чили, экстракт сафлора, регулятор кислотности - лимонная кислота, дрожжевой экстракт, загуститель - ксантановая камедь",
-      "checkedAt": "2026-12-08T04:31:45+00:00"
+      "checkedAt": "2026-12-09T01:22:38+00:00"
     },
     {
       "id": "1000455171",
@@ -2387,7 +2382,7 @@
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/wKIlp9H5_2tNpGwuqo7wcEUy0S7n1809Wl6wYK8FXTY/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/425/425d647e0c22c614d58cf647dd670c11/1533f5fad8ad63a428fd4adff0b02004.jpeg@webp",
       "category": "Готовая еда",
-      "stockPacks": 32,
+      "stockPacks": 31,
       "gramsPerPack": 200,
       "kcal": 153.0,
       "macros": {
@@ -2396,13 +2391,13 @@
         "carbs": 6.6
       },
       "ingredientsText": "Капуста морская (ламинария японская) шинкованная маринованная (капуста морская вареная, сахар, соль, регулятор кислотности уксусная кислота ледяная), соус майонезный (вода питьевая, масло, подсолнечное (с) или рапсовое (d), сахар, крахмал кукурузный, уксус, соль, яичный желток, загуститель ксантановая камедь, регулятор кислотности молочная кислота, консерванты, бензоат натрия, сорбат калия, ароматизатор, подсластитель сахарин), мясо крабовое (имитация) (фарш рыбный) (сурими), мясо рыбы (j-джонии, s-заурида-эсо, n-нитепёр, h-краснозубый спинорог, v-рыба-сабля), яичный белок, стабилизаторы, пирофосфат натрия, полифосфат натрия, крахмал тапиоковый, мука пшеничная высшего сорта, ароматизатор (содержит натуральные экстракты краба, креветки, устриц), регулятор кислотности гидрокарбонат натрия, загуститель альгинат натрия, усилитель вкуса и аромата глутамат натрия 1-замещенный, красители, кармины, экстракт паприки), морковь маринованная (содержит регулятор кислотности лимонная кислота), лук, чеснок. Продукт может содержать следы сои, молочных продуктов, арахиса, орехов",
-      "checkedAt": "2026-12-08T04:31:45+00:00"
+      "checkedAt": "2026-12-09T01:22:38+00:00"
     },
     {
       "id": "1000324050",
       "name": "Мармелад жевательный бегемоты Babyfox 30г",
       "unit": "pack",
-      "priceKop": 1799,
+      "priceKop": 2249,
       "url": "https://magnit.ru/product/1000324050-babyfox_zhevatelnyy_marmelad_begemoty_30g?shopCode=992369&shopType=2",
       "available": false,
       "imageUrl": "https://images-foodtech.magnit.ru/0Hjsd6NAI_NSWXBSlC7KiI6mUDij7x6IVvjnu3yxsrI/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/5e7/5e7e9338a2c6ce297e097da58566ce0f/4be78dde2f61b96040d6543e222abf0e.jpeg@webp",
@@ -2418,7 +2413,7 @@
         "carbs": 71.0
       },
       "ingredientsText": "Глюкозно-фруктозный сироп, сахар, желатин, регулятор кислотности: лимонная кислота, концентрированные соки (яблока, вишни, черной смородины, клубники, лимона, апельсина), комплексная пищевая добавка (агент желирующий пектин, стабилизаторы: Е337, Е452), комплексная пищевая добавка (растительные масла (пальмовое, подсолнечное), глазирователи (воск карнаубский, воск пчелиный), антиокислители: альфа-токоферол, аскорбилпальмитат, лимонная кислота), ароматизаторы, концентрат сафлора (сафлор, инвертный сахарный сироп, вода), краситель: каротин, концентрированный сок черной моркови, пищевая добавка (красители: медные комплексы хлорофиллинов, куркумин), витамины: С, В6, ниацинамид (РР), пантотеновая кислота, фолиевая кислота",
-      "checkedAt": "2026-12-08T04:31:48+00:00"
+      "checkedAt": "2026-12-09T01:22:40+00:00"
     },
     {
       "id": "1659800003",
@@ -2431,7 +2426,7 @@
       "category": "Сладости",
       "snackKind": "gummies",
       "suggestedGrams": 20,
-      "stockPacks": 105,
+      "stockPacks": 104,
       "gramsPerPack": 70,
       "kcal": 325.0,
       "macros": {
@@ -2440,7 +2435,7 @@
         "carbs": 75.0
       },
       "ingredientsText": "Глюкозный сироп, сахар, желатин, регулятор кислотности (лимонная кислота), концентрированные соки из фруктов (лимонный, яблочный, апельсиновый, малиновый, клубничный), натуральные ароматизаторы, растительное масло, концентраты (сафлор, спирулина), карамелизованный сахарный сироп, концентрированный сок черной моркови, концентрированный сок редиса, глазирователи (воск карнаубский, воск пчелиный, белый)",
-      "checkedAt": "2026-12-08T04:31:48+00:00"
+      "checkedAt": "2026-12-09T01:22:40+00:00"
     },
     {
       "id": "8000038016",
@@ -2468,21 +2463,27 @@
         "carbs": 92.1
       },
       "ingredientsText": "Глюкозный сироп, сахар, пшеничная мука, масло пальмовое, крахмал кукурузный, концентрированный яблочный сок, регулятор кислотности (лимонная кислота, яблочная кислота), влагоудерживающий агент (сорбитовый сироп), ароматизатор (клубника), эмульгатор (моно- и диглицериды жирных кислот), пищевой краситель (красный очаровательный ас)",
-      "checkedAt": "2026-12-08T04:31:48+00:00"
+      "checkedAt": "2026-12-09T01:22:41+00:00"
     },
     {
       "id": "1000204926",
       "name": "Мармелад жевательный Фрукты и йогурт фрумеладки Mamba 72г",
       "unit": "pack",
-      "priceKop": 12999,
+      "priceKop": 8999,
       "url": "https://magnit.ru/product/1000204926-marmelad_zhevatelnyy_mamba_frumeladki_frukty_i_yogurt_72g?shopCode=992369&shopType=2",
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/yle9_R7LHXsfFQrih5TfVXiAp2_WbAZysOdZojL_veE/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/721/72193782cbd0be5482da477a2232fe0a/04932051aa7842ed00e2cb869eba6ad2.jpeg@webp",
       "category": "Сладости",
       "snackKind": "gummies",
       "suggestedGrams": 20,
-      "stockPacks": 27,
+      "stockPacks": 24,
       "gramsPerPack": 72,
+      "promotion": {
+        "kind": "public",
+        "regularPriceKop": 12999,
+        "salePriceKop": 8999,
+        "validUntil": "2027-01-12T23:59:59Z"
+      },
       "kcal": 333.0,
       "macros": {
         "protein": 6.1,
@@ -2490,7 +2491,7 @@
         "carbs": 75.7
       },
       "ingredientsText": "Глюкозный сироп, сахар, желатин, сок восстановленный мультиягодный (5%) (концентрированный виноградный сок, концентрированный сок бузины), сухой обезжиренный йогурт (молоко нормализованное, закваска) (2.1%), регулятор кислотности лимонная кислота, регулятор кислотности молочная кислота, агент желирующий пектин, ароматизаторы, гидролизованный молочный белок, никотинамид, DL-альфа-токоферола ацетат, D-пантотенат кальция, концентрат черной моркови, концентрат спирулины, пиридоксин гидрохлорид, краситель куркумин, D-биотин, цианокобаламин, глазирователи (воск карнаубский; воск пчелиный, белый и желтый)",
-      "checkedAt": "2026-12-08T04:31:49+00:00"
+      "checkedAt": "2026-12-09T01:22:41+00:00"
     },
     {
       "id": "1000094320",
@@ -2503,7 +2504,7 @@
       "category": "Сладости",
       "snackKind": "pastila",
       "suggestedGrams": 25,
-      "stockPacks": 16,
+      "stockPacks": 15,
       "gramsPerPack": 75,
       "promotion": {
         "kind": "public",
@@ -2518,7 +2519,7 @@
         "carbs": 66.0
       },
       "ingredientsText": "Патока, темный шоколад (сахар-песок, какао тертое, масло какао, какао-порошок, эмульгатор - лецитин подсолнечника, ароматизатор натуральный), сахар-песок, пюре яблочное, белок яичный сухой, желирующий агент - агар, регулятор кислотности - цитрат натрия, ароматизатор ваниль",
-      "checkedAt": "2026-12-08T04:31:49+00:00"
+      "checkedAt": "2026-12-09T01:22:41+00:00"
     },
     {
       "id": "8000107468",
@@ -2540,20 +2541,20 @@
         "carbs": 84.0
       },
       "ingredientsText": "Пюре яблочное концентрированное, концентрированный яблочный сок, концентрированный малиновый сок, малиновое пюре, желирующий агент: пектин, волокна пищевые цитрусовые. Содержат сахара природного происхождения",
-      "checkedAt": "2026-12-08T04:31:50+00:00"
+      "checkedAt": "2026-12-09T01:22:42+00:00"
     },
     {
       "id": "1000238637",
       "name": "Пудинг молочный Grand Dessert Белый шоколад с клубничным муссом 6% 200г",
       "unit": "pack",
-      "priceKop": 10499,
+      "priceKop": 10999,
       "url": "https://magnit.ru/product/1000238637-puding_molochnyy_grand_dessert_belyy_shokolad_s_klubnichnym_mussom_6_200g?shopCode=992369&shopType=2",
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/pi1vTusgrOho7RIIsJQpjxS8HsBxo2AVPo-UNsE3Hwo/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/b03/b0379cd4930b481dd1b3bb7a442f7f8e/daad5eefd817d52db78c43d5fa44b623.jpeg@webp",
       "category": "Сладости",
       "snackKind": "dairy",
       "suggestedGrams": 90,
-      "stockPacks": 22,
+      "stockPacks": 18,
       "gramsPerPack": 200,
       "kcal": 140.0,
       "macros": {
@@ -2562,7 +2563,7 @@
         "carbs": 19.0
       },
       "ingredientsText": "Обезжиренное молоко, сливки, глюкозно-фруктозный сироп, сахар, составной компонент (загустители: E1442, каррагинан, лактоза, сывороточный продукт, регулятор кислотности – карбонаты натрия, соль, антиокислитель – аскорбиновая кислота), вода, белый шоколад (сахар, какао масло, сухое цельное молоко), наполнитель клубника (сахар, вода, концентрированный клубничный сок, загуститель E1442, ароматизатор, регулятор кислотности – фосфаты калия, краситель – кармины), ароматизаторы, составной компонент (желатин, эмульгатор – E472b, загустители: гуаровая камедь, каррагинан, агент антислеживающий – силикат кальция, декстроза, сахар), регулятор кислотности – фосфаты натрия",
-      "checkedAt": "2026-12-08T04:31:50+00:00"
+      "checkedAt": "2026-12-09T01:22:42+00:00"
     },
     {
       "id": "1000072534",
@@ -2584,7 +2585,7 @@
         "carbs": 17.9
       },
       "ingredientsText": "Обезжиренное молоко, сахар, сливки, стабилизаторы (E1442, E1422, каррагинан, полифосфат натрия), сухая молочная сыворотка, вода, ароматизаторы, красители (каротины, сахарный колер), регулятор кислотности - фосфаты натрия",
-      "checkedAt": "2026-12-08T04:31:51+00:00"
+      "checkedAt": "2026-12-09T01:22:42+00:00"
     },
     {
       "id": "1000352800",
@@ -2597,7 +2598,7 @@
       "category": "Сладости",
       "snackKind": "dairy",
       "suggestedGrams": 100,
-      "stockPacks": 19,
+      "stockPacks": 14,
       "gramsPerPack": 200,
       "kcal": 80.0,
       "macros": {
@@ -2606,7 +2607,7 @@
         "carbs": 6.0
       },
       "ingredientsText": "Молоко обезжиренное, белок молочный, сливки, загустители (E1442, E1422, каррагинан, E466), концентрат сафлора, подсластители (ацесульфам калия, сукралоза), регуляторы кислотности (пирофосфаты, трифосфаты, гидроксид калия, карбонат железа), лактаза, ароматизаторы натуральные, антиокислитель - кислота аскорбиновая, какао-порошок",
-      "checkedAt": "2026-12-08T04:31:51+00:00"
+      "checkedAt": "2026-12-09T01:22:43+00:00"
     },
     {
       "id": "1000047329",
@@ -2619,7 +2620,7 @@
       "category": "Сладости",
       "snackKind": "dairy",
       "suggestedGrams": 100,
-      "stockPacks": 41,
+      "stockPacks": 39,
       "gramsPerPack": 100,
       "kcal": 131.0,
       "macros": {
@@ -2628,7 +2629,7 @@
         "carbs": 19.4
       },
       "ingredientsText": "Взбитая творожная основа (творог, сливки, йогурт, сахар, стабилизаторы (модифицированный крахмал, гуаровая камедь, тары камедь), желатин), фруктовый наполнитель (вода, сахар, персик, груша, стабилизаторы (модифицированный крахмал, гуаровая камедь, ксантановая камедь), ароматизатор, регулятор кислотности – лимонная кислота)",
-      "checkedAt": "2026-12-08T04:31:52+00:00"
+      "checkedAt": "2026-12-09T01:22:44+00:00"
     },
     {
       "id": "1000045560",
@@ -2641,7 +2642,7 @@
       "category": "Сладости",
       "snackKind": "icecream",
       "suggestedGrams": 50,
-      "stockPacks": 21,
+      "stockPacks": 19,
       "gramsPerPack": 100,
       "kcal": 222.0,
       "macros": {
@@ -2650,7 +2651,7 @@
         "carbs": 21.0
       },
       "ingredientsText": "Сливки, сахар, вафельный стакан (мука пшеничная хлебопекарная, масло растительное, сахар-песок, соль поваренная пищевая, сода пищевая), молоко цельное сгущенное с сахаром, какао-порошок, стабилизатор – «кремодан» (стабилизаторы: моно- и диглицериды жирных кислот, камедь рожкового дерева, гуаровая камедь, каррагинан)",
-      "checkedAt": "2026-12-08T04:31:53+00:00"
+      "checkedAt": "2026-12-09T01:22:44+00:00"
     },
     {
       "id": "8000107635",
@@ -2672,7 +2673,7 @@
         "carbs": 30.0
       },
       "ingredientsText": "Сливки, наполнитель фруктовый «Малина» (малина, пюре малиновое, сухой глюкозный сироп, сахар, вода, глюкоза, регуляторы кислотности — лимонная кислота, цитрат натрия, загуститель — пектины, концентрированный сок черной моркови, ароматизатор натуральный), молоко концентрированное обезжиренное, сахар, молоко цельное сгущенное с сахаром, вафельный стаканчик, масло сливочное, комплексная пищевая добавка (эмульгатор — моно- и диглицериды жирных кислот, стабилизаторы — камедь гуаровая, камедь рожкового дерева, каррагинан), ароматизатор — ванилин. Состав вафельного стаканчика: мука пшеничная, мука ржаная, крахмал кукурузный, масло кокосовое, концентрат квасного сусла сухой (солод ржаной ферментированный, солод ржаной неферментированный, ржаная мука), эмульгатор — соевый лецитин, соль, разрыхлитель — гидрокарбонат натрия, вода",
-      "checkedAt": "2026-12-08T04:31:53+00:00"
+      "checkedAt": "2026-12-09T01:22:44+00:00"
     },
     {
       "id": "1000172855",
@@ -2694,7 +2695,7 @@
         "carbs": 34.3
       },
       "ingredientsText": "Мороженое (вода, масло сливочное, сахар, молоко сухое, глюкозный сироп, сливки, стабилизаторы (гуаровая камедь, камедь рожкового дерева, тары камедь, каррагинан), эмульгатор моно- и диглицериды жирных кислот, натуральный ароматизатор), черничный наполнитель (сахар, черничное пюре, загуститель пектины, натуральный ароматизатор, регулятор кислотности лимонная кислота), вафельный стаканчик (мука пшеничная, пшеничный крахмал, растительное масло, пищевые волокна, соль, разрыхлитель гидрокарбонат натрия (сода пищевая), краситель аннато), глазурь (кокосовое масло, сахар, какао-порошок, эмульгатор лецитины, натуральный ароматизатор). Может содержать незначительное количество орехов, арахиса, яиц, сои",
-      "checkedAt": "2026-12-08T04:31:54+00:00"
+      "checkedAt": "2026-12-09T01:22:45+00:00"
     },
     {
       "id": "1000070202",
@@ -2721,13 +2722,13 @@
         "carbs": 61.0
       },
       "ingredientsText": "Сахар, какао тертое, масло какао, сыворотка сухая молочная, молоко сухое цельное, жир молочный, молоко сухое обезжиренное, эмульгаторы (лецитин соевый, Е476), ароматизатор",
-      "checkedAt": "2026-12-08T04:31:55+00:00"
+      "checkedAt": "2026-12-09T01:22:45+00:00"
     },
     {
       "id": "8000107413",
       "name": "Молочный шоколад Алёнка 40г",
       "unit": "pack",
-      "priceKop": 4999,
+      "priceKop": 5999,
       "url": "https://magnit.ru/product/8000107413-alenka_shokolad_molochnyy_40g?shopCode=992369&shopType=2",
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/u9OnKWrOoiPNkqdzKHRjR48lTt08VYD5s6m3Q46uNvU/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/0af/0af8ec388d6f54a912348f179d591a0e/d3c4219150f479ffd79503fefd5fd243.jpeg@webp",
@@ -2738,9 +2739,9 @@
       "gramsPerPack": 40,
       "promotion": {
         "kind": "public",
-        "regularPriceKop": 9599,
-        "salePriceKop": 4999,
-        "validUntil": "2026-12-08T23:59:59Z"
+        "regularPriceKop": 10999,
+        "salePriceKop": 5999,
+        "validUntil": "2027-03-23T23:59:59Z"
       },
       "kcal": 540.0,
       "macros": {
@@ -2749,7 +2750,7 @@
         "carbs": 59.0
       },
       "ingredientsText": "Сахар, масло какао, какао тёртое, сухое цельное молоко, сухая молочная сыворотка деминерализованная, молочный жир, эмульгаторы: лецитин соевый, Е476; ароматизаторы. Содержание общего сухого остатка какао – не менее 25%; сухого молочного остатка – не менее 12%. Возможно наличие незначительных количеств арахиса, орехов: миндаля, фундука и кешью",
-      "checkedAt": "2026-12-08T04:31:55+00:00"
+      "checkedAt": "2026-12-09T01:22:46+00:00"
     },
     {
       "id": "1699900781",
@@ -2762,7 +2763,7 @@
       "category": "Сладости",
       "snackKind": "chocolate",
       "suggestedGrams": 15,
-      "stockPacks": 44,
+      "stockPacks": 62,
       "gramsPerPack": 75,
       "kcal": 530.0,
       "macros": {
@@ -2771,7 +2772,7 @@
         "carbs": 32.0
       },
       "ingredientsText": "Какао тертое, сахар, какао-порошок, масло какао, эмульгаторы: лецитин соевый, Е476, ароматизатор «Ваниль». Возможно наличие незначительного количества арахиса, орехов: миндаля, фундука и кешью, молочных продуктов",
-      "checkedAt": "2026-12-08T04:31:55+00:00"
+      "checkedAt": "2026-12-09T01:22:46+00:00"
     },
     {
       "id": "3070940311",
@@ -2779,12 +2780,12 @@
       "unit": "pack",
       "priceKop": 20999,
       "url": "https://magnit.ru/product/3070940311-shokolad_kinder_molochnyy_100g?shopCode=992369&shopType=2",
-      "available": true,
+      "available": false,
       "imageUrl": "https://images-foodtech.magnit.ru/hxZ0GZaxgvBuBsqaG4eLUugqWj-9r_CbxEPfy3A1Vso/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/3070940311/image/a60ec03056f5c0f6781d3877c8a54d30.jpeg@webp",
       "category": "Сладости",
       "snackKind": "chocolate",
       "suggestedGrams": 25,
-      "stockPacks": 3,
+      "stockPacks": 0,
       "gramsPerPack": 100,
       "promotion": {
         "kind": "public",
@@ -2798,7 +2799,7 @@
         "carbs": 53.5
       },
       "ingredientsText": "Сахар, сухое обезжиренное молоко, растительный жир, сухое цельное молоко, масло какао, молочный жир, тертое какао, эмульгатор: лецитины (соевый и/или подсолнечный), ароматизатор. Содержит продукты переработки молока и сои",
-      "checkedAt": "2026-12-08T04:31:56+00:00"
+      "checkedAt": "2026-12-09T01:22:46+00:00"
     },
     {
       "id": "1000159243",
@@ -2826,26 +2827,26 @@
         "carbs": 53.0
       },
       "ingredientsText": "Сахар, масло какао, какао тертое, сухое цельное молоко, лактоза, сухое обезжиренное молоко, молочный жир, эмульгатор (соевый лецитин), натуральный ароматизатор (экстракт бурбонской ванили). начинка: масло пальмовое, глюкоза, сахар, сухой обезжиренный йогурт, сухие сливки, клубника, рис, мальтодекстрин натуральные ароматизаторы, регулятор кислотности (лимонная кислота), эмульгатор (соевый лецитин), соль, ячменный солод, может содержать следы арахиса, орехов и яиц",
-      "checkedAt": "2026-12-08T04:31:57+00:00"
+      "checkedAt": "2026-12-09T01:22:47+00:00"
     },
     {
       "id": "1611300054",
       "name": "Пирожное молоко Барни Медвежонок 150г",
       "unit": "pack",
-      "priceKop": 11999,
+      "priceKop": 13999,
       "url": "https://magnit.ru/product/1611300054-pirozhnoe_medvezhonok_barni_molochnaya_nachinka_150g?shopCode=992369&shopType=2",
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/bxKdFR1NDFiyUCbh85CVoDe0W-8_hZp3jCHz8cBdraA/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/pim/goods/1611300054/image/b8864c6a19a1bfcef8d7e92bdd702648.jpeg@webp",
       "category": "Сладости",
       "snackKind": "cookies",
       "suggestedGrams": 30,
-      "stockPacks": 13,
+      "stockPacks": 33,
       "gramsPerPack": 150,
       "promotion": {
         "kind": "public",
         "regularPriceKop": 16799,
-        "salePriceKop": 11999,
-        "validUntil": "2026-12-08T23:59:59Z"
+        "salePriceKop": 13999,
+        "validUntil": "2027-04-13T23:59:59Z"
       },
       "kcal": 375.0,
       "macros": {
@@ -2854,7 +2855,7 @@
         "carbs": 54.0
       },
       "ingredientsText": "Мука пшеничная, сахар, сироп глюкозно-фруктовый, яйцо, масло рапсовое, сухое обезжиренное молоко и сухое цельное молоко, влагоудерживающий агент (глицерин), масло пальмовое, декстроза, какао-порошок, разрыхлители (дигидропирофосфат натрия и гидрокарбонат натрия), соль поваренная пищевая, эмульгаторы (эфира глицерина и молочной и жирных кислот), сухая молочная сыворотка, ароматизатор «Ванилин» идентичный натуральному, загуститель (гуаровая камедь), регулятор кислотности (кислота лимонная)",
-      "checkedAt": "2026-12-08T04:31:57+00:00"
+      "checkedAt": "2026-12-09T01:22:47+00:00"
     },
     {
       "id": "1000188516",
@@ -2882,7 +2883,7 @@
         "carbs": 67.0
       },
       "ingredientsText": "Мука пшеничная, сахар, жир растительный, масло растительное, вода, какао-порошок, крахмал кукурузный, сироп глюкозно-фруктозный, соль, разрыхлитель (гидрокарбонат натрия), эмульгаторы (лецитин соевый, лецитин подсолнечный), ароматизатор ванилин",
-      "checkedAt": "2026-12-08T04:31:57+00:00"
+      "checkedAt": "2026-12-09T01:22:47+00:00"
     },
     {
       "id": "1623699998",
@@ -2904,7 +2905,7 @@
         "carbs": 64.0
       },
       "ingredientsText": "Мука пшеничная хлебопекарная высшего сорта, сахар, патока, жир кондитерский (рафинированное дезодорированные растительные масла, эмульгатор Е322, антиокислитель Е319, лимонная кислота, масло растительное, патока, вода питьевая, какао-порошок, разрыхлители Е500(ll), Е503(l), Е341(l), эмульгатор Е476, ароматизатор ванилин, стабилизатор Е415, пенообразователь (гидролизованный растительный белок)",
-      "checkedAt": "2026-12-08T04:31:59+00:00"
+      "checkedAt": "2026-12-09T01:22:48+00:00"
     },
     {
       "id": "1000168063",
@@ -2932,7 +2933,7 @@
         "carbs": 59.0
       },
       "ingredientsText": "Мука пшеничная, масло растительное, сахар, эмульгаторы - лецитин соевый, эфиры глицерина и диацетилвинной и жирных кислот, соль, разрыхлитель - гидрокарбонат аммония, ароматизатор «Лимон», порошок фруктовый «Лимон» (концентрированный сок лимона, ароматизатор натуральный «Лимон»), ароматизатор натуральный «Мята»",
-      "checkedAt": "2026-12-08T04:31:59+00:00"
+      "checkedAt": "2026-12-09T01:22:48+00:00"
     },
     {
       "id": "1000358859",
@@ -2940,12 +2941,12 @@
       "unit": "pack",
       "priceKop": 13999,
       "url": "https://magnit.ru/product/1000358859-yashkino_pryanik_yap906_s_vishnevoy_nachinkoy_350g_polietilenovaya_upakovka_ooo_kdv_yashkino_8?shopCode=992369&shopType=2",
-      "available": false,
+      "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/N2wSonOtTp0B5iwKXOXStPdtxRE7JCXN_UZH1l1Epxw/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/979/9796cd1e99fce7bd1c61c6c0d8829a42/66f35436b9f7f07cd81a552db288f28a.jpeg@webp",
       "category": "Сладости",
       "snackKind": "cookies",
       "suggestedGrams": 25,
-      "stockPacks": 0,
+      "stockPacks": 8,
       "gramsPerPack": 350,
       "kcal": 400.0,
       "macros": {
@@ -2954,27 +2955,21 @@
         "carbs": 70.0
       },
       "ingredientsText": "Сахар, мука пшеничная, начинка вишневая (сахар, вода питьевая, пюре яблочное, фруктоза, агент желирующий: пектины; регуляторы кислотности: лимонная кислота, цитрат натрия 3-замещенный; концентрированный сок черной моркови, ароматизаторы, стабилизатор: цитраты кальция; вишневое пюре, консервант: сорбат калия); глазурь кондитерская (сахар, масло растительное (пальмоядровое), какао-порошок, сыворотка молочная сухая деминерализованная, эмульгаторы: сорбитан тристеарат, лецитин соевый; ароматизатор); масла растительные (пальмовое, подсолнечное, соевое); мука ржаная хлебопекарная, вода питьевая, какао-порошок, разрыхлитель: гидрокарбонат аммония; сухой яичный белок, ароматизаторы, консерванты: сорбиновая кислота, сорбат калия; эмульгаторы: моно- и диглицериды жирных кислот, лецитин соевый; красители: диоксид титана, бета-каротин; регуляторы кислотности: гидрокарбонат натрия, лимонная кислота; стабилизатор: гуммиарабик; антиокислители: аскорбиновая кислота, токоферолы, концентрат смеси. Возможно наличие диоксида серы",
-      "checkedAt": "2026-12-08T04:31:59+00:00"
+      "checkedAt": "2026-12-09T01:22:49+00:00"
     },
     {
       "id": "1000084598",
       "name": "Вафельные рулетики со вкусом сгущенного молока Яшкино 160г",
       "unit": "pack",
-      "priceKop": 7499,
+      "priceKop": 7999,
       "url": "https://magnit.ru/product/1000084598-ruletiki_yashkino_vafelnye_sgushchennoe_moloko_160g?shopCode=992369&shopType=2",
       "available": true,
       "imageUrl": "https://images-foodtech.magnit.ru/ST7cHUdyHMjLPdm1JVilnNBh66NNqey9-KAp3oHsQ6M/rs:fit:1600:1600/plain/s3://img-dostavka/catalog/uf/a4a/a4a380be2fecbfb5233320123c50d12f/a691053fbddb7f74e2a4526126e68c97.jpeg@webp",
       "category": "Сладости",
       "snackKind": "cookies",
       "suggestedGrams": 20,
-      "stockPacks": 13,
+      "stockPacks": 9,
       "gramsPerPack": 160,
-      "promotion": {
-        "kind": "public",
-        "regularPriceKop": 9999,
-        "salePriceKop": 7499,
-        "validUntil": "2026-12-08T23:59:59Z"
-      },
       "kcal": 510.0,
       "macros": {
         "protein": 5.0,
@@ -2982,7 +2977,7 @@
         "carbs": 66.0
       },
       "ingredientsText": "Мука пшеничная хлебопекарная, сахар, масла растительные (пальмовое, подсолнечное, кокосовое), крахмал кукурузный, вода питьевая, эмульгатор - лецитины соевые, антиокислители - аскорбиновая кислота, концентрат смеси токоферолов, соль, ароматизатор, краситель - аннато. Может содержать диоксида серы",
-      "checkedAt": "2026-12-08T04:32:00+00:00"
+      "checkedAt": "2026-12-09T01:22:50+00:00"
     },
     {
       "id": "1000277150",
@@ -3004,7 +2999,7 @@
         "carbs": 65.0
       },
       "ingredientsText": "Мука пшеничная высший сорт, сахар-песок, жир кондитерский (рафинированные, дезодорированные растительные масла: подсолнечное, пальмовое, антиокислитель концентрат смеси токоферолов Е306), молоко сухое обезжиренное, сыворотка сухая молочная, эмульгатор соевый лецитин, соль, разрыхлитель - гидрокарбонат натрия E500, сливки сухие, ароматизатор концентрированное молоко. Продукт может содержать следы арахиса, миндаля, кешью, фундука, грецкого ореха",
-      "checkedAt": "2026-12-08T04:32:00+00:00"
+      "checkedAt": "2026-12-09T01:22:50+00:00"
     },
     {
       "id": "3071860033",
@@ -3026,7 +3021,7 @@
         "carbs": 18.9
       },
       "ingredientsText": "Молоко нормализованное, сахар, стабилизаторы (Е1422, гуаровая камедь, Е407), какао-порошок, ароматизатор",
-      "checkedAt": "2026-12-08T04:32:01+00:00"
+      "checkedAt": "2026-12-09T01:22:50+00:00"
     },
     {
       "id": "1000390610",
@@ -3054,7 +3049,7 @@
         "carbs": 80.0
       },
       "ingredientsText": "Сахар, вода питьевая, патока, пюре яблочное (яблоки, консервант – диоксид серы), желирующий агент – пектин, регуляторы кислотности: молочная кислота, лактат натрия, лимонная кислота, Е331iii, белок сухой яичный, влагоудерживающий агент – сорбитовый сироп, сушеный абрикос (кусочки), экстракт растительный – источник пребиотических пищевых волокон инулин, ароматизаторы натуральные «Абрикос», «Манго», витаминный премикс (С, В1, В2, В6, РР, фолиевая кислота, железо), красители: кармин, аннато, ароматизатор «Ваниль», растительные экстракты: «Экстракт манго», «Экстракт гуараны»",
-      "checkedAt": "2026-12-08T04:32:02+00:00"
+      "checkedAt": "2026-12-09T01:22:51+00:00"
     },
     {
       "id": "1000227603",
@@ -3082,7 +3077,7 @@
         "carbs": 81.0
       },
       "ingredientsText": "Сахар, патока, пюре яблочное (яблоки, консервант — диоксид серы), вода питьевая, агент желирующий — пектин, белок сухой яичный, регуляторы кислотности: лимонная кислота, Е331(III); брусника сушеная (кусочки), экстракт брусники, сок черной моркови концентрированный, экстракт ягод годжи, витаминный премикс (витамины: С, В6, В12, Е, пантотеновая кислота, ниацин, тиамин, витамин А, фолацин, биотин), ароматизатор натуральный «Брусника»",
-      "checkedAt": "2026-12-08T04:32:02+00:00"
+      "checkedAt": "2026-12-09T01:22:51+00:00"
     },
     {
       "id": "8000156613",
@@ -3110,7 +3105,7 @@
         "carbs": 18.0
       },
       "ingredientsText": "Вода питьевая, сахар, мальтодекстрин, пюре клубничное, соки концентрированные: яблочный; красной свеклы, глазурь какаосодержащая (масло растительное кокосовое, сахар, масло какао, молоко цельное сухое, молоко обезжиренное сухое, какао-порошок, сыворотка молочная сухая, эмульгатор лецитин соевый, ароматизатор), регулятор кислотности лимонная кислота, ароматизаторы, стабилизаторы: камедь рожкового дерева; гуаровая камедь, глюкозно-фруктозный сироп, экстракт сафлора, экстракт спирулины, антиокислитель токоферолы, краситель каротины",
-      "checkedAt": "2026-12-08T04:32:03+00:00"
+      "checkedAt": "2026-12-09T01:22:51+00:00"
     }
   ],
   "sourceUrl": "https://magnit.ru/product/2400010295-maslo_podsolnechnoe_sloboda_rafinirovannoe_1l?shopCode=992369&shopType=2",
@@ -3123,7 +3118,7 @@
     "note": "При переходе проверьте выбранный адрес магазина в Магните."
   },
   "live": false,
-  "lastRefreshAt": "2026-12-08T04:32:03+00:00",
+  "lastRefreshAt": "2026-12-09T01:22:51+00:00",
   "verifiedCount": 148,
   "trackedCount": 164,
   "partial": true
